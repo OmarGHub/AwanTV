@@ -358,13 +358,15 @@ Waktu salat, azan, dan screensaver untuk Android TV dan Google TV, dalam bahasa 
    دقائق)، والداكنة فقط من العشاء حتى الفجر. في الرئيسية تبدأ بها، والنقش بديلها؛ وفي الاستراحة اختيارية (الإعدادات ← العرض).
 3. **شاشة استراحة بكل المواقيت**: الساعة والطقس والتاريخان والصلاة القادمة، وفي الأسفل المواقيت الستة مع الإقامة. وزر "شاشة الاستراحة الآن" في الرئيسية.
 4. **أذكار الصباح والمساء** على شاشة الاستراحة، من حصن المسلم بعدد كل ذكر ومصدره: في الوقت الممتد (الفجر إلى الظهر، والعصر إلى العشاء) أو الوقت الأفضل.
-5. **تقويم الشهر الهجري** في الرئيسية من تقويم أم القرى، مع اليوم الميلادي تحت كل يوم، والعد التنازلي لرمضان والعيدين ويوم عرفة قبل 30 يومًا.
+5. **تقويم الشهر الهجري** في الرئيسية من تقويم أم القرى، مع اليوم الميلادي تحت كل يوم، والعد التنازلي للعيدين ويوم عرفة قبل 30 يومًا، ولرمضان من أول رجب مع دعاء بلوغه.
+   ومنه أو من «مواقيت اليوم والقبلة» **مواقيت الشهر كله** يومًا يومًا، وفي رمضان **الإمساكية**: الإفطار ومدة الصيام والعشر الأواخر، والإمساك إن ضُبط.
 6. **حديث من الصحيحين** على شاشة الاستراحة خارج أوقات الأذكار، يتغير كل 10 دقائق، و**أذكار ما بعد الصلاة** 10 دقائق بعد كل صلاة، و**دعاء ما بعد الأذان** على شاشة الأذان، كلها محفوظة على التلفاز دون إنترنت. وتذكير مساءً بصيام الغد المسنون (الاثنين والخميس والأيام البيض وعاشوراء)، ومنتصف الليل والثلث الأخير في مواقيت اليوم. وتخفّ إضاءة شاشة الاستراحة ليلًا من بعد العشاء بساعتين إلى الفجر.
 7. **الإقامة** تحت كل صلاة: حسب المعيار الرسمي للدولة، أو دقائق بعد الأذان، أو وقت ثابت، ولرمضان ضبطه المستقل.
    **وصلاة الجمعة** (مواقيت الصلاة): حسب الدولة (عند أذان الظهر، والإمارات 12:45 بتعميم الهيئة العامة للشؤون الإسلامية)،
-   أو عند الظهر، أو موعد ثابت. **والإمساك في رمضان**: بلا افتراضيًا (السحور ينتهي عند الفجر)، أو 5 إلى 20 دقيقة قبله.
+   أو عند الظهر، أو موعد ثابت. **والإمساك في رمضان**: بلا افتراضيًا (السحور ينتهي عند الفجر)، و10 دقائق في ماليزيا وإندونيسيا وسنغافورة والجزائر كما تعتمده جهاتها الرسمية، أو 5 إلى 20 دقيقة قبله.
    وفي شاشة الاستراحة سطر ذهبي تحت العد التنازلي: من مغرب الخميس إلى مغرب الجمعة «سورة الكهف · الصلاة على النبي ﷺ»،
-   وفي رمضان رقم اليوم ونهاية السحور (أو الإمساك)، و«الإفطار بعد» قبل المغرب و«السحور ينتهي بعد» في الليل.
+   وفي رمضان رقم اليوم ونهاية السحور (أو الإمساك)، و«الإفطار بعد» قبل المغرب و«السحور ينتهي بعد» في الليل،
+   ويتناوب معها كل دقيقة جزء اليوم ودعاء الإفطار ودعاء العشر الأواخر وتذكير زكاة الفطر.
    **وعدّاد الإقامة فوق التطبيقات** (يعمل افتراضيًا، ويُطفأ من الإعدادات ← الإقامة): بطاقة صغيرة في زاوية الشاشة من بعد الأذان حتى الإقامة.
    **ومستوى أذان الفجر** (التنبيهات والأذان ← أذان الفجر): كامل أو 75% أو 50% أو 25% من صوت التلفاز، والبقية كاملة.
    **وحالة التطبيق** (حول التطبيق): هل الخدمة وشاشة الاستراحة تعمل، وآخر أذان شُغّل ومتى، والصلاحية والطقس والنسخة، وآخر توقف للتطبيق.
@@ -886,7 +888,9 @@ the TV's own settings, the TV goes back to its default screensaver by itself.
    also "Screensaver now" on Home.
 3. **Morning and evening adhkar** on the screensaver, from Hisn al-Muslim with each one's count and source.
 4. **The Hijri month** on Home by the Umm al-Qura calendar, the Gregorian day under each day, and a countdown to
-   Ramadan, the two Eids and the Day of Arafah from 30 days before.
+   the two Eids and the Day of Arafah from 30 days before, and to Ramadan from the first of Rajab with a dua to reach
+   it. From it, or from Today & Qibla, **the whole month's times** a day a row, and in Ramadan **the imsakiya**: the
+   iftar, how long the fast lasts, the last ten nights, and the imsak when set.
 5. **A hadith from al-Bukhari and Muslim** on the screensaver outside the adhkar times, every ten minutes; **the
    adhkar after the prayer** for ten minutes after each prayer; **the supplication after the adhan** on the call
    screen; all kept on the TV (no network). An evening reminder of tomorrow's sunnah fast (Mondays, Thursdays, the
@@ -894,10 +898,11 @@ the TV's own settings, the TV goes back to its default screensaver by itself.
    night, from two hours after Isha until Fajr.
 6. **Iqamah** under each prayer: the country's official wait, minutes after the adhan, or a fixed time; Ramadan apart.
    **Friday prayer** (Prayer times): by country (at the Dhuhr adhan; the UAE 12:45 by the Islamic Affairs authority's
-   circular), at Dhuhr, or a fixed time. **Imsak in Ramadan**: none by default (suhoor ends at Fajr), or 5 to 20
-   minutes before it. On the screensaver a gold line under the countdown: from Thursday's Maghrib to Friday's "Surat
+   circular), at Dhuhr, or a fixed time. **Imsak in Ramadan**: none by default (suhoor ends at Fajr), 10 minutes in
+   Malaysia, Indonesia, Singapore and Algeria as their official bodies set it, or 5 to 20 minutes before it. On the screensaver a gold line under the countdown: from Thursday's Maghrib to Friday's "Surat
    Al-Kahf · Salawat on the Prophet ﷺ"; in Ramadan the day and when suhoor (or the imsak) ends, "Iftar in" before
-   Maghrib and "Suhoor ends in" at night. **The iqamah countdown over apps** (on by default; off in Settings › Iqamah): a small card in a
+   Maghrib and "Suhoor ends in" at night, taking turns a minute each with the day's juz, the iftar dua, the dua of the
+   last ten nights and Zakat al-Fitr. **The iqamah countdown over apps** (on by default; off in Settings › Iqamah): a small card in a
    corner from the adhan until the iqamah. **Fajr's adhan level** (Reminders > Fajr adhan): full, 75%, 50% or 25% of
    the TV's sound, the others full. **App status** (About): whether the service and the screensaver work, the last
    adhan played and when, the permission, the weather, the version and the last time the app stopped. **A safety
