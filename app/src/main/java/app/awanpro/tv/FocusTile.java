@@ -33,6 +33,7 @@ class FocusTile extends FrameLayout {
     private float restBorderWidth;
     private Look look;
     private float focusScale = Tokens.FOCUS_SCALE;
+    private boolean ringOnly;
 
     FocusTile(Context c, float radiusDesignPx) {
         super(c);
@@ -71,6 +72,15 @@ class FocusTile extends FrameLayout {
         return this;
     }
 
+    /**
+     * Focused, only the ring, the fill and border staying as at rest: for a card whose content is read in its own
+     * colours (Home's month calendar).
+     */
+    FocusTile setRingOnly() {
+        ringOnly = true;
+        return this;
+    }
+
     FocusTile setLook(Look l) {
         look = l;
         l.apply(isFocused());
@@ -91,12 +101,12 @@ class FocusTile extends FrameLayout {
         float reach = Ui.px(REACH);
         box.set(reach, reach, getWidth() - reach, getHeight() - reach);
         boolean focused = isFocused();
-        int f = focused ? Tokens.GOLD_400 : restFill;
+        int f = focused && !ringOnly ? Tokens.GOLD_400 : restFill;
         if (f != 0) {
             fill.setColor(f);
             c.drawRoundRect(box, radius, radius, fill);
         }
-        if (!focused && restBorderWidth > 0) {
+        if ((!focused || ringOnly) && restBorderWidth > 0) {
             border.setColor(restBorder);
             border.setStrokeWidth(restBorderWidth);
             float h = restBorderWidth / 2;

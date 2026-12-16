@@ -232,8 +232,9 @@
     <string name="hintClose" formatted="false">"بازگشت  بستن"</string>
     <string name="hintEdit" formatted="false">"OK  ویرایش"</string>
     <string name="hintFavs" formatted="false">"▲  برگزیده‌ها"</string>
-    <string name="hintHold" formatted="false">"نگه داشتن OK  چیدن صفحه اصلی"</string>
+    <string name="hintHold" formatted="false">"نگه داشتن OK  چیدن صفحه اصلی یا حذف"</string>
     <string name="hintHoldOk" formatted="false">"OK  نگه داشتن"</string>
+    <string name="hintMonths" formatted="false">"◀▶  ماه‌ها"</string>
     <string name="hintMore" formatted="false">"▼  بیشتر"</string>
     <string name="hintMove" formatted="false">"▲▼  جابه‌جایی"</string>
     <string name="hintOpen" formatted="false">"OK  باز کردن"</string>
@@ -297,6 +298,7 @@
     <string name="jakimRow" formatted="false">"منطقه جاکیم"</string>
     <string name="jumuah" formatted="false">"جمعه"</string>
     <string name="jumuahLabel" formatted="false">"جمعه"</string>
+    <string name="juzToday" formatted="false">"جزء امروز: %1$s"</string>
     <string name="kahf" formatted="false">"سوره کهف امروز"</string>
     <string name="kahfTonight" formatted="false">"شب جمعه · سوره کهف"</string>
     <string name="keyApps" formatted="false">"دکمه برنامه‌ها"</string>
@@ -372,6 +374,22 @@
     <string name="midnight" formatted="false">"نیمه‌شب"</string>
     <string name="minutesAfterOther" formatted="false">"%1$s دقیقه"</string>
     <string name="mitLicence" formatted="false">"(مجوز MIT)"</string>
+    <string name="monthDate" formatted="false">"تاریخ میلادی"</string>
+    <string name="monthDay" formatted="false">"روز"</string>
+    <string name="monthFast" formatted="false">"مدت روزه"</string>
+    <string name="monthHours" formatted="false">"ساعت"</string>
+    <string name="monthImsak" formatted="false">"امساک"</string>
+    <string name="monthImsakOff" formatted="false">"روزه از اذان صبح آغاز می‌شود. اگر ستونی برای امساک پیش از آن از روی احتیاط می‌خواهید، از تنظیمات › اوقات نماز › امساک در رمضان تنظیمش کنید."</string>
+    <string name="monthImsakOn" formatted="false">"امساک %1$s پیش از اذان صبح و از روی احتیاط است، و روزه از اذان صبح آغاز می‌شود. از تنظیمات › اوقات نماز › امساک در رمضان تغییرش دهید."</string>
+    <string name="monthLastTen" formatted="false">"دهه آخر"</string>
+    <string name="monthMinutes" formatted="false">"دقیقه"</string>
+    <string name="monthOpen" formatted="false">"اوقات ماه"</string>
+    <string name="monthOpenRamadan" formatted="false">"جدول اوقات رمضان"</string>
+    <string name="monthRange" formatted="false">"از %1$s تا %2$s"</string>
+    <string name="monthSight" formatted="false">"ماه ممکن است با رؤیت هلال یک روز زودتر یا دیرتر آغاز شود: تاریخ قمری را در تنظیمات › اوقات نماز › اصلاح اوقات و تاریخ تنظیم کنید."</string>
+    <string name="monthSightRamadan" formatted="false">"رمضان ممکن است با رؤیت هلال یک روز زودتر یا دیرتر آغاز شود: تاریخ قمری را در تنظیمات › اوقات نماز › اصلاح اوقات و تاریخ تنظیم کنید."</string>
+    <string name="monthTitle" formatted="false">"اوقات نماز %1$s"</string>
+    <string name="monthTitleRamadan" formatted="false">"جدول اوقات رمضان %1$s"</string>
     <string name="more" formatted="false">"بیشتر"</string>
     <string name="moreFile" formatted="false">"The More row in your order (empty: automatic)"</string>
     <string name="moreNote" formatted="false">"در بیشتر · جایگاه %1$s"</string>
@@ -597,6 +615,7 @@
     <string name="tzStatusRow" formatted="false">"TV clock"</string>
     <string name="tzStatusHelp" formatted="false">"An hour ahead: the TV counts Morocco as GMT+1; it is GMT · OK for the fix"</string>
     <string name="tzStatusValue" formatted="false">"Needs fixing"</string>
+    <string name="uninstallApp" formatted="false">"حذف برنامه"</string>
     <string name="upToDate" formatted="false">"آخرین نسخه را دارید"</string>
     <string name="updateAgain" formatted="false">"تا به‌روزرسانی هر هفته یادآوری می‌کنیم؛ در تنظیمات › درباره هم هست."</string>
     <string name="updateConfirm" formatted="false">"اگر اندروید پرسید که این برنامه به‌روز شود، به به‌روزرسانی بروید و OK بزنید. سپس صفحه اصلی تازه برمی‌گردد."</string>
@@ -638,6 +657,7 @@
     <string name="weatherStatusHelp" formatted="false">"آخرین به‌روزرسانی %1$s · Open-Meteo"</string>
     <string name="works" formatted="false">"کار می‌کند"</string>
     <string name="works_2" formatted="false">"نمی‌رسد"</string>
+    <string name="zakatFitr" formatted="false">"زکات فطره پیش از نماز عید"</string>
     <string-array name="adhkarModes">
         <item>"خاموش"</item>
         <item>"گسترده"</item>
@@ -796,6 +816,16 @@
     <string-array name="news_1_22_0">
         <item>"اسپانیایی"</item>
         <item>"همه صفحه‌ها به اسپانیایی، با اصطلاحات مساجد اسپانیا، و نام قاریان و سوره‌ها به اسپانیایی. از دکمه کره زمین در صفحه اصلی انتخابش کنید."</item>
+    </string-array>
+    <string-array name="news_1_28_0">
+        <item>"جدول اوقات رمضان"</item>
+        <item>"همه روزهای ماه در یک جدول، از تقویم ماه در صفحه اصلی یا از «امروز و قبله»: در رمضان با افطار، مدت روزه، دهه آخر و امساک در صورت تنظیم. ◀▶ ماه را تغییر می‌دهد."</item>
+        <item>"شمارش معکوس تا رمضان"</item>
+        <item>"از اول رجب، روزهای باقی‌مانده تا رمضان همراه با دعای رسیدن به آن. در رمضان، جزء امروز، دعای افطار، دعای دهه آخر و یادآوری زکات فطره."</item>
+        <item>"امساک در اندونزی، سنگاپور و الجزایر"</item>
+        <item>"به‌طور پیش‌فرض 10 دقیقه پیش از اذان صبح، همان‌طور که نهاد رسمی هر کشور تعیین کرده است. از تنظیمات › اوقات نماز › امساک در رمضان تغییر می‌کند."</item>
+        <item>"حذف برنامه‌ها"</item>
+        <item>"در همه برنامه‌ها، روی برنامه‌ای که خودتان نصب کرده‌اید OK را نگه دارید و «حذف برنامه» را انتخاب کنید."</item>
     </string-array>
     <string-array name="news_1_27_0">
         <item>"ساعت تلویزیون در مراکش"</item>

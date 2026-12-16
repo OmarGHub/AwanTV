@@ -232,8 +232,9 @@
     <string name="hintClose" formatted="false">"رجوع  إغلاق"</string>
     <string name="hintEdit" formatted="false">"OK  تعديل"</string>
     <string name="hintFavs" formatted="false">"▲  المفضلة"</string>
-    <string name="hintHold" formatted="false">"اضغط مطولًا  ترتيب الرئيسية"</string>
+    <string name="hintHold" formatted="false">"اضغط مطولًا  ترتيب الرئيسية أو إلغاء التثبيت"</string>
     <string name="hintHoldOk" formatted="false">"OK  اضغط مطوّلًا"</string>
+    <string name="hintMonths" formatted="false">"◀▶  الأشهر"</string>
     <string name="hintMore" formatted="false">"▼  المزيد"</string>
     <string name="hintMove" formatted="false">"▲▼  تنقل"</string>
     <string name="hintOpen" formatted="false">"OK  فتح"</string>
@@ -297,6 +298,7 @@
     <string name="jakimRow" formatted="false">"منطقة جاكيم"</string>
     <string name="jumuah" formatted="false">"الجمعة"</string>
     <string name="jumuahLabel" formatted="false">"صلاة الجمعة"</string>
+    <string name="juzToday" formatted="false">"جزء اليوم: %1$s"</string>
     <string name="kahf" formatted="false">"سورة الكهف اليوم"</string>
     <string name="kahfTonight" formatted="false">"ليلة الجمعة · سورة الكهف"</string>
     <string name="keyApps" formatted="false">"زر التطبيقات"</string>
@@ -372,6 +374,22 @@
     <string name="midnight" formatted="false">"منتصف الليل"</string>
     <string name="minutesAfterOther" formatted="false">"%1$s دقيقة"</string>
     <string name="mitLicence" formatted="false">"(ترخيص MIT)"</string>
+    <string name="monthDate" formatted="false">"الميلادي"</string>
+    <string name="monthDay" formatted="false">"اليوم"</string>
+    <string name="monthFast" formatted="false">"مدة الصيام"</string>
+    <string name="monthHours" formatted="false">"ساعة"</string>
+    <string name="monthImsak" formatted="false">"الإمساك"</string>
+    <string name="monthImsakOff" formatted="false">"يبدأ الصوم عند أذان الفجر. وإن أردت عمودًا للإمساك قبله احتياطًا، فاضبطه من الإعدادات ← مواقيت الصلاة ← الإمساك في رمضان."</string>
+    <string name="monthImsakOn" formatted="false">"الإمساك قبل الفجر بـ %1$s احتياطًا، ويبدأ الصوم عند أذان الفجر. يُغيَّر من الإعدادات ← مواقيت الصلاة ← الإمساك في رمضان."</string>
+    <string name="monthLastTen" formatted="false">"العشر الأواخر"</string>
+    <string name="monthMinutes" formatted="false">"دقيقة"</string>
+    <string name="monthOpen" formatted="false">"مواقيت الشهر"</string>
+    <string name="monthOpenRamadan" formatted="false">"إمساكية رمضان"</string>
+    <string name="monthRange" formatted="false">"من %1$s إلى %2$s"</string>
+    <string name="monthSight" formatted="false">"قد يتقدم الشهر أو يتأخر يومًا بالرؤية: عدّل التاريخ الهجري من الإعدادات ← مواقيت الصلاة ← تعديل المواقيت والتاريخ."</string>
+    <string name="monthSightRamadan" formatted="false">"قد يتقدم رمضان أو يتأخر يومًا بالرؤية: عدّل التاريخ الهجري من الإعدادات ← مواقيت الصلاة ← تعديل المواقيت والتاريخ."</string>
+    <string name="monthTitle" formatted="false">"مواقيت %1$s"</string>
+    <string name="monthTitleRamadan" formatted="false">"إمساكية رمضان %1$s"</string>
     <string name="more" formatted="false">"المزيد"</string>
     <string name="moreFile" formatted="false">"صف «المزيد» بترتيبك (فارغ: تلقائي)"</string>
     <string name="moreNote" formatted="false">"في المزيد · %1$s"</string>
@@ -597,6 +615,7 @@
     <string name="tzStatusRow" formatted="false">"ساعة التلفاز"</string>
     <string name="tzStatusHelp" formatted="false">"متقدمة ساعة: التلفاز يحسب المغرب غرينتش+1، والصحيح غرينتش · OK للحل"</string>
     <string name="tzStatusValue" formatted="false">"تحتاج إصلاحًا"</string>
+    <string name="uninstallApp" formatted="false">"إلغاء تثبيت التطبيق"</string>
     <string name="upToDate" formatted="false">"لديك أحدث إصدار"</string>
     <string name="updateAgain" formatted="false">"نذكّرك كل أسبوع حتى تحدّث، وتجده في الإعدادات ← حول التطبيق."</string>
     <string name="updateConfirm" formatted="false">"إن سألك Android «هل تريد تحديث هذا التطبيق؟»، فانتقل إلى «تحديث» واضغط OK. ثم تعود الشاشة الرئيسية الجديدة."</string>
@@ -638,6 +657,7 @@
     <string name="weatherStatusHelp" formatted="false">"آخر تحديث %1$s · Open-Meteo"</string>
     <string name="works" formatted="false">"يعمل"</string>
     <string name="works_2" formatted="false">"لا يصل"</string>
+    <string name="zakatFitr" formatted="false">"زكاة الفطر قبل صلاة العيد"</string>
     <string-array name="adhkarModes">
         <item>"إيقاف"</item>
         <item>"ممتد"</item>
@@ -796,6 +816,16 @@
     <string-array name="news_1_22_0">
         <item>"الإسبانية"</item>
         <item>"الواجهة كلها بالإسبانية بمصطلحات المساجد في إسبانيا، وأسماء القرّاء والسور بها. اخترها من زر الكرة الأرضية في الرئيسية."</item>
+    </string-array>
+    <string-array name="news_1_28_0">
+        <item>"إمساكية رمضان"</item>
+        <item>"أيام الشهر كلها في جدول واحد، من تقويم الشهر في الرئيسية أو من «مواقيت اليوم والقبلة»: وفي رمضان الإفطار ومدة الصيام والعشر الأواخر، والإمساك إن ضُبط. ◀▶ للتنقل بين الأشهر."</item>
+        <item>"العدّ إلى رمضان وأدعيته"</item>
+        <item>"من أول رجب: «تبقّى على رمضان» مع دعاء بلوغه. وفي رمضان جزء اليوم، ودعاء الإفطار، ودعاء العشر الأواخر، وتذكير زكاة الفطر."</item>
+        <item>"الإمساك في إندونيسيا وسنغافورة والجزائر"</item>
+        <item>"10 دقائق قبل الفجر تلقائيًا، كما تعتمده الجهة الرسمية في كل منها. ويُغيَّر من الإعدادات ← مواقيت الصلاة ← الإمساك في رمضان."</item>
+        <item>"إلغاء تثبيت التطبيقات"</item>
+        <item>"في «كل التطبيقات» اضغط مطولًا على تطبيق ثبّتَّه واختر «إلغاء تثبيت التطبيق»."</item>
     </string-array>
     <string-array name="news_1_27_0">
         <item>"ساعة التلفاز في المغرب"</item>

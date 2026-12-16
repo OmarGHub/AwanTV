@@ -232,8 +232,9 @@
     <string name="hintClose" formatted="false">"Atrás  Cerrar"</string>
     <string name="hintEdit" formatted="false">"OK  Editar"</string>
     <string name="hintFavs" formatted="false">"▲  Favoritos"</string>
-    <string name="hintHold" formatted="false">"Mantén OK  Ordenar inicio"</string>
+    <string name="hintHold" formatted="false">"Mantén OK  Ordenar inicio o desinstalar"</string>
     <string name="hintHoldOk" formatted="false">"OK  Mantener"</string>
+    <string name="hintMonths" formatted="false">"◀▶  Meses"</string>
     <string name="hintMore" formatted="false">"▼  Más"</string>
     <string name="hintMove" formatted="false">"▲▼  Moverse"</string>
     <string name="hintOpen" formatted="false">"OK  Abrir"</string>
@@ -297,6 +298,7 @@
     <string name="jakimRow" formatted="false">"Zona JAKIM"</string>
     <string name="jumuah" formatted="false">"Yumu'a"</string>
     <string name="jumuahLabel" formatted="false">"YUMU'A"</string>
+    <string name="juzToday" formatted="false">"Yuz del día: %1$s"</string>
     <string name="kahf" formatted="false">"Sura Al-Kahf hoy"</string>
     <string name="kahfTonight" formatted="false">"Noche del viernes · Sura Al-Kahf"</string>
     <string name="keyApps" formatted="false">"Botón de aplicaciones"</string>
@@ -372,6 +374,22 @@
     <string name="midnight" formatted="false">"Medianoche"</string>
     <string name="minutesAfterOther" formatted="false">"%1$s min"</string>
     <string name="mitLicence" formatted="false">"(licencia MIT)"</string>
+    <string name="monthDate" formatted="false">"Fecha"</string>
+    <string name="monthDay" formatted="false">"Día"</string>
+    <string name="monthFast" formatted="false">"Duración del ayuno"</string>
+    <string name="monthHours" formatted="false">"h"</string>
+    <string name="monthImsak" formatted="false">"Imsak"</string>
+    <string name="monthImsakOff" formatted="false">"El ayuno empieza con el adhan de Fajr. Si quieres una columna de imsak un poco antes, por precaución, actívala en Ajustes › Horarios de oración › Imsak en Ramadán."</string>
+    <string name="monthImsakOn" formatted="false">"El imsak es %1$s antes de Fajr, por precaución; el ayuno empieza con el adhan de Fajr. Se cambia en Ajustes › Horarios de oración › Imsak en Ramadán."</string>
+    <string name="monthLastTen" formatted="false">"Las diez últimas noches"</string>
+    <string name="monthMinutes" formatted="false">"min"</string>
+    <string name="monthOpen" formatted="false">"Horarios del mes"</string>
+    <string name="monthOpenRamadan" formatted="false">"Calendario de Ramadán"</string>
+    <string name="monthRange" formatted="false">"del %1$s al %2$s"</string>
+    <string name="monthSight" formatted="false">"El mes puede empezar un día antes o después según el avistamiento de la luna: ajusta la fecha de la hégira en Ajustes › Horarios de oración › Ajustar horarios y fecha."</string>
+    <string name="monthSightRamadan" formatted="false">"Ramadán puede empezar un día antes o después según el avistamiento de la luna: ajusta la fecha de la hégira en Ajustes › Horarios de oración › Ajustar horarios y fecha."</string>
+    <string name="monthTitle" formatted="false">"Horarios de %1$s"</string>
+    <string name="monthTitleRamadan" formatted="false">"Calendario de Ramadán %1$s"</string>
     <string name="more" formatted="false">"MÁS"</string>
     <string name="moreFile" formatted="false">"The More row in your order (empty: automatic)"</string>
     <string name="moreNote" formatted="false">"En Más · posición %1$s"</string>
@@ -597,6 +615,7 @@
     <string name="tzStatusRow" formatted="false">"TV clock"</string>
     <string name="tzStatusHelp" formatted="false">"An hour ahead: the TV counts Morocco as GMT+1; it is GMT · OK for the fix"</string>
     <string name="tzStatusValue" formatted="false">"Needs fixing"</string>
+    <string name="uninstallApp" formatted="false">"Desinstalar la app"</string>
     <string name="upToDate" formatted="false">"Tienes la última versión"</string>
     <string name="updateAgain" formatted="false">"Te lo recordaremos cada semana hasta que actualices; también está en Ajustes › Información."</string>
     <string name="updateConfirm" formatted="false">"Si Android pregunta si quieres actualizar esta app, ve a Actualizar y pulsa OK. Después vuelve el nuevo inicio."</string>
@@ -638,6 +657,7 @@
     <string name="weatherStatusHelp" formatted="false">"Última actualización %1$s · Open-Meteo"</string>
     <string name="works" formatted="false">"Funciona"</string>
     <string name="works_2" formatted="false">"No conecta"</string>
+    <string name="zakatFitr" formatted="false">"El zakat al-fitr, antes de la oración del Eid"</string>
     <string-array name="adhkarModes">
         <item>"Desactivado"</item>
         <item>"Amplio"</item>
@@ -796,6 +816,16 @@
     <string-array name="news_1_22_0">
         <item>"Español"</item>
         <item>"Todas las pantallas en español, con los términos de las mezquitas de España, y los recitadores y las suras con sus nombres en español. Elígelo con el botón del globo en inicio."</item>
+    </string-array>
+    <string-array name="news_1_28_0">
+        <item>"Calendario de Ramadán"</item>
+        <item>"Todos los días del mes en una sola tabla, desde el calendario del mes en Inicio o desde Hoy y qibla: en Ramadán con el iftar, la duración del ayuno, las diez últimas noches y el imsak si está activado. ◀▶ cambia de mes."</item>
+        <item>"Cuenta atrás para Ramadán"</item>
+        <item>"Desde el 1 de rayab, los días que faltan para Ramadán, con una súplica para alcanzarlo. En Ramadán, el yuz del día, la súplica del iftar, la de las diez últimas noches y un recordatorio del zakat al-fitr."</item>
+        <item>"Imsak en Indonesia, Singapur y Argelia"</item>
+        <item>"10 minutos antes de Fajr por defecto, como lo fija el organismo oficial de cada país. Se cambia en Ajustes › Horarios de oración › Imsak en Ramadán."</item>
+        <item>"Desinstalar apps"</item>
+        <item>"En Todas las apps, mantén OK sobre una app que instalaste y elige «Desinstalar la app»."</item>
     </string-array>
     <string-array name="news_1_27_0">
         <item>"El reloj del televisor en Marruecos"</item>

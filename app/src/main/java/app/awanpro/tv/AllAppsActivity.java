@@ -51,6 +51,8 @@ public class AllAppsActivity extends Screen {
     private boolean swallowOkUp;
     /** The tile the menu was opened from, focused again when it closes without a change. */
     private int menuFrom;
+    /** The app Android was asked to uninstall: when it is gone on return, the list is built again without it. */
+    private String uninstalling;
 
     @Override
     void build() {
@@ -367,9 +369,39 @@ public class AllAppsActivity extends Screen {
             labels.add(t.putInFav()); actions.add(() -> openSlots(pkg, true));
             if (!more.isEmpty()) { labels.add(t.putInMore()); actions.add(() -> openSlots(pkg, false)); }
         }
+        // An app the viewer installed: uninstall it, through Android's own confirmation.
+        if (Apps.removable(this, pkg)) { labels.add(t.uninstallApp()); actions.add(() -> uninstall(pkg)); }
         labels.add(t.cancel());
         actions.add(null);
         showMenu(pkg, sub, labels, actions, fromLongPress);
+    }
+
+    /** Android's uninstall dialog for the app; {@link #onResume} rebuilds the list when it has gone. */
+    private void uninstall(String pkg) {
+        uninstalling = pkg;
+        try {
+            startActivity(new Intent(Intent.ACTION_DELETE, android.net.Uri.parse("package:" + pkg)));
+        } catch (android.content.ActivityNotFoundException | SecurityException none) {
+            uninstalling = null;
+            focusTile(menuFrom);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (uninstalling == null) return;
+        String pkg = uninstalling;
+        uninstalling = null;
+        if (Apps.isInstalled(this, pkg)) {
+            focusTile(menuFrom);
+            return;
+        }
+        // Gone: the list without it, the focus on the app that took its place (or the one before, at the end).
+        int at = apps.indexOf(pkg);
+        Apps.forget();
+        focusPkg = at + 1 < apps.size() ? apps.get(at + 1) : at > 0 ? apps.get(at - 1) : null;
+        build();
     }
 
     /** The six places of a row; the chosen one takes the app. The last item goes back to the first menu. */

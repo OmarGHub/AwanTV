@@ -1,5 +1,6 @@
 package app.awanpro.tv;
 
+import android.content.Intent;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -21,7 +22,7 @@ import java.util.List;
  */
 public class PrayerDayActivity extends Screen {
 
-    private static final int ROWS = 6, HOME = ROWS, ROOM = ROWS + 1;
+    private static final int ROWS = 6, HOME = ROWS, ROOM = ROWS + 1, MONTH = ROWS + 2;
     private static final float ROW_TOP = 236, ROW_H = 104, ROW_GAP = 12;
 
     private final FocusTile[] row = new FocusTile[ROWS];
@@ -31,6 +32,8 @@ public class PrayerDayActivity extends Screen {
     /** 0 past, 1 now, 2 upcoming; the row's resting look. */
     private final int[] state = new int[ROWS];
     private FocusTile homePill;
+    /** The month's times (Ramadan's imsakiya), beside Home. */
+    private FocusTile monthPill;
     /** The middle of the night and the start of its last third, under the dates. */
     private TextView night;
     private TextView dates, degrees, direction, northLabel, qiblaHint, roomLabel;
@@ -79,6 +82,7 @@ public class PrayerDayActivity extends Screen {
         place(head, Tokens.COURT_X, 56, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
 
         homePill = homePill();
+        monthPill = monthPill(title);
 
         for (int i = 0; i < ROWS; i++) row[i] = prayerRow(i);
 
@@ -97,15 +101,48 @@ public class PrayerDayActivity extends Screen {
     }
 
     private FocusTile homePill() {
+        FocusTile b = pill(Icon.BACK, t.home());
+        b.setOnClickListener(v -> finish());
+        placeEnd(b, 1920 - (Tokens.COURT_X + Tokens.COURT_W), 56, ViewGroup.LayoutParams.WRAP_CONTENT, 72);
+        return b;
+    }
+
+    /** The month's times (MonthActivity), before Home: Ramadan's imsakiya in Ramadan and Sha'ban, which it opens on. */
+    private FocusTile monthPill(TextView title) {
+        int[] h = Hijri.of(this, new Date());
+        boolean ramadan = h[1] == android.icu.util.IslamicCalendar.RAMADAN || h[1] == android.icu.util.IslamicCalendar.SHABAN;
+        FocusTile b = pill(Icon.MOON, t.monthOpen(ramadan));
+        b.setOnClickListener(v -> startActivity(new Intent(this, MonthActivity.class)));
+        // Home's width, measured as placed (its ring's reach on each side), and a 16px gap.
+        homePill.measure(View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+            View.MeasureSpec.makeMeasureSpec(Ui.ipx(72 + 2 * FocusTile.REACH), View.MeasureSpec.EXACTLY));
+        float homeW = homePill.getMeasuredWidth() / Ui.px(1) - 2 * FocusTile.REACH;
+        // Never over the title: a longer label (another language) is drawn smaller, down to 80%, then cut with "…".
+        TextView label = (TextView) ((LinearLayout) b.getChildAt(0)).getChildAt(1);
+        float titleW = title.getPaint().measureText(title.getText().toString()) / Ui.px(1);
+        float room = Tokens.COURT_W - titleW - 24 - homeW - 16 - (28 + 28 + 12 + 28);
+        float natural = label.getPaint().measureText(label.getText().toString()) / Ui.px(1);
+        if (natural > room) {
+            label.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, label.getTextSize() * Math.max(0.8f, room / natural));
+            label.setSingleLine(true);
+            label.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            label.setMaxWidth(Ui.ipx(Math.max(0, room)));
+        }
+        placeEnd(b, 1920 - (Tokens.COURT_X + Tokens.COURT_W) + homeW + 16, 56, ViewGroup.LayoutParams.WRAP_CONTENT, 72);
+        return b;
+    }
+
+    /** A pill at the top: an icon and its label, OK's hint while focused. */
+    private FocusTile pill(int icon, String text) {
         FocusTile b = new FocusTile(this, 36);
         b.setRest(0, Tokens.LINE_SOFT, 2);
         LinearLayout r = new LinearLayout(this);
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setPadding(Ui.ipx(28), 0, Ui.ipx(28), 0);
-        Icon back = new Icon(this, Icon.BACK, 2f);
+        Icon mark = new Icon(this, icon, 2f);
         TextView label = text(ui400, 24, Tokens.PLASTER_100);
-        label.setText(t.home());
-        r.addView(back, new LinearLayout.LayoutParams(Ui.ipx(28), Ui.ipx(28)));
+        label.setText(text);
+        r.addView(mark, new LinearLayout.LayoutParams(Ui.ipx(28), Ui.ipx(28)));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
         lp.setMarginStart(Ui.ipx(12));
         r.addView(label, lp);
@@ -113,11 +150,9 @@ public class PrayerDayActivity extends Screen {
         b.setLook(f -> {
             int c = f ? Tokens.LAPIS_900 : Tokens.PLASTER_100;
             label.setTextColor(c);
-            back.setColor(c);
+            mark.setColor(c);
         });
-        b.setOnClickListener(v -> finish());
-        b.setOnFocusChangeListener((v, has) -> { if (has) setHints(hints, java.util.Collections.singletonList(t.hintOk(t.home()))); });
-        placeEnd(b, 1920 - (Tokens.COURT_X + Tokens.COURT_W), 56, ViewGroup.LayoutParams.WRAP_CONTENT, 72);
+        b.setOnFocusChangeListener((v, has) -> { if (has) setHints(hints, java.util.Collections.singletonList(t.hintOk(text))); });
         return b;
     }
 
@@ -441,12 +476,16 @@ public class PrayerDayActivity extends Screen {
         int to;
         if (from < 0) to = day.nextIndex;
         else if (from == ROOM) to = k == KeyEvent.KEYCODE_DPAD_LEFT ? lastRow : (k == KeyEvent.KEYCODE_DPAD_UP ? HOME : -1);
+        // The two pills: the month's times before Home (to its left in English, its right in Arabic).
+        else if (from == MONTH) to = k == KeyEvent.KEYCODE_DPAD_RIGHT ? HOME : (k == KeyEvent.KEYCODE_DPAD_DOWN ? 0 : -1);
+        else if (from == HOME && k == KeyEvent.KEYCODE_DPAD_LEFT) to = MONTH;
         else if (k == KeyEvent.KEYCODE_DPAD_RIGHT) to = from == HOME ? -1 : ROOM;
         else if (k == KeyEvent.KEYCODE_DPAD_LEFT) to = -1;
         else if (from == HOME) to = k == KeyEvent.KEYCODE_DPAD_DOWN ? 0 : -1;
         else if (k == KeyEvent.KEYCODE_DPAD_UP) to = from == 0 ? HOME : from - 1;
         else to = Math.min(ROWS - 1, from + 1);
         if (to == HOME) homePill.requestFocus();
+        else if (to == MONTH) monthPill.requestFocus();
         else if (to == ROOM) roomButton.requestFocus();
         else if (to >= 0) row[to].requestFocus();
         return true;
@@ -480,6 +519,7 @@ public class PrayerDayActivity extends Screen {
     private int current() {
         View f = getCurrentFocus();
         if (f == homePill) return HOME;
+        if (f == monthPill) return MONTH;
         if (f == roomButton) return ROOM;
         for (int i = 0; i < ROWS; i++) if (row[i] == f) return i;
         return -1;

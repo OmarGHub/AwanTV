@@ -232,8 +232,9 @@
     <string name="hintClose" formatted="false">"Retour  Fermer"</string>
     <string name="hintEdit" formatted="false">"OK  Modifier"</string>
     <string name="hintFavs" formatted="false">"▲  Favoris"</string>
-    <string name="hintHold" formatted="false">"Maintenir OK  Organiser l'accueil"</string>
+    <string name="hintHold" formatted="false">"Maintenir OK  Organiser l'accueil ou désinstaller"</string>
     <string name="hintHoldOk" formatted="false">"OK  Maintenir"</string>
+    <string name="hintMonths" formatted="false">"◀▶  Mois"</string>
     <string name="hintMore" formatted="false">"▼  Plus"</string>
     <string name="hintMove" formatted="false">"▲▼  Déplacer"</string>
     <string name="hintOpen" formatted="false">"OK  Ouvrir"</string>
@@ -297,6 +298,7 @@
     <string name="jakimRow" formatted="false">"Zone JAKIM"</string>
     <string name="jumuah" formatted="false">"Jumua"</string>
     <string name="jumuahLabel" formatted="false">"JUMUA"</string>
+    <string name="juzToday" formatted="false">"Juz du jour : %1$s"</string>
     <string name="kahf" formatted="false">"Sourate Al-Kahf aujourd'hui"</string>
     <string name="kahfTonight" formatted="false">"Nuit du vendredi · Sourate Al-Kahf"</string>
     <string name="keyApps" formatted="false">"Bouton Applis"</string>
@@ -372,6 +374,22 @@
     <string name="midnight" formatted="false">"Minuit"</string>
     <string name="minutesAfterOther" formatted="false">"%1$s min"</string>
     <string name="mitLicence" formatted="false">"(licence MIT)"</string>
+    <string name="monthDate" formatted="false">"Date"</string>
+    <string name="monthDay" formatted="false">"Jour"</string>
+    <string name="monthFast" formatted="false">"Durée du jeûne"</string>
+    <string name="monthHours" formatted="false">"h"</string>
+    <string name="monthImsak" formatted="false">"Imsak"</string>
+    <string name="monthImsakOff" formatted="false">"Le jeûne commence à l'adhan du Fajr. Pour une colonne d'imsak par précaution, activez-la dans Paramètres › Horaires de prière › Imsak pendant le Ramadan."</string>
+    <string name="monthImsakOn" formatted="false">"L'imsak est %1$s avant le Fajr, par précaution ; le jeûne commence à l'adhan du Fajr. Modifiable dans Paramètres › Horaires de prière › Imsak pendant le Ramadan."</string>
+    <string name="monthLastTen" formatted="false">"Les dix dernières nuits"</string>
+    <string name="monthMinutes" formatted="false">"min"</string>
+    <string name="monthOpen" formatted="false">"Horaires du mois"</string>
+    <string name="monthOpenRamadan" formatted="false">"Horaires Ramadan"</string>
+    <string name="monthRange" formatted="false">"du %1$s au %2$s"</string>
+    <string name="monthSight" formatted="false">"Le mois peut varier d'un jour selon le croissant : ajustez la date hégirienne dans Paramètres › Horaires de prière › Ajuster les horaires et la date."</string>
+    <string name="monthSightRamadan" formatted="false">"Le Ramadan peut varier d'un jour selon le croissant : ajustez la date hégirienne dans Paramètres › Horaires de prière › Ajuster les horaires et la date."</string>
+    <string name="monthTitle" formatted="false">"Horaires de %1$s"</string>
+    <string name="monthTitleRamadan" formatted="false">"Calendrier du Ramadan %1$s"</string>
     <string name="more" formatted="false">"PLUS"</string>
     <string name="moreFile" formatted="false">"The More row in your order (empty: automatic)"</string>
     <string name="moreNote" formatted="false">"Dans Plus · position %1$s"</string>
@@ -597,6 +615,7 @@
     <string name="tzStatusRow" formatted="false">"Horloge du téléviseur"</string>
     <string name="tzStatusHelp" formatted="false">"En avance d'une heure : le téléviseur considère le Maroc à GMT+1, au lieu de GMT · OK pour corriger"</string>
     <string name="tzStatusValue" formatted="false">"À corriger"</string>
+    <string name="uninstallApp" formatted="false">"Désinstaller l'appli"</string>
     <string name="upToDate" formatted="false">"Vous avez la dernière version"</string>
     <string name="updateAgain" formatted="false">"Nous vous le rappellerons chaque semaine jusqu'à la mise à jour ; c'est aussi dans Paramètres › À propos."</string>
     <string name="updateConfirm" formatted="false">"Si Android demande s'il faut mettre à jour cette appli, allez sur Mettre à jour et appuyez sur OK. Le nouvel accueil revient ensuite."</string>
@@ -638,6 +657,7 @@
     <string name="weatherStatusHelp" formatted="false">"Dernière mise à jour %1$s · Open-Meteo"</string>
     <string name="works" formatted="false">"Fonctionne"</string>
     <string name="works_2" formatted="false">"Ne répond pas"</string>
+    <string name="zakatFitr" formatted="false">"La zakat al-fitr avant la prière de l'Aïd"</string>
     <string-array name="adhkarModes">
         <item>"Désactivé"</item>
         <item>"Étendu"</item>
@@ -796,6 +816,16 @@
     <string-array name="news_1_22_0">
         <item>"Espagnol"</item>
         <item>"Tous les écrans en espagnol, dans les termes des mosquées d'Espagne, avec les récitateurs et les sourates nommés en espagnol. Choisissez cette langue avec le bouton globe de l'accueil."</item>
+    </string-array>
+    <string-array name="news_1_28_0">
+        <item>"Calendrier du Ramadan"</item>
+        <item>"Tous les jours du mois dans un seul tableau, depuis le calendrier du mois de l'accueil ou depuis Aujourd'hui et qibla : pendant le Ramadan avec l'iftar, la durée du jeûne, les dix dernières nuits et l'imsak s'il est réglé. ◀▶ change de mois."</item>
+        <item>"Le compte à rebours du Ramadan"</item>
+        <item>"Dès le 1er rajab, les jours restants avant le Ramadan, avec une invocation pour l'atteindre. Pendant le Ramadan, le juz du jour, l'invocation de l'iftar, celle des dix dernières nuits et un rappel de la zakat al-fitr."</item>
+        <item>"L'imsak en Indonésie, à Singapour et en Algérie"</item>
+        <item>"10 minutes avant le Fajr par défaut, comme le fixe l'autorité officielle de chaque pays. Modifiable dans Paramètres › Horaires de prière › Imsak pendant le Ramadan."</item>
+        <item>"Désinstaller des applis"</item>
+        <item>"Dans Toutes les applis, maintenez OK sur une appli que vous avez installée et choisissez « Désinstaller l'appli »."</item>
     </string-array>
     <string-array name="news_1_27_0">
         <item>"L'horloge du téléviseur au Maroc"</item>

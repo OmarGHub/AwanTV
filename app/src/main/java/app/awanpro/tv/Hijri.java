@@ -17,8 +17,8 @@ final class Hijri {
     private Hijri() {}
 
     static final int RAMADAN = 0, FITR = 1, ARAFAH = 2, ADHA = 3;
-    /** Occasions show from this many days before. */
-    static final int AHEAD_DAYS = 30;
+    /** Occasions show from this many days before; Ramadan from the first of Rajab (1.28.0), up to 60 days. */
+    static final int AHEAD_DAYS = 30, RAMADAN_AHEAD_DAYS = 60;
     /** Each occasion's month (IslamicCalendar, 0 = Muharram) and day, in the order of the constants above. */
     private static final int[][] OCCASIONS = {
         {IslamicCalendar.RAMADAN, 1}, {IslamicCalendar.SHAWWAL, 1}, {IslamicCalendar.DHU_AL_HIJJAH, 9}, {IslamicCalendar.DHU_AL_HIJJAH, 10}};
@@ -62,10 +62,16 @@ final class Hijri {
     private static Occasion scan(Date now, int offset) {
         Calendar g = Calendar.getInstance();
         g.setTime(now);
-        for (int days = 0; days <= AHEAD_DAYS; days++) {
+        int month = of(now, offset)[1];
+        boolean beforeRamadan = month == IslamicCalendar.RAJAB || month == IslamicCalendar.SHABAN;
+        for (int days = 0; days <= RAMADAN_AHEAD_DAYS; days++) {
             int[] h = of(g.getTime(), offset);
             for (int k = 0; k < OCCASIONS.length; k++) {
-                if (h[1] == OCCASIONS[k][0] && h[2] == OCCASIONS[k][1]) return new Occasion(k, days);
+                if (h[1] == OCCASIONS[k][0] && h[2] == OCCASIONS[k][1]) {
+                    // The first one ahead: shown from 30 days before, Ramadan from the first of Rajab.
+                    boolean shown = days <= AHEAD_DAYS || (k == RAMADAN && beforeRamadan);
+                    return shown ? new Occasion(k, days) : null;
+                }
             }
             g.add(Calendar.DAY_OF_MONTH, 1);
         }
@@ -97,15 +103,24 @@ final class Hijri {
 
     /**
      * The one gold line of Home's arch and the screensaver's Hijri date, or null: the coming occasion; in the
-     * evening (from Asr until midnight) tomorrow's sunnah fast instead, unless the occasion is today or tomorrow.
+     * evening (from Asr until midnight) tomorrow's sunnah fast with it, a minute each, unless the occasion is today or tomorrow.
      */
     static String notice(Context c, Text t, PrayerDay day, Date now) {
         Occasion o = next(c, now);
+        // Ramadan's first night begins at the last day of Sha'ban's Maghrib (Omar, 1.28.0).
+        if (o != null && o.kind == RAMADAN && o.days == 1 && !now.before(day.times[PrayerDay.MAGHRIB])) {
+            return t.occasion(RAMADAN, 0);
+        }
         if (o != null && o.days <= 1) return t.occasion(o.kind, o.days);
-        // The Asr slot is always today's: from it until midnight, when a new day begins.
+        // The Asr slot is always today's: from it until midnight, when a new day begins. With an occasion ahead,
+        // the two take turns a minute each (1.28.0; before, the fast hid the occasion).
         if (Prefs.fastReminder(c) && !now.before(day.times[PrayerDay.ASR])) {
             int f = fastTomorrow(c, now);
-            if (f >= 0) return t.fastTomorrow(f);
+            if (f >= 0) {
+                String fast = t.fastTomorrow(f);
+                if (o == null) return fast;
+                return Season.turn(java.util.Arrays.asList(fast, t.occasion(o.kind, o.days)), now);
+            }
         }
         return o == null ? null : t.occasion(o.kind, o.days);
     }

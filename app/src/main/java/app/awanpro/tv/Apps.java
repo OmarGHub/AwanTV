@@ -63,6 +63,34 @@ final class Apps {
     private static List<String> cached;
     private static long cachedAt;
 
+    /** The list is read again next time (an app was uninstalled from All apps). */
+    static synchronized void forget() {
+        cached = null;
+    }
+
+    /**
+     * The viewer installed it (not a system app, not even an updated one) and it is not Awan TV: All apps' hold menu
+     * offers to uninstall it (1.28.0, as Afnon 0.10), through Android's own confirmation.
+     */
+    static boolean removable(Context c, String pkg) {
+        if (pkg == null || pkg.equals(c.getPackageName())) return false;
+        try {
+            int flags = c.getPackageManager().getApplicationInfo(pkg, 0).flags;
+            return (flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) == 0;
+        } catch (PackageManager.NameNotFoundException gone) {
+            return false;
+        }
+    }
+
+    static boolean isInstalled(Context c, String pkg) {
+        try {
+            c.getPackageManager().getApplicationInfo(pkg, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException gone) {
+            return false;
+        }
+    }
+
     /**
      * Every app that has a TV or a phone-style launcher entry, one per package, not hidden. Cached for two
      * seconds: one screen build asks several times, and each query is slow on this TV.

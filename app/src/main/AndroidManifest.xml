@@ -12,7 +12,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Home's network button shows whether the TV is connected (Wi-Fi, cable, or not). -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Settings > Awan TV > Remove opens Android's own uninstall, after putting the old screensaver back. -->
+    <!-- Settings > Awan TV > Remove opens Android's own uninstall, after putting the old screensaver back; All apps' hold
+         menu, for an app the viewer installed (1.28.0). -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <!-- Update now (SelfUpdate): installs the release it downloaded when asked to. The install appop is granted at
          setup (phone installer, AwanTV-install); on Android 12+ the second lets the update go in without a dialog. -->
@@ -113,6 +114,14 @@
 
         <activity
             android:name=".PrayerDayActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|touchscreen|uiMode|locale|layoutDirection"
+            android:screenOrientation="landscape" />
+
+        <!-- A Hijri month's prayer times, Ramadan's imsakiya: from Home's month calendar and Today &amp; Qibla. -->
+        <activity
+            android:name=".MonthActivity"
             android:exported="false"
             android:excludeFromRecents="true"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|touchscreen|uiMode|locale|layoutDirection"

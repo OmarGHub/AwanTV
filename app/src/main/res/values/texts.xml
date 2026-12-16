@@ -232,8 +232,9 @@
     <string name="hintClose" formatted="false">"Back  Close"</string>
     <string name="hintEdit" formatted="false">"OK  Edit"</string>
     <string name="hintFavs" formatted="false">"▲  Favourites"</string>
-    <string name="hintHold" formatted="false">"Hold OK  Arrange Home"</string>
+    <string name="hintHold" formatted="false">"Hold OK  Arrange Home or uninstall"</string>
     <string name="hintHoldOk" formatted="false">"OK  Hold"</string>
+    <string name="hintMonths" formatted="false">"◀▶  Months"</string>
     <string name="hintMore" formatted="false">"▼  More"</string>
     <string name="hintMove" formatted="false">"▲▼  Move"</string>
     <string name="hintOpen" formatted="false">"OK  Open"</string>
@@ -297,6 +298,7 @@
     <string name="jakimRow" formatted="false">"JAKIM zone"</string>
     <string name="jumuah" formatted="false">"Jumu'ah"</string>
     <string name="jumuahLabel" formatted="false">"JUMU'AH"</string>
+    <string name="juzToday" formatted="false">"Today's juz: %1$s"</string>
     <string name="kahf" formatted="false">"Surat Al-Kahf today"</string>
     <string name="kahfTonight" formatted="false">"Friday night · Surat Al-Kahf"</string>
     <string name="keyApps" formatted="false">"Apps button"</string>
@@ -372,6 +374,22 @@
     <string name="midnight" formatted="false">"Midnight"</string>
     <string name="minutesAfterOther" formatted="false">"%1$s min"</string>
     <string name="mitLicence" formatted="false">"(MIT licence)"</string>
+    <string name="monthDate" formatted="false">"Date"</string>
+    <string name="monthDay" formatted="false">"Day"</string>
+    <string name="monthFast" formatted="false">"Fasting"</string>
+    <string name="monthHours" formatted="false">"h"</string>
+    <string name="monthImsak" formatted="false">"Imsak"</string>
+    <string name="monthImsakOff" formatted="false">"The fast begins at the Fajr adhan. For an imsak column a little before it as a precaution, set it in Settings › Prayer times › Imsak in Ramadan."</string>
+    <string name="monthImsakOn" formatted="false">"Imsak is %1$s before Fajr as a precaution; the fast begins at the Fajr adhan. Change it in Settings › Prayer times › Imsak in Ramadan."</string>
+    <string name="monthLastTen" formatted="false">"The last ten nights"</string>
+    <string name="monthMinutes" formatted="false">"min"</string>
+    <string name="monthOpen" formatted="false">"The month's times"</string>
+    <string name="monthOpenRamadan" formatted="false">"Ramadan timetable"</string>
+    <string name="monthRange" formatted="false">"%1$s to %2$s"</string>
+    <string name="monthSight" formatted="false">"A month may begin a day earlier or later by the moon's sighting: adjust the Hijri date in Settings › Prayer times › Adjust the times and the date."</string>
+    <string name="monthSightRamadan" formatted="false">"Ramadan may begin a day earlier or later by the moon's sighting: adjust the Hijri date in Settings › Prayer times › Adjust the times and the date."</string>
+    <string name="monthTitle" formatted="false">"Prayer times for %1$s"</string>
+    <string name="monthTitleRamadan" formatted="false">"Ramadan timetable %1$s"</string>
     <string name="more" formatted="false">"MORE"</string>
     <string name="moreFile" formatted="false">"The More row in your order (empty: automatic)"</string>
     <string name="moreNote" formatted="false">"In More · position %1$s"</string>
@@ -597,6 +615,7 @@
     <string name="tzStatusRow" formatted="false">"TV clock"</string>
     <string name="tzStatusHelp" formatted="false">"An hour ahead: the TV counts Morocco as GMT+1; it is GMT · OK for the fix"</string>
     <string name="tzStatusValue" formatted="false">"Needs fixing"</string>
+    <string name="uninstallApp" formatted="false">"Uninstall the app"</string>
     <string name="upToDate" formatted="false">"You have the latest version"</string>
     <string name="updateAgain" formatted="false">"We'll remind you every week until you update; it is also in Settings › About."</string>
     <string name="updateConfirm" formatted="false">"If Android asks whether to update this app, move to Update and press OK. The new Home then comes back."</string>
@@ -638,6 +657,7 @@
     <string name="weatherStatusHelp" formatted="false">"Last update %1$s · Open-Meteo"</string>
     <string name="works" formatted="false">"Working"</string>
     <string name="works_2" formatted="false">"Not reaching"</string>
+    <string name="zakatFitr" formatted="false">"Zakat al-Fitr before the Eid prayer"</string>
     <string-array name="adhkarModes">
         <item>"Off"</item>
         <item>"Extended"</item>
@@ -796,6 +816,16 @@
     <string-array name="news_1_22_0">
         <item>"Spanish"</item>
         <item>"Every screen in Spanish, in the terms of Spain's mosques, with reciters and surahs named in Spanish. Pick it from the globe button on Home."</item>
+    </string-array>
+    <string-array name="news_1_28_0">
+        <item>"Ramadan timetable"</item>
+        <item>"Every day of the month in one table, from Home's month calendar or from Today &amp; Qibla: in Ramadan with the iftar, how long the fast lasts, the last ten nights and the imsak when it is set. ◀▶ turns the month."</item>
+        <item>"Counting down to Ramadan"</item>
+        <item>"From the first of Rajab, the days left until Ramadan with a dua to reach it. In Ramadan the day's juz, the iftar dua, the dua of the last ten nights and a Zakat al-Fitr reminder."</item>
+        <item>"Imsak in Indonesia, Singapore and Algeria"</item>
+        <item>"10 minutes before Fajr by default, as each country's official body sets it. Settings › Prayer times › Imsak in Ramadan changes it."</item>
+        <item>"Uninstall apps"</item>
+        <item>"In All apps, hold OK on an app you installed and choose “Uninstall the app”."</item>
     </string-array>
     <string-array name="news_1_27_0">
         <item>"The TV's clock in Morocco"</item>

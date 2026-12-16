@@ -318,6 +318,12 @@ final class Prefs {
         return cc == null ? city.countryEn : Places.country(cc, t);
     }
 
+    /** A listed or saved place's country code ("SA"), or null when it has none (a place set by coordinates alone). */
+    static String countryCode(City city) {
+        if (CUSTOM.equals(city.id)) return city.countryEn.isEmpty() ? null : codeOf(city.countryEn);
+        return codeOf(city.countryEn);
+    }
+
     private static volatile java.util.Map<String, String> codes;
 
     /** The code of a country as the city list names it in English ("UAE": AE); null when none matches. */
@@ -895,16 +901,22 @@ final class Prefs {
     }
 
     /**
-     * Ramadan's imsak, minutes before Fajr (0, 5, 10, 15, 20). Off by default: suhoor ends at Fajr,
-     * and no official body found publishes a fixed number (Egypt's Dar al-Ifta: stop just before the Fajr adhan;
-     * Dubai's fatwa department: about ten minutes before is a recommended precaution, not an obligation). Malaysia's
-     * is the exception (1.26.0a): JAKIM's timetables give Imsak ten minutes before Subuh in every zone, so with its
-     * method and a zone (in Malaysia) the default is 10.
+     * Ramadan's imsak, minutes before Fajr (0, 5, 10, 15, 20). Off by default: suhoor ends at Fajr, as Saudi
+     * Arabia's Umm al-Qura and Turkey's Diyanet give it (imsak is Fajr itself), and no official body was found
+     * publishing a fixed number for the other countries (Egypt's Dar al-Ifta: stop just before the Fajr adhan;
+     * Dubai's: about ten minutes before is a recommended precaution, not an obligation). Ten where the country's
+     * official body sets it:
+     * Malaysia (1.26.0a), JAKIM's timetables give Imsak ten minutes before Subuh in every zone, so with its method and a
+     * zone; Indonesia (1.28.0), Kemenag's Bimas Islam: "Imsak = 10 menit sebelum Subuh"; Singapore (1.28.0), MUIS
+     * (ask.gov.sg): Imsak ten minutes before Subuh, recommended, eating not forbidden before Subuh; Algeria (1.28.0),
+     * the Ministry of Religious Affairs' fatwa committee, statement 47 (6 April 2022): ten minutes before Fajr.
      */
     static int imsak(Context c) {
         SharedPreferences p = of(c);
         if (p.contains("imsak")) return p.getInt("imsak", 0);
-        return method(c) == Method.JAKIM && !calcOn(c) && Jakim.zone(c) != null ? 10 : 0;
+        if (method(c) == Method.JAKIM && !calcOn(c) && Jakim.zone(c) != null) return 10;
+        String cc = countryCode(city(c));
+        return "ID".equals(cc) || "SG".equals(cc) || "DZ".equals(cc) ? 10 : 0;
     }
 
     static void setImsak(Context c, int minutes) {

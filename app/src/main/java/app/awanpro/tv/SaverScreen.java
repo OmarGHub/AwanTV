@@ -421,9 +421,15 @@ final class SaverScreen {
             // The one gold line (the occasion, or tomorrow's sunnah fast in the evening).
             String occasion = Hijri.notice(c, t, day, now);
             hijri.setText(withOccasion(hijriText, occasion));
+            // The season's lines take turns with it, a minute each, as on Home (Season).
+            java.util.List<Season.Line> lines = new java.util.ArrayList<>();
             String n = note(now);
-            note.setText(n == null ? "" : n);
-            note.setVisibility(n == null ? View.GONE : View.VISIBLE);
+            if (n != null) lines.add(new Season.Line(n, false));
+            if (Prefs.citySet(c)) lines.addAll(Season.lines(c, t, day, now));
+            Season.Line line = lines.isEmpty() ? null : Season.turn(lines, now);
+            note.setTypeface(line != null && line.sacred ? amiri : regular);
+            note.setText(line == null ? "" : line.text);
+            note.setVisibility(line == null ? View.GONE : View.VISIBLE);
             dateLine.setText(withOccasion(t.d(new SimpleDateFormat("EEEE d MMMM", loc).format(now)) + t.sep() + hijriText, occasion));
             onWeather.run();
             dim(now);

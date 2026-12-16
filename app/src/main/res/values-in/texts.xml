@@ -232,8 +232,9 @@
     <string name="hintClose" formatted="false">"Kembali  Tutup"</string>
     <string name="hintEdit" formatted="false">"OK  Edit"</string>
     <string name="hintFavs" formatted="false">"▲  Favorit"</string>
-    <string name="hintHold" formatted="false">"Tahan OK  Atur Layar Utama"</string>
+    <string name="hintHold" formatted="false">"Tahan OK  Atur Layar Utama atau copot"</string>
     <string name="hintHoldOk" formatted="false">"OK  Tahan"</string>
+    <string name="hintMonths" formatted="false">"◀▶  Bulan"</string>
     <string name="hintMore" formatted="false">"▼  Lainnya"</string>
     <string name="hintMove" formatted="false">"▲▼  Pindah"</string>
     <string name="hintOpen" formatted="false">"OK  Buka"</string>
@@ -297,6 +298,7 @@
     <string name="jakimRow" formatted="false">"Zona JAKIM"</string>
     <string name="jumuah" formatted="false">"Jumat"</string>
     <string name="jumuahLabel" formatted="false">"JUMAT"</string>
+    <string name="juzToday" formatted="false">"Juz hari ini: %1$s"</string>
     <string name="kahf" formatted="false">"Surah Al-Kahfi hari ini"</string>
     <string name="kahfTonight" formatted="false">"Malam Jumat · Surah Al-Kahfi"</string>
     <string name="keyApps" formatted="false">"Tombol aplikasi"</string>
@@ -372,6 +374,22 @@
     <string name="midnight" formatted="false">"Tengah malam"</string>
     <string name="minutesAfterOther" formatted="false">"%1$s mnt"</string>
     <string name="mitLicence" formatted="false">"(lisensi MIT)"</string>
+    <string name="monthDate" formatted="false">"Tanggal"</string>
+    <string name="monthDay" formatted="false">"Hari"</string>
+    <string name="monthFast" formatted="false">"Lama puasa"</string>
+    <string name="monthHours" formatted="false">"jam"</string>
+    <string name="monthImsak" formatted="false">"Imsak"</string>
+    <string name="monthImsakOff" formatted="false">"Puasa dimulai saat azan Subuh. Jika ingin kolom imsak sebagai ihtiyat sebelumnya, atur di Setelan › Waktu salat › Imsak saat Ramadan."</string>
+    <string name="monthImsakOn" formatted="false">"Imsak %1$s sebelum Subuh sebagai ihtiyat; puasa dimulai saat azan Subuh. Ubah di Setelan › Waktu salat › Imsak saat Ramadan."</string>
+    <string name="monthLastTen" formatted="false">"Sepuluh malam terakhir"</string>
+    <string name="monthMinutes" formatted="false">"mnt"</string>
+    <string name="monthOpen" formatted="false">"Jadwal bulanan"</string>
+    <string name="monthOpenRamadan" formatted="false">"Imsakiyah"</string>
+    <string name="monthRange" formatted="false">"%1$s sampai %2$s"</string>
+    <string name="monthSight" formatted="false">"Awal bulan bisa maju atau mundur sehari menurut rukyat: sesuaikan tanggal Hijriah di Setelan › Waktu salat › Sesuaikan waktu dan tanggal."</string>
+    <string name="monthSightRamadan" formatted="false">"Awal Ramadan bisa maju atau mundur sehari menurut rukyat: sesuaikan tanggal Hijriah di Setelan › Waktu salat › Sesuaikan waktu dan tanggal."</string>
+    <string name="monthTitle" formatted="false">"Jadwal salat %1$s"</string>
+    <string name="monthTitleRamadan" formatted="false">"Jadwal imsakiyah Ramadan %1$s"</string>
     <string name="more" formatted="false">"LAINNYA"</string>
     <string name="moreFile" formatted="false">"The More row in your order (empty: automatic)"</string>
     <string name="moreNote" formatted="false">"Di Lainnya · posisi %1$s"</string>
@@ -597,6 +615,7 @@
     <string name="tzStatusRow" formatted="false">"TV clock"</string>
     <string name="tzStatusHelp" formatted="false">"An hour ahead: the TV counts Morocco as GMT+1; it is GMT · OK for the fix"</string>
     <string name="tzStatusValue" formatted="false">"Needs fixing"</string>
+    <string name="uninstallApp" formatted="false">"Copot aplikasi"</string>
     <string name="upToDate" formatted="false">"Anda memakai versi terbaru"</string>
     <string name="updateAgain" formatted="false">"Kami akan mengingatkan Anda tiap minggu sampai Anda memperbarui; ini juga ada di Setelan › Tentang."</string>
     <string name="updateConfirm" formatted="false">"Jika Android bertanya apakah akan memperbarui aplikasi ini, pindah ke Perbarui dan tekan OK. Layar Utama yang baru lalu kembali."</string>
@@ -638,6 +657,7 @@
     <string name="weatherStatusHelp" formatted="false">"Pembaruan terakhir %1$s · Open-Meteo"</string>
     <string name="works" formatted="false">"Berfungsi"</string>
     <string name="works_2" formatted="false">"Tidak sampai"</string>
+    <string name="zakatFitr" formatted="false">"Zakat fitrah sebelum salat Idulfitri"</string>
     <string-array name="adhkarModes">
         <item>"Nonaktif"</item>
         <item>"Diperluas"</item>
@@ -796,6 +816,16 @@
     <string-array name="news_1_22_0">
         <item>"Bahasa Spanyol"</item>
         <item>"Semua layar dalam bahasa Spanyol, dengan istilah masjid di Spanyol, dengan nama qari dan surah dalam bahasa Spanyol. Pilih dari tombol globe di Layar Utama."</item>
+    </string-array>
+    <string-array name="news_1_28_0">
+        <item>"Jadwal imsakiyah Ramadan"</item>
+        <item>"Semua hari dalam sebulan di satu tabel, dari kalender bulan di Layar Utama atau dari Hari ini &amp; Kiblat: saat Ramadan dengan buka puasa, lama puasa, sepuluh malam terakhir, dan imsak jika diatur. ◀▶ mengganti bulan."</item>
+        <item>"Hitung mundur Ramadan"</item>
+        <item>"Sejak 1 Rajab, sisa hari menuju Ramadan beserta doa agar sampai kepadanya. Saat Ramadan, juz hari ini, doa berbuka, doa sepuluh malam terakhir, dan pengingat zakat fitrah."</item>
+        <item>"Imsak di Indonesia, Singapura, dan Aljazair"</item>
+        <item>"10 menit sebelum Subuh secara bawaan, sesuai ketetapan lembaga resmi tiap negara. Ubah di Setelan › Waktu salat › Imsak saat Ramadan."</item>
+        <item>"Copot aplikasi"</item>
+        <item>"Di Semua aplikasi, tahan OK pada aplikasi yang Anda pasang lalu pilih “Copot aplikasi”."</item>
     </string-array>
     <string-array name="news_1_27_0">
         <item>"Jam TV di Maroko"</item>

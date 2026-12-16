@@ -232,8 +232,9 @@
     <string name="hintClose" formatted="false">"Kembali  Tutup"</string>
     <string name="hintEdit" formatted="false">"OK  Edit"</string>
     <string name="hintFavs" formatted="false">"▲  Kegemaran"</string>
-    <string name="hintHold" formatted="false">"Tahan OK  Susun Skrin Utama"</string>
+    <string name="hintHold" formatted="false">"Tahan OK  Susun Skrin Utama atau nyahpasang"</string>
     <string name="hintHoldOk" formatted="false">"OK  Tahan"</string>
+    <string name="hintMonths" formatted="false">"◀▶  Bulan"</string>
     <string name="hintMore" formatted="false">"▼  Lagi"</string>
     <string name="hintMove" formatted="false">"▲▼  Alih"</string>
     <string name="hintOpen" formatted="false">"OK  Buka"</string>
@@ -297,6 +298,7 @@
     <string name="jakimRow" formatted="false">"Zon JAKIM"</string>
     <string name="jumuah" formatted="false">"Jumaat"</string>
     <string name="jumuahLabel" formatted="false">"JUMAAT"</string>
+    <string name="juzToday" formatted="false">"Juzuk hari ini: %1$s"</string>
     <string name="kahf" formatted="false">"Surah Al-Kahfi hari ini"</string>
     <string name="kahfTonight" formatted="false">"Malam Jumaat · Surah Al-Kahfi"</string>
     <string name="keyApps" formatted="false">"Butang apl"</string>
@@ -372,6 +374,22 @@
     <string name="midnight" formatted="false">"Tengah malam"</string>
     <string name="minutesAfterOther" formatted="false">"%1$s min"</string>
     <string name="mitLicence" formatted="false">"(lesen MIT)"</string>
+    <string name="monthDate" formatted="false">"Tarikh"</string>
+    <string name="monthDay" formatted="false">"Hari"</string>
+    <string name="monthFast" formatted="false">"Tempoh puasa"</string>
+    <string name="monthHours" formatted="false">"jam"</string>
+    <string name="monthImsak" formatted="false">"Imsak"</string>
+    <string name="monthImsakOff" formatted="false">"Puasa bermula pada azan Subuh. Untuk lajur imsak sebagai ihtiyat sebelumnya, tetapkan dalam Tetapan › Waktu solat › Imsak dalam Ramadan."</string>
+    <string name="monthImsakOn" formatted="false">"Imsak %1$s sebelum Subuh sebagai ihtiyat; puasa bermula pada azan Subuh. Tukar dalam Tetapan › Waktu solat › Imsak dalam Ramadan."</string>
+    <string name="monthLastTen" formatted="false">"Sepuluh malam terakhir"</string>
+    <string name="monthMinutes" formatted="false">"min"</string>
+    <string name="monthOpen" formatted="false">"Jadual bulanan"</string>
+    <string name="monthOpenRamadan" formatted="false">"Jadual Ramadan"</string>
+    <string name="monthRange" formatted="false">"%1$s hingga %2$s"</string>
+    <string name="monthSight" formatted="false">"Bulan mungkin bermula sehari lebih awal atau lewat mengikut rukyah: laraskan tarikh Hijrah dalam Tetapan › Waktu solat › Laraskan waktu dan tarikh."</string>
+    <string name="monthSightRamadan" formatted="false">"Ramadan mungkin bermula sehari lebih awal atau lewat mengikut rukyah: laraskan tarikh Hijrah dalam Tetapan › Waktu solat › Laraskan waktu dan tarikh."</string>
+    <string name="monthTitle" formatted="false">"Waktu solat %1$s"</string>
+    <string name="monthTitleRamadan" formatted="false">"Jadual Ramadan %1$s"</string>
     <string name="more" formatted="false">"LAGI"</string>
     <string name="moreFile" formatted="false">"The More row in your order (empty: automatic)"</string>
     <string name="moreNote" formatted="false">"Dalam Lagi · kedudukan %1$s"</string>
@@ -597,6 +615,7 @@
     <string name="tzStatusRow" formatted="false">"TV clock"</string>
     <string name="tzStatusHelp" formatted="false">"An hour ahead: the TV counts Morocco as GMT+1; it is GMT · OK for the fix"</string>
     <string name="tzStatusValue" formatted="false">"Needs fixing"</string>
+    <string name="uninstallApp" formatted="false">"Nyahpasang apl"</string>
     <string name="upToDate" formatted="false">"Anda mempunyai versi terkini"</string>
     <string name="updateAgain" formatted="false">"Kami akan mengingatkan anda setiap minggu sehingga anda mengemas kini; ia juga ada dalam Tetapan › Perihal."</string>
     <string name="updateConfirm" formatted="false">"Jika Android bertanya sama ada mahu mengemas kini apl ini, pergi ke Kemas kini dan tekan OK. Skrin Utama yang baharu kemudian kembali."</string>
@@ -638,6 +657,7 @@
     <string name="weatherStatusHelp" formatted="false">"Kemas kini terakhir %1$s · Open-Meteo"</string>
     <string name="works" formatted="false">"Berfungsi"</string>
     <string name="works_2" formatted="false">"Tidak sampai"</string>
+    <string name="zakatFitr" formatted="false">"Zakat fitrah sebelum solat sunat Aidilfitri"</string>
     <string-array name="adhkarModes">
         <item>"Mati"</item>
         <item>"Dilanjutkan"</item>
@@ -796,6 +816,16 @@
     <string-array name="news_1_22_0">
         <item>"Bahasa Sepanyol"</item>
         <item>"Setiap skrin dalam bahasa Sepanyol, mengikut istilah masjid di Sepanyol, dengan nama qari dan surah dalam bahasa Sepanyol. Pilih dari butang glob pada Skrin Utama."</item>
+    </string-array>
+    <string-array name="news_1_28_0">
+        <item>"Jadual Ramadan"</item>
+        <item>"Semua hari dalam sebulan dalam satu jadual, dari kalendar bulan di Skrin Utama atau dari Hari ini &amp; Kiblat: dalam Ramadan dengan waktu berbuka, tempoh puasa, sepuluh malam terakhir dan imsak jika ditetapkan. ◀▶ menukar bulan."</item>
+        <item>"Kiraan detik ke Ramadan"</item>
+        <item>"Mulai 1 Rejab, baki hari ke Ramadan bersama doa agar sampai kepadanya. Dalam Ramadan, juzuk hari ini, doa berbuka, doa sepuluh malam terakhir dan peringatan zakat fitrah."</item>
+        <item>"Imsak di Indonesia, Singapura dan Algeria"</item>
+        <item>"10 minit sebelum Subuh secara lalai, seperti yang ditetapkan oleh badan rasmi setiap negara. Tukar dalam Tetapan › Waktu solat › Imsak dalam Ramadan."</item>
+        <item>"Nyahpasang apl"</item>
+        <item>"Dalam Semua apl, tahan OK pada apl yang anda pasang dan pilih “Nyahpasang apl”."</item>
     </string-array>
     <string-array name="news_1_27_0">
         <item>"Jam TV di Maghribi"</item>

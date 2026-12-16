@@ -6,6 +6,30 @@ history is in its repository.
 
 ## [Unreleased]
 
+### The app
+- A Hijri month's prayer times, a day a row (`MonthActivity`), from Home's month calendar (now focusable: Up from
+  Today & Qibla; focused, only its ring, so the days stay readable) and from a pill beside Home on Today & Qibla. In
+  Ramadan the imsakiya: Maghrib as the iftar, the fast's length from Fajr to Maghrib in hours and minutes, the last
+  ten nights marked, an imsak column when the imsak is set, and a line on the imsak and where it is set. It opens on
+  this month (on Ramadan through Sha'ban); Left/Right turn the month, Up/Down move a row; today's row in gold,
+  Fridays' names in gold; a line on the moon's sighting and where to adjust the Hijri date.
+- Imsak in Ramadan: 10 minutes before Fajr by default in Indonesia (Kemenag's Bimas Islam), Singapore (MUIS) and
+  Algeria (the Ministry of Religious Affairs' fatwa committee, statement 47, 2022), as in Malaysia since 1.26.0.
+- All apps: hold OK on an app the viewer installed (not a system app) for "Uninstall the app", Android's own
+  confirmation (as Afnon 0.10); the list is built again without it.
+- Ramadan's count from the first of Rajab (other occasions still from 30 days before). In Arabic "تبقّى على رمضان
+  52 يومًا", "رمضان غدًا بإذن الله" on the last day of Sha'ban, and "رمضان مبارك" from that day's Maghrib, when
+  Ramadan's first night begins.
+- The season's lines (`Season`), under Home's countdown and the screensaver's: from Rajab a dua to reach Ramadan; in
+  Ramadan the day's juz (Fajr to Maghrib), the iftar dua (Abu Dawud 2357, Maghrib to Isha), the dua of the last ten
+  nights (al-Tirmidhi 3513, Isha to Fajr) and Zakat al-Fitr before the Eid prayer (from the 28th to Eid's sunrise).
+  The duas in Amiri, in Arabic in every language.
+- Lines that share a place take turns a minute each, the same minute on Home and the screensaver: Friday's Al-Kahf
+  with the season's line, the evening's sunnah fast with the coming occasion (before, the fast hid it), Ramadan's
+  suhoor line with the juz and the duas.
+- The month table in Turkish: in Ramadan the Fajr column reads "İmsak", as Diyanet's imsakiye.
+- What's new for 1.28.0 in the nine languages.
+
 ## [1.27.0]
 
 ### The app

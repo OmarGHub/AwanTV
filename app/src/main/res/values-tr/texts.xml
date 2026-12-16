@@ -232,8 +232,9 @@
     <string name="hintClose" formatted="false">"Geri  Kapat"</string>
     <string name="hintEdit" formatted="false">"OK  Düzenle"</string>
     <string name="hintFavs" formatted="false">"▲  Favoriler"</string>
-    <string name="hintHold" formatted="false">"OK basılı tut  Ana ekranı düzenle"</string>
+    <string name="hintHold" formatted="false">"OK basılı tut  Ana ekranı düzenle veya kaldır"</string>
     <string name="hintHoldOk" formatted="false">"OK  Basılı tut"</string>
+    <string name="hintMonths" formatted="false">"◀▶  Aylar"</string>
     <string name="hintMore" formatted="false">"▼  Diğer"</string>
     <string name="hintMove" formatted="false">"▲▼  Taşı"</string>
     <string name="hintOpen" formatted="false">"OK  Aç"</string>
@@ -297,6 +298,7 @@
     <string name="jakimRow" formatted="false">"JAKIM bölgesi"</string>
     <string name="jumuah" formatted="false">"Cuma"</string>
     <string name="jumuahLabel" formatted="false">"CUMA"</string>
+    <string name="juzToday" formatted="false">"Günün cüzü: %1$s"</string>
     <string name="kahf" formatted="false">"Bugün Kehf Suresi"</string>
     <string name="kahfTonight" formatted="false">"Cuma gecesi · Kehf Suresi"</string>
     <string name="keyApps" formatted="false">"Uygulamalar düğmesi"</string>
@@ -372,6 +374,22 @@
     <string name="midnight" formatted="false">"Gece yarısı"</string>
     <string name="minutesAfterOther" formatted="false">"%1$s dk"</string>
     <string name="mitLicence" formatted="false">"(MIT lisansı)"</string>
+    <string name="monthDate" formatted="false">"Tarih"</string>
+    <string name="monthDay" formatted="false">"Gün"</string>
+    <string name="monthFast" formatted="false">"Oruç süresi"</string>
+    <string name="monthHours" formatted="false">"sa"</string>
+    <string name="monthImsak" formatted="false">"İhtiyat"</string>
+    <string name="monthImsakOff" formatted="false">"Oruç imsakla başlar. Öncesinde ihtiyat payı için bir sütun isterseniz Ayarlar › Namaz vakitleri › Ramazan'da ihtiyat payı'ndan ayarlayın."</string>
+    <string name="monthImsakOn" formatted="false">"İhtiyat payı imsaktan %1$s önce; oruç imsakla başlar. Ayarlar › Namaz vakitleri › Ramazan'da ihtiyat payı'ndan değiştirilir."</string>
+    <string name="monthLastTen" formatted="false">"Son on gece"</string>
+    <string name="monthMinutes" formatted="false">"dk"</string>
+    <string name="monthOpen" formatted="false">"Ayın vakitleri"</string>
+    <string name="monthOpenRamadan" formatted="false">"İmsakiye"</string>
+    <string name="monthRange" formatted="false">"%1$s – %2$s"</string>
+    <string name="monthSight" formatted="false">"Ay, hilalin görülmesine göre bir gün önce ya da sonra başlayabilir: Hicri tarihi Ayarlar › Namaz vakitleri › Vakitleri ve tarihi ayarla'dan düzeltin."</string>
+    <string name="monthSightRamadan" formatted="false">"Ramazan, hilalin görülmesine göre bir gün önce ya da sonra başlayabilir: Hicri tarihi Ayarlar › Namaz vakitleri › Vakitleri ve tarihi ayarla'dan düzeltin."</string>
+    <string name="monthTitle" formatted="false">"%1$s namaz vakitleri"</string>
+    <string name="monthTitleRamadan" formatted="false">"Ramazan imsakiyesi %1$s"</string>
     <string name="more" formatted="false">"DİĞER"</string>
     <string name="moreFile" formatted="false">"The More row in your order (empty: automatic)"</string>
     <string name="moreNote" formatted="false">"Diğer'de · %1$s. sıra"</string>
@@ -597,6 +615,7 @@
     <string name="tzStatusRow" formatted="false">"TV clock"</string>
     <string name="tzStatusHelp" formatted="false">"An hour ahead: the TV counts Morocco as GMT+1; it is GMT · OK for the fix"</string>
     <string name="tzStatusValue" formatted="false">"Needs fixing"</string>
+    <string name="uninstallApp" formatted="false">"Uygulamayı kaldır"</string>
     <string name="upToDate" formatted="false">"En son sürüm sizde"</string>
     <string name="updateAgain" formatted="false">"Güncelleyene kadar her hafta hatırlatırız; Ayarlar › Hakkında'da da var."</string>
     <string name="updateConfirm" formatted="false">"Android bu uygulamanın güncellenip güncellenmeyeceğini sorarsa Güncelle'ye gelip OK'ye basın. Sonra yeni ana ekran geri gelir."</string>
@@ -638,6 +657,7 @@
     <string name="weatherStatusHelp" formatted="false">"Son güncelleme %1$s · Open-Meteo"</string>
     <string name="works" formatted="false">"Çalışıyor"</string>
     <string name="works_2" formatted="false">"Ulaşılamıyor"</string>
+    <string name="zakatFitr" formatted="false">"Fıtır sadakası bayram namazından önce"</string>
     <string-array name="adhkarModes">
         <item>"Kapalı"</item>
         <item>"Geniş"</item>
@@ -796,6 +816,16 @@
     <string-array name="news_1_22_0">
         <item>"İspanyolca"</item>
         <item>"Her ekran İspanyolca, İspanya'daki camilerin terimleriyle; kâriler ve sureler de İspanyolca adlarıyla. Ana ekrandaki dünya düğmesinden seçin."</item>
+    </string-array>
+    <string-array name="news_1_28_0">
+        <item>"Ramazan imsakiyesi"</item>
+        <item>"Ayın bütün günleri tek tabloda; Ana ekrandaki ay takviminden ya da Bugün ve Kıble'den açılır: Ramazan'da iftar, oruç süresi, son on gece ve ayarlandıysa ihtiyat payı ile. ◀▶ ayı değiştirir."</item>
+        <item>"Ramazan'a geri sayım"</item>
+        <item>"Recep'in ilk gününden itibaren Ramazan'a kalan günler ve ona ulaşma duası. Ramazan'da günün cüzü, iftar duası, son on gecenin duası ve fıtır sadakası hatırlatması."</item>
+        <item>"Endonezya, Singapur ve Cezayir'de ihtiyat payı"</item>
+        <item>"Her ülkenin resmî kurumunun belirlediği gibi, varsayılan olarak imsaktan 10 dakika önce. Ayarlar › Namaz vakitleri › Ramazan'da ihtiyat payı ile değiştirilir."</item>
+        <item>"Uygulama kaldırma"</item>
+        <item>"Tüm uygulamalar'da yüklediğiniz bir uygulamada OK'yi basılı tutun ve “Uygulamayı kaldır”ı seçin."</item>
     </string-array>
     <string-array name="news_1_27_0">
         <item>"Fas'ta TV'nin saati"</item>

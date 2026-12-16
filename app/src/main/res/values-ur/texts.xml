@@ -232,8 +232,9 @@
     <string name="hintClose" formatted="false">"واپس  بند کریں"</string>
     <string name="hintEdit" formatted="false">"OK  ترمیم"</string>
     <string name="hintFavs" formatted="false">"▲  پسندیدہ"</string>
-    <string name="hintHold" formatted="false">"OK دبائے رکھیں  ہوم ترتیب دیں"</string>
+    <string name="hintHold" formatted="false">"OK دبائے رکھیں  ہوم ترتیب دیں یا ان انسٹال کریں"</string>
     <string name="hintHoldOk" formatted="false">"OK  دبائے رکھیں"</string>
+    <string name="hintMonths" formatted="false">"◀▶  مہینے"</string>
     <string name="hintMore" formatted="false">"▼  مزید"</string>
     <string name="hintMove" formatted="false">"▲▼  حرکت"</string>
     <string name="hintOpen" formatted="false">"OK  کھولیں"</string>
@@ -297,6 +298,7 @@
     <string name="jakimRow" formatted="false">"جاکیم زون"</string>
     <string name="jumuah" formatted="false">"جمعہ"</string>
     <string name="jumuahLabel" formatted="false">"نمازِ جمعہ"</string>
+    <string name="juzToday" formatted="false">"آج کا پارہ: %1$s"</string>
     <string name="kahf" formatted="false">"آج سورۃ الکہف"</string>
     <string name="kahfTonight" formatted="false">"شبِ جمعہ · سورۃ الکہف"</string>
     <string name="keyApps" formatted="false">"ایپس کا بٹن"</string>
@@ -372,6 +374,22 @@
     <string name="midnight" formatted="false">"آدھی رات"</string>
     <string name="minutesAfterOther" formatted="false">"%1$s منٹ"</string>
     <string name="mitLicence" formatted="false">"(MIT لائسنس)"</string>
+    <string name="monthDate" formatted="false">"عیسوی تاریخ"</string>
+    <string name="monthDay" formatted="false">"دن"</string>
+    <string name="monthFast" formatted="false">"روزے کا دورانیہ"</string>
+    <string name="monthHours" formatted="false">"گھنٹے"</string>
+    <string name="monthImsak" formatted="false">"امساک"</string>
+    <string name="monthImsakOff" formatted="false">"روزہ اذانِ فجر سے شروع ہوتا ہے۔ اگر اس سے پہلے احتیاطاً امساک کا کالم چاہیے تو اسے ترتیبات › اوقاتِ نماز › رمضان میں امساک سے مقرر کریں۔"</string>
+    <string name="monthImsakOn" formatted="false">"امساک فجر سے %1$s پہلے احتیاطاً ہے، اور روزہ اذانِ فجر سے شروع ہوتا ہے۔ اسے ترتیبات › اوقاتِ نماز › رمضان میں امساک سے بدلیں۔"</string>
+    <string name="monthLastTen" formatted="false">"آخری عشرہ"</string>
+    <string name="monthMinutes" formatted="false">"منٹ"</string>
+    <string name="monthOpen" formatted="false">"مہینے کے اوقات"</string>
+    <string name="monthOpenRamadan" formatted="false">"رمضان کا نظام الاوقات"</string>
+    <string name="monthRange" formatted="false">"%1$s سے %2$s تک"</string>
+    <string name="monthSight" formatted="false">"رؤیتِ ہلال کے مطابق مہینہ ایک دن پہلے یا بعد شروع ہو سکتا ہے: ہجری تاریخ ترتیبات › اوقاتِ نماز › اوقات اور تاریخ کی ایڈجسٹمنٹ سے درست کریں۔"</string>
+    <string name="monthSightRamadan" formatted="false">"رؤیتِ ہلال کے مطابق رمضان ایک دن پہلے یا بعد شروع ہو سکتا ہے: ہجری تاریخ ترتیبات › اوقاتِ نماز › اوقات اور تاریخ کی ایڈجسٹمنٹ سے درست کریں۔"</string>
+    <string name="monthTitle" formatted="false">"%1$s کے اوقاتِ نماز"</string>
+    <string name="monthTitleRamadan" formatted="false">"رمضان %1$s کا نظام الاوقات"</string>
     <string name="more" formatted="false">"مزید"</string>
     <string name="moreFile" formatted="false">"The More row in your order (empty: automatic)"</string>
     <string name="moreNote" formatted="false">"مزید میں · مقام %1$s"</string>
@@ -597,6 +615,7 @@
     <string name="tzStatusRow" formatted="false">"TV clock"</string>
     <string name="tzStatusHelp" formatted="false">"An hour ahead: the TV counts Morocco as GMT+1; it is GMT · OK for the fix"</string>
     <string name="tzStatusValue" formatted="false">"Needs fixing"</string>
+    <string name="uninstallApp" formatted="false">"ایپ ان انسٹال کریں"</string>
     <string name="upToDate" formatted="false">"آپ کے پاس تازہ ترین ورژن ہے"</string>
     <string name="updateAgain" formatted="false">"اپڈیٹ کرنے تک ہم ہر ہفتے یاد دلائیں گے؛ یہ ترتیبات › تعارف میں بھی ہے۔"</string>
     <string name="updateConfirm" formatted="false">"اگر Android پوچھے کہ یہ ایپ اپڈیٹ کریں، تو Update پر جا کر OK دبائیں۔ پھر نیا ہوم واپس آ جائے گا۔"</string>
@@ -638,6 +657,7 @@
     <string name="weatherStatusHelp" formatted="false">"آخری اپڈیٹ %1$s · Open-Meteo"</string>
     <string name="works" formatted="false">"کام کر رہا ہے"</string>
     <string name="works_2" formatted="false">"نہیں پہنچ رہا"</string>
+    <string name="zakatFitr" formatted="false">"صدقۂ فطر عید کی نماز سے پہلے"</string>
     <string-array name="adhkarModes">
         <item>"بند"</item>
         <item>"طویل"</item>
@@ -796,6 +816,16 @@
     <string-array name="news_1_22_0">
         <item>"ہسپانوی"</item>
         <item>"ہر اسکرین ہسپانوی میں، اسپین کی مساجد کی اصطلاحات کے ساتھ، قاریوں اور سورتوں کے نام بھی۔ ہوم پر گلوب کے بٹن سے منتخب کریں۔"</item>
+    </string-array>
+    <string-array name="news_1_28_0">
+        <item>"رمضان کا نظام الاوقات"</item>
+        <item>"مہینے کے سب دن ایک جدول میں، ہوم کے ماہانہ کیلنڈر سے یا «آج کے اوقات اور قبلہ» سے: رمضان میں افطار، روزے کے دورانیے، آخری عشرے اور مقرر ہو تو امساک کے ساتھ۔ ◀▶ سے مہینہ بدلیں۔"</item>
+        <item>"رمضان کی الٹی گنتی"</item>
+        <item>"یکم رجب سے رمضان تک باقی دن، اور اس تک پہنچنے کی دعا۔ رمضان میں آج کا پارہ، افطار کی دعا، آخری عشرے کی دعا اور صدقۂ فطر کی یاد دہانی۔"</item>
+        <item>"انڈونیشیا، سنگاپور اور الجزائر میں امساک"</item>
+        <item>"طے شدہ طور پر فجر سے 10 منٹ پہلے، جیسا کہ ہر ملک کا سرکاری ادارہ مقرر کرتا ہے۔ ترتیبات › اوقاتِ نماز › رمضان میں امساک سے بدلا جا سکتا ہے۔"</item>
+        <item>"ایپس ان انسٹال کریں"</item>
+        <item>"تمام ایپس میں اپنی انسٹال کی ہوئی ایپ پر OK دبائے رکھیں اور «ایپ ان انسٹال کریں» منتخب کریں۔"</item>
     </string-array>
     <string-array name="news_1_27_0">
         <item>"مراکش میں ٹی وی کی گھڑی"</item>

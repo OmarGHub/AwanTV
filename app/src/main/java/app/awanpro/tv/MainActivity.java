@@ -60,7 +60,7 @@ public class MainActivity extends Screen {
 
     // Awan TV adds SAVER: "Screensaver now", between Wi-Fi and Settings; and LANG, the language, between it and Settings.
     private static final int ARCH = 0, WIFI = 1, SETTINGS = 2, F0 = 3, M0 = F0 + FAVS, ALL = M0 + MORES, RADIO = ALL + 1,
-        SAVER = RADIO + 1, LANG = SAVER + 1, NODES = LANG + 1;
+        SAVER = RADIO + 1, LANG = SAVER + 1, CAL = LANG + 1, NODES = CAL + 1;
 
     private final View[] nodes = new View[NODES];
     private final TextView[] cellTag = new TextView[6], cellName = new TextView[6], cellTime = new TextView[6];
@@ -897,23 +897,28 @@ public class MainActivity extends Screen {
         }
         ((LinearLayout.LayoutParams) archSub.getLayoutParams()).topMargin = Ui.ipx(10);
         ((LinearLayout.LayoutParams) archSub2.getLayoutParams()).topMargin = Ui.ipx(4);
+        // The season's lines in other languages (Zakat al-Fitr in Spanish) run a little past the arch: smaller.
+        Screen.fitWidth(archSub2, 0.85f);
         lineHeight(archName, 1.15f);
         lineHeight(archCount, 1f);
         info.setClipChildren(false);
         place(info, 136, 116, ARCH_INFO_W, 352);
     }
 
-    /** The calendar's card; its days are filled by {@link #renderCalendar} once a day. */
+    /**
+     * The calendar's card; its days are filled by {@link #renderCalendar} once a day. OK opens the month's times
+     * (MonthActivity, 1.28.0): focused, only the ring, so the days stay readable.
+     */
     private void buildCalendar() {
         calendar = new LinearLayout(this);
         calendar.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(panelColor);
-        bg.setCornerRadius(Ui.px(24));
-        bg.setStroke(Ui.ipx(3), Tokens.GOLD_400);
-        calendar.setBackground(bg);
         calendar.setPadding(Ui.ipx(22), Ui.ipx(20), Ui.ipx(22), Ui.ipx(20));
-        place(calendar, Tokens.ARCH_X, CAL_Y, Tokens.ARCH_W, CAL_H);
+        FocusTile card = new FocusTile(this, 24);
+        card.setRest(panelColor, Tokens.GOLD_400, 3).setRingOnly().setFocusScale(Tokens.FOCUS_PRESSED_SCALE);
+        card.addView(calendar, new FrameLayout.LayoutParams(-1, -1));
+        card.setOnClickListener(v -> startActivity(new Intent(this, MonthActivity.class)));
+        placeTile(card, Tokens.ARCH_X, CAL_Y, Tokens.ARCH_W, CAL_H);
+        nodes[CAL] = card;
         calendarFor = "";
     }
 
@@ -930,6 +935,8 @@ public class MainActivity extends Screen {
         if (m.days.isEmpty()) return;
         calendarFor = key;
         calendar.removeAllViews();
+        // OK's hint: Ramadan's imsakiya in Ramadan and Sha'ban (which it opens on), else the month's times.
+        nodeLabel[CAL] = t.monthOpen(m.month == IslamicCalendar.RAMADAN || m.month == IslamicCalendar.SHABAN);
 
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
@@ -1070,8 +1077,21 @@ public class MainActivity extends Screen {
         archName.setText(name);
         archSub.setText(sub);
         archSub.setVisibility(sub.isEmpty() ? View.GONE : View.VISIBLE);
-        archSub2.setText(t.d(sub2));
-        archSub2.setVisibility(sub2.isEmpty() ? View.GONE : View.VISIBLE);
+        // The season's lines take turns with it, a minute each (Season): Rajab's dua, Ramadan's juz and duas.
+        java.util.List<Season.Line> second = new java.util.ArrayList<>();
+        if (!sub2.isEmpty()) second.add(new Season.Line(t.d(sub2), false));
+        if (!unset) second.addAll(Season.lines(this, t, day, now));
+        Season.Line line = second.isEmpty() ? null : Season.turn(second, now);
+        archSub2.setTypeface(line != null && line.sacred ? sacred : ui400);
+        if (line != null && line.sacred) {
+            // Amiri draws smaller than Alexandria at one size: 26 against 22, as a span so fitWidth keeps its base.
+            android.text.SpannableString big = new android.text.SpannableString(line.text);
+            big.setSpan(new android.text.style.RelativeSizeSpan(26f / 22f), 0, big.length(), 0);
+            archSub2.setText(big);
+        } else {
+            archSub2.setText(line == null ? "" : line.text);
+        }
+        archSub2.setVisibility(line == null ? View.GONE : View.VISIBLE);
         renderCalendar(now);
 
         for (int i = 0; i < 6; i++) {
@@ -1738,7 +1758,9 @@ public class MainActivity extends Screen {
         boolean up = key == KeyEvent.KEYCODE_DPAD_UP, down = key == KeyEvent.KEYCODE_DPAD_DOWN;
         int to = -1;
         switch (from) {
-            case ARCH: to = right ? F0 : up ? RADIO : -1; break;
+            // The month calendar above the arch's button: Up to it, and from it Up to the radio.
+            case ARCH: to = right ? F0 : up ? CAL : -1; break;
+            case CAL: to = right ? F0 : up ? RADIO : down ? ARCH : -1; break;
             // Six favourites under the header, each going up to what is above it.
             case RADIO: to = left ? ARCH : right ? WIFI : down ? F0 + 3 : -1; break;
             case WIFI: to = left ? RADIO : right ? SAVER : down ? F0 + 4 : -1; break;

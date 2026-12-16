@@ -452,6 +452,7 @@ final class Text {
     String chooseMoreSlot() { return s(R.string.chooseMoreSlot); }
     String hintOpen() { return s(R.string.hintOpen); }
     String hintHold() { return s(R.string.hintHold); }
+    String uninstallApp() { return s(R.string.uninstallApp); }
     String moveEarlier() { return s(R.string.moveEarlier); }
     String moveLater() { return s(R.string.moveLater); }
     String cancel() { return s(R.string.cancel); }
@@ -595,6 +596,12 @@ final class Text {
     /** Each version's lines: {name, where it is or what it does}; NewsActivity.VERSIONS lists the versions. */
     String[][] news(String version) {
         switch (version) {
+            case "1.28.0": {
+                // Its minutes in the viewer's digits.
+                String[] lines = a(R.array.news_1_28_0);
+                for (int i = 0; i < lines.length; i++) lines[i] = d(lines[i]);
+                return pairs(lines, 2);
+            }
             case "1.27.0": {
                 // Its date in the viewer's digits.
                 String[] lines = a(R.array.news_1_27_0);
@@ -1062,6 +1069,9 @@ final class Text {
     String suhoorEndsIn() { return s(R.string.suhoorEndsIn); }
     String fridayLine() { return s(R.string.fridayLine); }
     String fridayEveLine() { return s(R.string.fridayEveLine); }
+    /** Ramadan's day as the day's juz (Season): the Quran in thirty days. */
+    String juzToday(int juz) { return d(s(R.string.juzToday, juz)); }
+    String zakatFitr() { return s(R.string.zakatFitr); }
     String kahfTonight() { return s(R.string.kahfTonight); }
     String ramadanDay(int day) { return d(s(R.string.ramadanDay, day)); }
     String imsakAt(CharSequence time) { return (s(R.string.imsakAt)) + time; }
@@ -1082,6 +1092,30 @@ final class Text {
     String imsakRow() { return s(R.string.imsakRow); }
     String[] imsakChoices() { return a(R.array.imsakChoices); }
     String imsakHelp() { return s(R.string.imsakHelp); }
+
+    // The month's timetable (MonthActivity): Ramadan's imsakiya, or any Hijri month's prayer times
+    String monthTitle(String monthYear) { return s(R.string.monthTitle, monthYear); }
+    String monthTitleRamadan(String year) { return s(R.string.monthTitleRamadan, year); }
+    String monthRange(String from, String to) { return s(R.string.monthRange, from, to); }
+    String monthDay() { return s(R.string.monthDay); }
+    String monthDate() { return s(R.string.monthDate); }
+    String monthImsak() { return s(R.string.monthImsak); }
+    String monthFast() { return s(R.string.monthFast); }
+    String monthHours() { return s(R.string.monthHours); }
+    String monthMinutes() { return s(R.string.monthMinutes); }
+    String monthLastTen() { return s(R.string.monthLastTen); }
+    String monthSight(boolean ramadan) { return s(ramadan ? R.string.monthSightRamadan : R.string.monthSight); }
+    /** Under Ramadan's table: the imsak and where it is set (minutes > 0), or that the fast begins at Fajr and where to add one. */
+    String monthImsak(int minutes) {
+        return minutes > 0 ? s(R.string.monthImsakOn, minutesAfter(minutes)) : s(R.string.monthImsakOff);
+    }
+    /**
+     * The month table's Fajr column in Ramadan: in Turkish "İmsak", as Diyanet's imsakiye names it (the fast begins
+     * then); elsewhere the prayer's name.
+     */
+    String monthFajr(boolean ramadan) { return ramadan && "tr".equals(lang) ? "İmsak" : prayerNames()[0]; }
+    String monthOpen(boolean ramadan) { return s(ramadan ? R.string.monthOpenRamadan : R.string.monthOpen); }
+    String hintMonths() { return s(R.string.hintMonths); }
     String iqamaRow() { return s(R.string.iqamaRow); }
     String[] iqamaModes() {
         return a(R.array.iqamaModes);
@@ -1284,6 +1318,12 @@ final class Text {
         }
         String name = a(R.array.occasion)[kind];
         if (!ar) return d(days == 1 ? s(R.string.occasionTomorrow, name) : s(R.string.occasionInDays, name, days));
+        // Ramadan's count, from the first of Rajab (1.28.0, Omar's words): what is left of the wait.
+        if (kind == Hijri.RAMADAN) {
+            if (days == 1) return "رمضان غدًا بإذن الله";
+            if (days == 2) return "تبقّى على رمضان يومان";
+            return d("تبقّى على رمضان " + days + (days <= 10 ? " أيام" : " يومًا"));
+        }
         if (days == 1) return name + " غدًا";
         if (days == 2) return name + " بعد يومين";
         return d(name + " بعد " + days + (days <= 10 ? " أيام" : " يومًا"));
