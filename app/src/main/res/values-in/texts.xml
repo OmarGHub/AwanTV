@@ -505,6 +505,8 @@
     <string name="radioStatus_5" formatted="false">"Nonaktif"</string>
     <string name="radioStop" formatted="false">"Hentikan"</string>
     <string name="ramadanDay" formatted="false">"Hari ke-%1$s Ramadan"</string>
+    <string name="ramadanLeft" formatted="false">"%1$s hari lagi menuju Ramadan"</string>
+    <string name="ramadanLeftOne" formatted="false">"1 hari lagi menuju Ramadan"</string>
     <string name="rangeValues" formatted="false">"Values: %1$s to %2$s"</string>
     <string name="recitationsCredit" formatted="false">"Bacaan: mp3quran.net · milik para qarinya"</string>
     <string name="recitationsCreditLong" formatted="false">"Bacaan: mp3quran.net (terbuka untuk pengembang mana pun) · milik para qarinya"</string>

@@ -505,6 +505,8 @@
     <string name="radioStatus_5" formatted="false">"Kapalı"</string>
     <string name="radioStop" formatted="false">"Durdur"</string>
     <string name="ramadanDay" formatted="false">"Ramazan'ın %1$s. günü"</string>
+    <string name="ramadanLeft" formatted="false">"Ramazan'a %1$s gün kaldı"</string>
+    <string name="ramadanLeftOne" formatted="false">"Ramazan'a 1 gün kaldı"</string>
     <string name="rangeValues" formatted="false">"Values: %1$s to %2$s"</string>
     <string name="recitationsCredit" formatted="false">"Tilavetler: mp3quran.net · kârilerine aittir"</string>
     <string name="recitationsCreditLong" formatted="false">"Tilavetler: mp3quran.net (her geliştiricinin kullanımına açık) · kârilerine aittir"</string>

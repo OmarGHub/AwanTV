@@ -68,6 +68,11 @@ final class SaverScreen {
     private final TextView clockBig, gregorian, hijri, cityDay, nextLabel, nextFull, clockSmall, dateLine, nextBar;
     /** The gold line under the countdown: Friday's (from Thursday's Maghrib) and Ramadan's. */
     private final TextView note;
+    /**
+     * The gold line under the countdown (1.28.0c, as Home's arch): the coming occasion, Ramadan's count from Rajab,
+     * or tomorrow's sunnah fast. Before, it followed the Hijri date; the adhkar layout now goes without it.
+     */
+    private final TextView occasionLine;
     private final TextView dhikrLabel, dhikrText, dhikrMeta;
     /** The hadith in the full layout's middle (Hadith), and the Hijri line's coming occasion. */
     private final LinearLayout hadithBox;
@@ -151,7 +156,7 @@ final class SaverScreen {
 
         // Full layout. the clock at the start side, the next prayer in the middle
         // of the line with the radio under it, the weather at the end side; under them one date line as on Home
-        // (the Hijri date with the gold notice, the city and the day, the Gregorian date).
+        // (the Hijri date, the city and the day, the Gregorian date).
         topFull = new LinearLayout(c);
         topFull.setOrientation(LinearLayout.VERTICAL);
         clockBig = text(light, 200, CLOCK);
@@ -185,6 +190,18 @@ final class SaverScreen {
         // look as before; it shrinks to fit the centre's width.
         // Smaller to fit the centre's width (to 60%, as before), then "…": Android's own autosize let a long line
         // run out of it (1.18.0b's crop check; "ليلة الجمعة · سورة الكهف · الصلاة على النـ").
+        occasionLine = text(regular, 30, NEXT);
+        occasionLine.setIncludeFontPadding(false);
+        occasionLine.setGravity(Gravity.CENTER);
+        occasionLine.setTextDirection(dir);
+        occasionLine.setMaxLines(1);
+        // Room for the shadda over "تبقّى" and its ى (the arch's line lost them without it, 1.28.0a).
+        occasionLine.setPadding(0, Ui.ipx(5), 0, Ui.ipx(5));
+        Screen.fitWidth(occasionLine, 0.7f);
+        occasionLine.setVisibility(View.GONE);
+        LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(-1, -2);
+        olp.topMargin = Ui.ipx(10);
+        centre.addView(occasionLine, olp);
         note = text(regular, 30, NEXT);
         note.setIncludeFontPadding(false);
         note.setGravity(Gravity.CENTER);
@@ -418,10 +435,12 @@ final class SaverScreen {
             String hijriText = t.d(day.hijriDay + " " + t.hijriMonths()[day.hijriMonth] + " " + day.hijriYear) + t.hijriSuffix();
             gregorian.setText(t.d(new SimpleDateFormat("d MMMM yyyy", loc).format(now)));
             cityDay.setText(t.city() + t.sep() + new SimpleDateFormat("EEEE", loc).format(now));
-            // The coming occasion, within 30 days, after the Hijri date in gold.
-            // The one gold line (the occasion, or tomorrow's sunnah fast in the evening).
+            // The one gold line (the occasion, Ramadan's count from Rajab, or tomorrow's sunnah fast in the evening),
+            // under the countdown; the Hijri date on its own.
             String occasion = Hijri.notice(c, t, day, now);
-            hijri.setText(withOccasion(hijriText, occasion));
+            hijri.setText(hijriText);
+            occasionLine.setText(occasion == null ? "" : occasion);
+            occasionLine.setVisibility(occasion == null ? View.GONE : View.VISIBLE);
             // The season's lines take turns with it, a minute each, as on Home (Season).
             java.util.List<Season.Line> lines = new java.util.ArrayList<>();
             String n = note(now);
@@ -431,7 +450,7 @@ final class SaverScreen {
             note.setTypeface(line != null && line.sacred ? amiri : regular);
             note.setText(line == null ? "" : line.text);
             note.setVisibility(line == null ? View.GONE : View.VISIBLE);
-            dateLine.setText(withOccasion(t.d(new SimpleDateFormat("EEEE d MMMM", loc).format(now)) + t.sep() + hijriText, occasion));
+            dateLine.setText(t.d(new SimpleDateFormat("EEEE d MMMM", loc).format(now)) + t.sep() + hijriText);
             onWeather.run();
             dim(now);
             showPhoto(now);
@@ -523,15 +542,6 @@ final class SaverScreen {
             if (l.getHeight() <= room) break;
         }
         hadithText.setTextSize(TypedValue.COMPLEX_UNIT_PX, Math.max(size, min));
-    }
-
-    /** "… · Ramadan in 23 days" with the occasion in gold, or the line as it is. */
-    private CharSequence withOccasion(String line, String occasion) {
-        if (occasion == null) return line;
-        android.text.SpannableString s = new android.text.SpannableString(line + t.sep() + occasion);
-        s.setSpan(new android.text.style.ForegroundColorSpan(NEXT), s.length() - occasion.length(), s.length(),
-            android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        return s;
     }
 
     /**

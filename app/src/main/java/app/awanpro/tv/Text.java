@@ -1317,12 +1317,21 @@ final class Text {
             return a(R.array.occasionToday)[kind];
         }
         String name = a(R.array.occasion)[kind];
+        // Ramadan's count (1.28.0c): the whole days still left, today not counted, the same number in every language
+        // (on 8 Rajab, with Rajab and Sha'ban of 30, 22 + 30 = 52, though Ramadan is 53 days off).
+        if (kind == Hijri.RAMADAN && !ar && days >= 2) {
+            int left = days - 1;
+            return d(left == 1 ? s(R.string.ramadanLeftOne) : s(R.string.ramadanLeft, left));
+        }
         if (!ar) return d(days == 1 ? s(R.string.occasionTomorrow, name) : s(R.string.occasionInDays, name, days));
-        // Ramadan's count, from the first of Rajab (1.28.0, Omar's words): what is left of the wait.
+        // Ramadan's count in Arabic, Omar's words, with the Arabic counting forms (the strings ramadanLeft and
+        // ramadanLeftOne hold the same for the record).
         if (kind == Hijri.RAMADAN) {
-            if (days == 1) return "رمضان غدًا بإذن الله";
-            if (days == 2) return "تبقّى على رمضان يومان";
-            return d("تبقّى على رمضان " + days + (days <= 10 ? " أيام" : " يومًا"));
+            int left = days - 1;
+            if (left == 0) return "رمضان غدًا بإذن الله";
+            if (left == 1) return "تبقّى على رمضان يوم واحد";
+            if (left == 2) return "تبقّى على رمضان يومان";
+            return d("تبقّى على رمضان " + left + (left <= 10 ? " أيام" : " يومًا"));
         }
         if (days == 1) return name + " غدًا";
         if (days == 2) return name + " بعد يومين";

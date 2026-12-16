@@ -505,6 +505,8 @@
     <string name="radioStatus_5" formatted="false">"Apagada"</string>
     <string name="radioStop" formatted="false">"Detener"</string>
     <string name="ramadanDay" formatted="false">"Día %1$s de Ramadán"</string>
+    <string name="ramadanLeft" formatted="false">"Faltan %1$s días para Ramadán"</string>
+    <string name="ramadanLeftOne" formatted="false">"Falta 1 día para Ramadán"</string>
     <string name="rangeValues" formatted="false">"Values: %1$s to %2$s"</string>
     <string name="recitationsCredit" formatted="false">"Recitaciones: mp3quran.net · de sus recitadores"</string>
     <string name="recitationsCreditLong" formatted="false">"Recitaciones: mp3quran.net (abierto a cualquier desarrollador) · de sus recitadores"</string>
