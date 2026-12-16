@@ -192,7 +192,8 @@ final class SaverScreen {
         note.setMaxLines(1);
         Screen.fitWidth(note, 0.6f);
         note.setVisibility(View.GONE);
-        LinearLayout.LayoutParams ntp = new LinearLayout.LayoutParams(-1, Ui.ipx(30 * 1.4f));
+        // Tall enough for the duas in Amiri, harakat and all (1.28.0b; at 1.4 their line itself did not fit).
+        LinearLayout.LayoutParams ntp = new LinearLayout.LayoutParams(-1, Ui.ipx(30 * 2.2f));
         ntp.topMargin = Ui.ipx(16);
         centre.addView(note, ntp);
         // No divider and no gap: the weather stands on its own at the end side, smaller than the clock.

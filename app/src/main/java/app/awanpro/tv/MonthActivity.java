@@ -164,6 +164,8 @@ public final class MonthActivity extends Screen {
                 two.addView(headText(names[p]));
                 TextView iftar = text(ui500, 18, Tokens.GOLD_400);
                 iftar.setText(t.iftar());
+                // Under Maghrib's name, centred as it (1.28.0a sat it at the start: the right in Arabic).
+                iftar.setGravity(Gravity.CENTER_HORIZONTAL);
                 iftar.setSingleLine(true);
                 iftar.setIncludeFontPadding(false);
                 two.addView(iftar);

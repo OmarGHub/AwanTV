@@ -899,6 +899,11 @@ public class MainActivity extends Screen {
         ((LinearLayout.LayoutParams) archSub2.getLayoutParams()).topMargin = Ui.ipx(4);
         // The season's lines in other languages (Zakat al-Fitr in Spanish) run a little past the arch: smaller.
         Screen.fitWidth(archSub2, 0.85f);
+        // Without the font's padding a TextView cuts what passes its line: the shadda above "تبقّى" and its ى below
+        // (1.28.0a), and the duas' harakat in Amiri (up to a quarter of the size above the line). Room for them,
+        // which also sets the dua a little lower under the count.
+        archSub.setPadding(0, Ui.ipx(4), 0, Ui.ipx(4));
+        archSub2.setPadding(0, Ui.ipx(8), 0, Ui.ipx(4));
         lineHeight(archName, 1.15f);
         lineHeight(archCount, 1f);
         info.setClipChildren(false);

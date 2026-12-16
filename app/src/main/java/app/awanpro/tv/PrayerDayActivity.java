@@ -113,14 +113,15 @@ public class PrayerDayActivity extends Screen {
         boolean ramadan = h[1] == android.icu.util.IslamicCalendar.RAMADAN || h[1] == android.icu.util.IslamicCalendar.SHABAN;
         FocusTile b = pill(Icon.MOON, t.monthOpen(ramadan));
         b.setOnClickListener(v -> startActivity(new Intent(this, MonthActivity.class)));
-        // Home's width, measured as placed (its ring's reach on each side), and a 16px gap.
+        // Home's width, measured as placed (its ring's reach on each side), and a 32px gap: at 16 the focused
+        // pill's ring all but touched Home (1.28.0a).
         homePill.measure(View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
             View.MeasureSpec.makeMeasureSpec(Ui.ipx(72 + 2 * FocusTile.REACH), View.MeasureSpec.EXACTLY));
         float homeW = homePill.getMeasuredWidth() / Ui.px(1) - 2 * FocusTile.REACH;
         // Never over the title: a longer label (another language) is drawn smaller, down to 80%, then cut with "…".
         TextView label = (TextView) ((LinearLayout) b.getChildAt(0)).getChildAt(1);
         float titleW = title.getPaint().measureText(title.getText().toString()) / Ui.px(1);
-        float room = Tokens.COURT_W - titleW - 24 - homeW - 16 - (28 + 28 + 12 + 28);
+        float room = Tokens.COURT_W - titleW - 24 - homeW - 32 - (28 + 28 + 12 + 28);
         float natural = label.getPaint().measureText(label.getText().toString()) / Ui.px(1);
         if (natural > room) {
             label.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, label.getTextSize() * Math.max(0.8f, room / natural));
@@ -128,7 +129,7 @@ public class PrayerDayActivity extends Screen {
             label.setEllipsize(android.text.TextUtils.TruncateAt.END);
             label.setMaxWidth(Ui.ipx(Math.max(0, room)));
         }
-        placeEnd(b, 1920 - (Tokens.COURT_X + Tokens.COURT_W) + homeW + 16, 56, ViewGroup.LayoutParams.WRAP_CONTENT, 72);
+        placeEnd(b, 1920 - (Tokens.COURT_X + Tokens.COURT_W) + homeW + 32, 56, ViewGroup.LayoutParams.WRAP_CONTENT, 72);
         return b;
     }
 

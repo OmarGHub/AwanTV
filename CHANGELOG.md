@@ -28,6 +28,9 @@ history is in its repository.
   with the season's line, the evening's sunnah fast with the coming occasion (before, the fast hid it), Ramadan's
   suhoor line with the juz and the duas.
 - The month table in Turkish: in Ramadan the Fajr column reads "İmsak", as Diyanet's imsakiye.
+- 1.28.0b: the iftar label centred under Maghrib's name; 32px between the month pill and Home (the focused pill's
+  ring all but touched it); room above and below Home's arch lines and a taller screensaver line, so the shadda and
+  the ى of "تبقّى" and the duas' harakat in Amiri are not cut.
 - What's new for 1.28.0 in the nine languages.
 
 ## [1.27.0]
