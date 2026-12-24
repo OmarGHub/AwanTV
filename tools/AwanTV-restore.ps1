@@ -1,4 +1,4 @@
-# AwanTV-restore.ps1 - Version 1.2.0
+# AwanTV-restore.ps1 - Version 1.2.1
 # Undoes AwanTV-install.ps1: turns the Awan TV service off (the TV's own home screen is back at once), puts back
 # the screensaver saved at install, gives the remote's buttons back to a TCL TV's own remapping, and with -Uninstall
 # removes the app. Nothing else on the TV is touched.
@@ -10,7 +10,7 @@
 param([switch]$Uninstall, [switch]$RemoveRecitations, [string]$Device = "")
 
 $ErrorActionPreference = "Continue"  # native adb output on stderr must not abort; failures throw explicitly
-$ScriptVersion = "1.2.0"
+$ScriptVersion = "1.2.1"
 $Pkg = "app.awanpro.tv"
 $Service = "$Pkg/app.awanpro.tv.RemoteKeys"
 # In the Windows package (AwanTV.apk or state\ beside this script) everything is in this folder;
@@ -175,6 +175,7 @@ if (Test-Path $saved) {
 $mark = "app.awanpro.tv.KEY_TARGET_MISSING"
 $keyList = Shell "settings get global CustomKeyList"
 $freed = 0
+$kept = 0
 if ($keyList -and $keyList -ne "null") {
     # PS 5.1 hands a JSON array on as one object: the ForEach-Object takes it apart.
     try { $codes = @(($keyList | ConvertFrom-Json) | ForEach-Object { $_ }) } catch { $codes = @() }
@@ -186,6 +187,8 @@ if ($keyList -and $keyList -ne "null") {
                 # Copied on the TV itself: the entry holds double quotes, which PS 5.1 drops from adb's arguments.
                 # No globbing (set -f) and no word splitting (IFS empty), so it goes as it was.
                 Shell "set -f; IFS=; settings put global CustomKey_$code `$(settings get global AwanSavedKey_$code)" | Out-Null
+                # The saved copy goes only once the entry reads back as it (1.2.1, as Afnon's restore.sh after #41).
+                if ((Shell "settings get global CustomKey_$code") -ne $saved) { $kept++; continue }
             } else {
                 Shell "settings put global CustomKey_$code ''" | Out-Null
             }
@@ -196,6 +199,7 @@ if ($keyList -and $keyList -ne "null") {
 }
 if ($freed -gt 0) { Write-Host "[3/4] Remote buttons back to the TV's own: $freed" }
 else { Write-Host "[3/4] No remote buttons of Awan TV on this TV" }
+if ($kept -gt 0) { Write-Host "      Not put back (saved copy kept, run again): $kept" -ForegroundColor Yellow }
 
 # --- app
 if ($Uninstall) {

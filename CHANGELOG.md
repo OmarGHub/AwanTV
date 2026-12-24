@@ -6,6 +6,16 @@ history is in its repository.
 
 ## [Unreleased]
 
+### The app
+- TCL's key remapping: one key write waits at a time; a newer one drops it (it holds every entry again) and keeps
+  the second's wait for TCL to read a grown list. Two writes waiting in turn could put a saved entry back, delete its
+  copy and then write ours over it, so the TV's own entry was lost (found in the review of Afnon #41, from reading
+  the code; never seen on a TV). Remove Awan TV still writes at once.
+
+### Tools
+- AwanTV-restore 1.2.1: a saved TCL key entry's copy is deleted only once the entry reads back as it; else it is
+  kept and the tool says to run it again.
+
 ## [1.28.0]
 
 ### The app

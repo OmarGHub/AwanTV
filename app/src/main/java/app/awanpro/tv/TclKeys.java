@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.util.Log;
 
@@ -50,6 +51,15 @@ final class TclKeys {
     private static final String MISSING = "app.awanpro.tv.KEY_TARGET_MISSING";
     /** Time for TCL's observer to reread the list before the keys change. */
     private static final long LIST_SETTLE_MS = 1000;
+    /**
+     * One write waits at a time (1.28.1, from the review of Afnon #41): a newer install computes every entry again, so
+     * a write still waiting is dropped. Two waiting writes could run in turn: the first put a saved entry back and
+     * deleted its copy, the second wrote ours over it, and the TV's own entry was lost.
+     */
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static final Object PENDING = new Object();
+    /** Until when (uptimeMillis) TCL may still be reading a list just grown: no key written before. */
+    private static long settleUntil;
     /** Settings.Global key prefix: the entry ours replaced, put back when ours goes (tools/AwanTV-restore.ps1 too). */
     private static final String SAVED = "AwanSavedKey_";
     /** Prefs key prefix where 1.1.0-1.5.0 kept it (SettingsTransfer.LOCAL); moved to {@link #SAVED} once. */
@@ -64,7 +74,7 @@ final class TclKeys {
 
     /** Before Remove Awan TV: every entry of ours emptied (TCL's own put back), at once. */
     static void leave(Context c) {
-        install(c, new java.util.HashMap<>(), new java.util.HashMap<>());
+        install(c, new java.util.HashMap<>(), new java.util.HashMap<>(), true);
     }
 
     private TclKeys() {
@@ -76,6 +86,11 @@ final class TclKeys {
      * written (no WRITE_SECURE_SETTINGS grant); the caller then filters keys itself.
      */
     static boolean install(Context c, Map<Integer, Intent> targets, Map<Integer, Intent> holds) {
+        return install(c, targets, holds, false);
+    }
+
+    /** atOnce: write the keys at once, whatever is waiting (Remove Awan TV cannot wait). */
+    private static boolean install(Context c, Map<Integer, Intent> targets, Map<Integer, Intent> holds, boolean atOnce) {
         if (!available(c)) return false;
         ContentResolver r = c.getContentResolver();
         try {
@@ -117,12 +132,19 @@ final class TclKeys {
             ed.apply();
             Set<String> all = new java.util.LinkedHashSet<>(codes);
             for (Iterator<String> it = values.keys(); it.hasNext(); ) all.add(it.next());
-            if (all.equals(codes)) {
-                // The list as it was: the keys at once (Remove Awan TV cannot wait).
+            // These values hold every entry: a write still waiting has nothing left to do.
+            MAIN.removeCallbacksAndMessages(PENDING);
+            long time = SystemClock.uptimeMillis();
+            if (!all.equals(codes)) {
+                Settings.Global.putString(r, LIST, new JSONArray(all).toString());
+                settleUntil = time + LIST_SETTLE_MS;
+            }
+            if (atOnce || time >= settleUntil) {
+                // The list as it was, read by TCL already: the keys at once.
                 writeKeys(r, values, restored);
             } else {
-                Settings.Global.putString(r, LIST, new JSONArray(all).toString());
-                new Handler(Looper.getMainLooper()).postDelayed(() -> writeKeys(r, values, restored), LIST_SETTLE_MS);
+                // A grown list (now, or within the last second): the keys once TCL has read it.
+                MAIN.postAtTime(() -> writeKeys(r, values, restored), PENDING, settleUntil);
             }
             return true;
         } catch (SecurityException | JSONException e) {
