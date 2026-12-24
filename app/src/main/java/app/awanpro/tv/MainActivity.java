@@ -1064,7 +1064,7 @@ public class MainActivity extends Screen {
         dow.setTime(now);
         if (dow.get(java.util.Calendar.DAY_OF_WEEK) == java.util.Calendar.THURSDAY && !now.before(day.times[PrayerDay.MAGHRIB])) lines.add(t.kahfTonight());
         // The suhoor (or the imsak, when the viewer set one) when the coming Fajr begins a fast: Ramadan's days but
-        // the last one's (its Fajr is Eid's), and Sha'ban's last evening (Ramadan's first suhoor). Before 1.28.1 by
+        // the last one's (its Fajr is Eid's), and Sha'ban's last day (Ramadan's first suhoor). Before 1.28.1 by
         // the day alone: the last day named a suhoor for Eid's morning.
         java.util.Calendar fajrDay = java.util.Calendar.getInstance();
         fajrDay.setTime(day.suhoorEnd);
