@@ -194,8 +194,26 @@ final class Apps {
         return out;
     }
 
+    /**
+     * Saves Home's row as arranged. A saved app that isn't installed just now was never on the row for the viewer to
+     * move, so it keeps its place in the saved list and comes back when installed again (1.28.1; arranging dropped it
+     * before, as Afnon's did until 0.11).
+     */
     static void saveFavourites(Context c, List<String> favs) {
-        prefs(c).edit().putString("favourites", TextUtils.join(",", favs)).apply();
+        // The defaults are not anyone's choice: only what was saved is kept.
+        List<String> saved = prefs(c).contains("favourites") ? favourites(c) : new ArrayList<>();
+        prefs(c).edit().putString("favourites", TextUtils.join(",", keepMissing(c, favs, saved))).apply();
+    }
+
+    /** shown with each saved app that isn't installed put back at its saved place (or the end). */
+    private static List<String> keepMissing(Context c, List<String> shown, List<String> saved) {
+        List<String> out = new ArrayList<>(shown);
+        List<String> installed = installed(c);
+        for (int i = 0; i < saved.size(); i++) {
+            String p = saved.get(i);
+            if (!installed.contains(p) && !out.contains(p)) out.add(Math.min(i, out.size()), p);
+        }
+        return out;
     }
 
     /** The More row as the viewer arranged it (empty until then). */
@@ -206,8 +224,9 @@ final class Apps {
         return out;
     }
 
+    /** The More row as arranged, its saved apps not installed just now kept, as the favourites'. */
     static void saveMore(Context c, List<String> more) {
-        prefs(c).edit().putString("more", TextUtils.join(",", more)).apply();
+        prefs(c).edit().putString("more", TextUtils.join(",", keepMissing(c, more, moreSaved(c)))).apply();
     }
 
     // ---------------------------------------------------------------- one app
