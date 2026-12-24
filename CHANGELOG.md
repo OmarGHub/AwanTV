@@ -7,6 +7,18 @@ history is in its repository.
 ## [Unreleased]
 
 ### The app
+- What's new for 1.28.1 in the nine languages.
+- Today & Qibla closed as it opened on Android 8: `TextView.setLineHeight` is Android 9's. `Screen.lineSpacing` does
+  its steps with `setLineSpacing` (checked against Android 9's android.jar: the newer calls left are guarded). Found by
+  Afnon 0.11.1, as the four below.
+- Key hints read in the screen's direction (`Screen.hintDirection`): in Arabic, Urdu and Persian a hint starting with
+  "OK" was laid out left to right, so OK came after what it does, unlike Back.
+- Today & Qibla with the room direction: the big number is how far to turn from the TV (0 to 180°), as the needle and
+  the words under it; it stayed the bearing from north.
+- Ramadan on Home: the suhoor line only when the coming Fajr begins a fast (none on the last day, whose morning is
+  Eid; the first on Sha'ban's last evening). A Ramadan Friday keeps Al-Kahf, in turn with the Ramadan line, on Home
+  and the screensaver.
+- Arranging the favourites or More keeps the saved apps not installed just now in their places (`Apps.keepMissing`).
 - TCL's key remapping: one key write waits at a time; a newer one drops it (it holds every entry again) and keeps
   the second's wait for TCL to read a grown list. Two writes waiting in turn could put a saved entry back, delete its
   copy and then write ours over it, so the TV's own entry was lost (found in the review of Afnon #41, from reading

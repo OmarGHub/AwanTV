@@ -596,6 +596,7 @@ final class Text {
     /** Each version's lines: {name, where it is or what it does}; NewsActivity.VERSIONS lists the versions. */
     String[][] news(String version) {
         switch (version) {
+            case "1.28.1": return pairs(a(R.array.news_1_28_1), 2);
             case "1.28.0": {
                 // Its minutes in the viewer's digits.
                 String[] lines = a(R.array.news_1_28_0);

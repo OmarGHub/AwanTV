@@ -819,6 +819,18 @@
         <item>"İspanyolca"</item>
         <item>"Her ekran İspanyolca, İspanya'daki camilerin terimleriyle; kâriler ve sureler de İspanyolca adlarıyla. Ana ekrandaki dünya düğmesinden seçin."</item>
     </string-array>
+    <string-array name="news_1_28_1">
+        <item>"Android 8'de Bugün ve Kıble"</item>
+        <item>"Android 8 TV'lerde açılırken kapanıyordu; artık çalışıyor."</item>
+        <item>"Tuş ipuçları"</item>
+        <item>"Sağdan sola dillerde OK artık, Geri gibi, yaptığı işten önce geliyor."</item>
+        <item>"Oda yönüyle Kıble"</item>
+        <item>"Büyük sayı artık TV'den ne kadar dönüleceğini gösteriyor, ibre ve altındaki yazı gibi."</item>
+        <item>"Ramazan"</item>
+        <item>"Sabahı bayram olan son günde sahur gösterilmiyor; ilk sahur Şaban'ın son akşamı görünüyor. Ramazan cumalarında Kehf Suresi hatırlatması sahur satırıyla sırayla gösteriliyor."</item>
+        <item>"Favoriler"</item>
+        <item>"Düzenlemek, şu an yüklü olmayan bir uygulamayı artık listeden çıkarmıyor; yeniden yüklenince yerine dönüyor."</item>
+    </string-array>
     <string-array name="news_1_28_0">
         <item>"Ramazan imsakiyesi"</item>
         <item>"Ayın bütün günleri tek tabloda; Ana ekrandaki ay takviminden ya da Bugün ve Kıble'den açılır: Ramazan'da iftar, oruç süresi, son on gece ve ayarlandıysa ihtiyat payı ile. ◀▶ ayı değiştirir."</item>

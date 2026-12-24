@@ -819,6 +819,18 @@
         <item>"Bahasa Spanyol"</item>
         <item>"Semua layar dalam bahasa Spanyol, dengan istilah masjid di Spanyol, dengan nama qari dan surah dalam bahasa Spanyol. Pilih dari tombol globe di Layar Utama."</item>
     </string-array>
+    <string-array name="news_1_28_1">
+        <item>"Hari ini &amp; Kiblat di Android 8"</item>
+        <item>"Sebelumnya tertutup saat dibuka di TV Android 8; kini berfungsi."</item>
+        <item>"Petunjuk tombol"</item>
+        <item>"Dalam bahasa kanan ke kiri, OK kini muncul sebelum fungsinya, seperti Kembali."</item>
+        <item>"Kiblat dengan arah ruangan"</item>
+        <item>"Angka besar kini menunjukkan seberapa jauh berputar dari TV, seperti jarum dan tulisan di bawahnya."</item>
+        <item>"Ramadan"</item>
+        <item>"Tidak ada sahur di hari terakhir, karena paginya Idulfitri; sahur pertama tampil pada malam terakhir Syakban. Pada Jumat Ramadan, pengingat Al-Kahfi bergantian dengan baris sahur."</item>
+        <item>"Favorit"</item>
+        <item>"Mengatur favorit tidak lagi membuang aplikasi yang sedang tidak terpasang; aplikasi itu kembali ke tempatnya saat dipasang lagi."</item>
+    </string-array>
     <string-array name="news_1_28_0">
         <item>"Jadwal imsakiyah Ramadan"</item>
         <item>"Semua hari dalam sebulan di satu tabel, dari kalender bulan di Layar Utama atau dari Hari ini &amp; Kiblat: saat Ramadan dengan buka puasa, lama puasa, sepuluh malam terakhir, dan imsak jika diatur. ◀▶ mengganti bulan."</item>

@@ -819,6 +819,18 @@
         <item>"Spanish"</item>
         <item>"Every screen in Spanish, in the terms of Spain's mosques, with reciters and surahs named in Spanish. Pick it from the globe button on Home."</item>
     </string-array>
+    <string-array name="news_1_28_1">
+        <item>"Today &amp; Qibla on Android 8"</item>
+        <item>"It closed as it opened on Android 8 TVs; now it works."</item>
+        <item>"Key hints"</item>
+        <item>"In right-to-left languages OK now comes before what it does, as Back does."</item>
+        <item>"The Qibla with the room direction"</item>
+        <item>"The big number is now how far to turn from the TV, as the needle and the words under it."</item>
+        <item>"Ramadan"</item>
+        <item>"No suhoor on its last day, whose morning is Eid; the first suhoor shows on Sha'ban's last evening. On a Ramadan Friday, Al-Kahf takes turns with the suhoor line."</item>
+        <item>"Favourites"</item>
+        <item>"Arranging them no longer drops an app that isn't installed just now; it comes back to its place when installed again."</item>
+    </string-array>
     <string-array name="news_1_28_0">
         <item>"Ramadan timetable"</item>
         <item>"Every day of the month in one table, from Home's month calendar or from Today &amp; Qibla: in Ramadan with the iftar, how long the fast lasts, the last ten nights and the imsak when it is set. ◀▶ turns the month."</item>

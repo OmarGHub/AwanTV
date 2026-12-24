@@ -819,6 +819,18 @@
         <item>"Espagnol"</item>
         <item>"Tous les écrans en espagnol, dans les termes des mosquées d'Espagne, avec les récitateurs et les sourates nommés en espagnol. Choisissez cette langue avec le bouton globe de l'accueil."</item>
     </string-array>
+    <string-array name="news_1_28_1">
+        <item>"Aujourd'hui et qibla sous Android 8"</item>
+        <item>"L'écran se fermait à l'ouverture sur les téléviseurs Android 8 ; il fonctionne désormais."</item>
+        <item>"Aides des touches"</item>
+        <item>"Dans les langues de droite à gauche, OK vient désormais avant ce qu'il fait, comme Retour."</item>
+        <item>"La qibla et l'orientation de la pièce"</item>
+        <item>"Le grand nombre indique désormais de combien tourner depuis le téléviseur, comme l'aiguille et le texte dessous."</item>
+        <item>"Ramadan"</item>
+        <item>"Plus de suhoor le dernier jour, dont le matin est l'Aïd ; le premier suhoor s'affiche le dernier soir de cha'bane. Le vendredi du Ramadan, le rappel d'Al-Kahf alterne avec la ligne du suhoor."</item>
+        <item>"Favoris"</item>
+        <item>"Les organiser ne retire plus une appli non installée pour l'instant ; elle reprend sa place une fois réinstallée."</item>
+    </string-array>
     <string-array name="news_1_28_0">
         <item>"Calendrier du Ramadan"</item>
         <item>"Tous les jours du mois dans un seul tableau, depuis le calendrier du mois de l'accueil ou depuis Aujourd'hui et qibla : pendant le Ramadan avec l'iftar, la durée du jeûne, les dix dernières nuits et l'imsak s'il est réglé. ◀▶ change de mois."</item>

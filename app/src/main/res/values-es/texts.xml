@@ -819,6 +819,18 @@
         <item>"Español"</item>
         <item>"Todas las pantallas en español, con los términos de las mezquitas de España, y los recitadores y las suras con sus nombres en español. Elígelo con el botón del globo en inicio."</item>
     </string-array>
+    <string-array name="news_1_28_1">
+        <item>"Hoy y qibla en Android 8"</item>
+        <item>"Se cerraba al abrirse en los televisores con Android 8; ahora funciona."</item>
+        <item>"Ayudas de los botones"</item>
+        <item>"En los idiomas de derecha a izquierda, OK va ahora antes de lo que hace, como Atrás."</item>
+        <item>"La qibla con la orientación de la sala"</item>
+        <item>"El número grande indica ahora cuánto girar desde el televisor, como la aguja y el texto de debajo."</item>
+        <item>"Ramadán"</item>
+        <item>"Ya no hay suhur el último día, cuya mañana es el Eid; el primer suhur aparece la última tarde de shaabán. Los viernes de Ramadán, el recordatorio de Al-Kahf se alterna con la línea del suhur."</item>
+        <item>"Favoritos"</item>
+        <item>"Ordenarlos ya no quita una app que ahora no está instalada; vuelve a su sitio al instalarla de nuevo."</item>
+    </string-array>
     <string-array name="news_1_28_0">
         <item>"Calendario de Ramadán"</item>
         <item>"Todos los días del mes en una sola tabla, desde el calendario del mes en Inicio o desde Hoy y qibla: en Ramadán con el iftar, la duración del ayuno, las diez últimas noches y el imsak si está activado. ◀▶ cambia de mes."</item>
