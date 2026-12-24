@@ -419,6 +419,9 @@ public class PrayerDayActivity extends Screen {
             double relative = ((day.qibla - facing) % 360 + 360) % 360;
             dial.setNorth((360 - facing) % 360);
             dial.setBearing(relative);
+            // The big number too: how far to turn from the TV, either way (1.28.1; it stayed the bearing from north,
+            // so 157° could stand beside "ahead of you". Afnon 0.11.1).
+            degrees.setText(t.d(Math.round(Math.min(relative, 360 - relative)) + "°"));
             northLabel.setText(t.tvMarker());
             direction.setText(t.qiblaRelative(relative));
             qiblaHint.setText(t.facingLine(facing));
