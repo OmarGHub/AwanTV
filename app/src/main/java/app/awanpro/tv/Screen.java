@@ -269,7 +269,7 @@ abstract class Screen extends Activity {
         verse.setText("إِنَّ الصَّلَاةَ كَانَتْ\nعَلَى الْمُؤْمِنِينَ\nكِتَابًا مَّوْقُوتًا");
         verse.setGravity(Gravity.CENTER_HORIZONTAL);
         verse.setTextDirection(View.TEXT_DIRECTION_RTL);
-        verse.setLineHeight(Ui.ipx(32 * 1.55f));
+        lineSpacing(verse, Ui.ipx(32 * 1.55f));
         place(verse, 156, 238, 480, ViewGroup.LayoutParams.WRAP_CONTENT);
 
         TextView ref = text(ui400, 20, Tokens.MIST_400);
@@ -746,6 +746,15 @@ abstract class Screen extends Activity {
         v.setTextSize(TypedValue.COMPLEX_UNIT_PX, Ui.px(sizeDesignPx));
         v.setTextColor(color);
         return v;
+    }
+
+    /**
+     * The distance between a text's lines, in px: Android 9's TextView.setLineHeight, which Android 8 lacks (it threw
+     * there and closed Today & Qibla, 1.28.1; found by Afnon 0.11.1). The same steps as that method's own body.
+     */
+    static void lineSpacing(TextView v, int px) {
+        int font = v.getPaint().getFontMetricsInt(null);
+        if (px != font) v.setLineSpacing(px - font, 1f);
     }
 
     /**
