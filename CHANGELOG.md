@@ -6,8 +6,10 @@ history is in its repository.
 
 ## [Unreleased]
 
+## [1.28.1]
+
 ### The app
-- What's new for 1.28.1 in the nine languages.
+- What's new for 1.28.1 in the nine languages: the five fixes below that a viewer sees.
 - Today & Qibla closed as it opened on Android 8: `TextView.setLineHeight` is Android 9's. `Screen.lineSpacing` does
   its steps with `setLineSpacing` (checked against Android 9's android.jar: the newer calls left are guarded). Found by
   Afnon 0.11.1, as the four below.
@@ -15,9 +17,9 @@ history is in its repository.
   "OK" was laid out left to right, so OK came after what it does, unlike Back.
 - Today & Qibla with the room direction: the big number is how far to turn from the TV (0 to 180°), as the needle and
   the words under it; it stayed the bearing from north.
-- Ramadan on Home: the suhoor line only when the coming Fajr begins a fast (none on the last day, whose morning is
-  Eid; the first on Sha'ban's last day, from its Fajr). A Ramadan Friday keeps Al-Kahf, in turn with the Ramadan line, on Home
-  and the screensaver.
+- Ramadan on Home: the suhoor line only when the coming Fajr begins a fast (none on the last day, as the next morning
+  is Eid; the first on Sha'ban's last day, from its Fajr). A Ramadan Friday keeps Al-Kahf, in turn with the Ramadan
+  line, on Home and the screensaver.
 - The room direction's keys (5°, 45°) in the screen's digits: Arabic's were written Eastern beside a screen in
   Western digits, and the other languages stayed Western with Eastern digits chosen.
 - Arranging the favourites or More keeps the saved apps not installed just now in their places (`Apps.keepMissing`).
