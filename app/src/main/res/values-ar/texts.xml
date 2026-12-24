@@ -534,7 +534,7 @@
     <string name="roomButton" formatted="false">"تغيير اتجاه الغرفة"</string>
     <string name="roomButton_2" formatted="false">"حدّد اتجاه الغرفة"</string>
     <string name="roomHelp" formatted="false">"لمعرفة القبلة بالنسبة لمكان جلوسك"</string>
-    <string name="roomKeys" formatted="false">"◀ ▶  ٥°     ▲ ▼  ٤٥°     OK  حفظ     رجوع  إلغاء"</string>
+    <string name="roomKeys" formatted="false">"◀ ▶  5°     ▲ ▼  45°     OK  حفظ     رجوع  إلغاء"</string>
     <string name="roomTip" formatted="false">"قف مواجهًا للتلفاز، وافتح تطبيق البوصلة في هاتفك وأمسكه مستويًا أمامك، ثم اضبط الرقم هنا على ما تقرؤه. يكفي ذلك مرة واحدة ما دام التلفاز في مكانه."</string>
     <string name="roomTitle" formatted="false">"اتجاه الغرفة"</string>
     <string name="rowNow" formatted="false">"الآن"</string>

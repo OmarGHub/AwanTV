@@ -18,6 +18,8 @@ history is in its repository.
 - Ramadan on Home: the suhoor line only when the coming Fajr begins a fast (none on the last day, whose morning is
   Eid; the first on Sha'ban's last day, from its Fajr). A Ramadan Friday keeps Al-Kahf, in turn with the Ramadan line, on Home
   and the screensaver.
+- The room direction's keys (5°, 45°) in the screen's digits: Arabic's were written Eastern beside a screen in
+  Western digits, and the other languages stayed Western with Eastern digits chosen.
 - Arranging the favourites or More keeps the saved apps not installed just now in their places (`Apps.keepMissing`).
 - TCL's key remapping: one key write waits at a time; a newer one drops it (it holds every entry again) and keeps
   the second's wait for TCL to read a grown list. Two writes waiting in turn could put a saved entry back, delete its

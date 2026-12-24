@@ -1037,7 +1037,8 @@ final class Text {
     String roomTip() {
         return s(R.string.roomTip);
     }
-    String roomKeys() { return s(R.string.roomKeys); }
+    // In the screen's digits (1.28.1b: Arabic's were written Eastern, beside a screen in Western digits).
+    String roomKeys() { return d(s(R.string.roomKeys)); }
     String hintQibla() { return s(R.string.hintQibla); }
     String hintTimes() { return s(R.string.hintTimes); }
 
