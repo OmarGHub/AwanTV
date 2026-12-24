@@ -1054,21 +1054,28 @@ public class MainActivity extends Screen {
         String[] names = t.prayerNames();
         if (day.friday) names[PrayerDay.DHUHR] = t.jumuah();
         String label = t.nextPrayer(), name = names[day.nextIndex];
-        String sub2 = "";
+        // The lines under the gold one, a minute each with the season's (Season): Friday's Al-Kahf, and Ramadan's
+        // suhoor; in Ramadan both (1.28.1: a Ramadan Friday kept no Al-Kahf before).
+        java.util.List<String> lines = new java.util.ArrayList<>();
         if (day.friday && day.nextIndex == PrayerDay.DHUHR) label = t.jumuahLabel();
-        if (day.friday && now.before(day.times[PrayerDay.MAGHRIB])) sub2 = t.kahf();
+        if (day.friday && now.before(day.times[PrayerDay.MAGHRIB])) lines.add(t.kahf());
         // Friday's night begins at Thursday's Maghrib.
         java.util.Calendar dow = java.util.Calendar.getInstance();
         dow.setTime(now);
-        if (dow.get(java.util.Calendar.DAY_OF_WEEK) == java.util.Calendar.THURSDAY && !now.before(day.times[PrayerDay.MAGHRIB])) sub2 = t.kahfTonight();
-        if (day.ramadan) {
-            // The imsak instead, when the viewer set one (Settings > Prayer times).
+        if (dow.get(java.util.Calendar.DAY_OF_WEEK) == java.util.Calendar.THURSDAY && !now.before(day.times[PrayerDay.MAGHRIB])) lines.add(t.kahfTonight());
+        // The suhoor (or the imsak, when the viewer set one) when the coming Fajr begins a fast: Ramadan's days but
+        // the last one's (its Fajr is Eid's), and Sha'ban's last evening (Ramadan's first suhoor). Before 1.28.1 by
+        // the day alone: the last day named a suhoor for Eid's morning.
+        java.util.Calendar fajrDay = java.util.Calendar.getInstance();
+        fajrDay.setTime(day.suhoorEnd);
+        boolean todaysFajr = fajrDay.get(java.util.Calendar.DAY_OF_YEAR) == dow.get(java.util.Calendar.DAY_OF_YEAR);
+        if (todaysFajr ? day.ramadan : day.ishaRamadan) {
             Date imsak = Jumuah.imsak(this, day);
-            sub2 = imsak != null ? t.imsakAt(time(imsak, 1f)) : t.suhoorEnds(time(day.suhoorEnd, 1f).toString());
-            if (day.nextIndex == PrayerDay.MAGHRIB) {
-                label = t.iftarIn();
-                name = t.iftar();
-            }
+            lines.add(imsak != null ? t.imsakAt(time(imsak, 1f)) : t.suhoorEnds(time(day.suhoorEnd, 1f).toString()));
+        }
+        if (day.ramadan && day.nextIndex == PrayerDay.MAGHRIB) {
+            label = t.iftarIn();
+            name = t.iftar();
         }
         // The coming occasion (Ramadan, the two Eids, Arafah) from 30 days before, in gold; in the
         // evening tomorrow's sunnah fast in its place (Hijri.notice).
@@ -1084,7 +1091,7 @@ public class MainActivity extends Screen {
         archSub.setVisibility(sub.isEmpty() ? View.GONE : View.VISIBLE);
         // The season's lines take turns with it, a minute each (Season): Rajab's dua, Ramadan's juz and duas.
         java.util.List<Season.Line> second = new java.util.ArrayList<>();
-        if (!sub2.isEmpty()) second.add(new Season.Line(t.d(sub2), false));
+        for (String l : lines) second.add(new Season.Line(t.d(l), false));
         if (!unset) second.addAll(Season.lines(this, t, day, now));
         Season.Line line = second.isEmpty() ? null : Season.turn(second, now);
         archSub2.setTypeface(line != null && line.sacred ? sacred : ui400);

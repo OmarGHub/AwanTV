@@ -445,6 +445,9 @@ final class SaverScreen {
             java.util.List<Season.Line> lines = new java.util.ArrayList<>();
             String n = note(now);
             if (n != null) lines.add(new Season.Line(n, false));
+            // Ramadan's line comes first in note(): a Ramadan Friday keeps its own line too, in turn (1.28.1).
+            String friday = fridayNote(now);
+            if (friday != null && !friday.equals(n)) lines.add(new Season.Line(friday, false));
             if (Prefs.citySet(c)) lines.addAll(Season.lines(c, t, day, now));
             Season.Line line = lines.isEmpty() ? null : Season.turn(lines, now);
             note.setTypeface(line != null && line.sacred ? amiri : regular);
@@ -709,6 +712,11 @@ final class SaverScreen {
             String end = imsak != null ? t.imsakAt(Screen.clock(t, imsak, h24, 1f)) : t.suhoorEnds(Screen.clock(t, day.suhoorEnd, h24, 1f).toString());
             return t.ramadanDay(day.hijriDay) + t.sep() + end;
         }
+        return fridayNote(now);
+    }
+
+    /** From Thursday's Maghrib to Friday's: Al-Kahf and the salawat on the Prophet; else null. */
+    private String fridayNote(Date now) {
         if (day.friday && now.before(day.times[PrayerDay.MAGHRIB])) return t.fridayLine();
         java.util.Calendar cal = java.util.Calendar.getInstance();
         cal.setTime(now);
