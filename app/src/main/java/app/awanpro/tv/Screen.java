@@ -381,10 +381,19 @@ abstract class Screen extends Activity {
         for (int i = 0; i < h.size(); i++) {
             TextView v = text(ui400, 22, Tokens.MIST_400);
             v.setText(h.get(i));
+            hintDirection(v);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
             if (i > 0) lp.setMarginStart(Ui.ipx(40));
             hints.addView(v, lp);
         }
+    }
+
+    /**
+     * A key hint reads in the screen's direction, its key first: one starting with Latin letters ("OK  …") was laid out
+     * left to right in Arabic, so OK came after what it does, while "رجوع  …" came before (1.28.1; Afnon 0.11.1).
+     */
+    void hintDirection(TextView v) {
+        v.setTextDirection(rtl ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR);
     }
 
     /** The connected Wi-Fi network's name, or null when there is none or it can't be read. */

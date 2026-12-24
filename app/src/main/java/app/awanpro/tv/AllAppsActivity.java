@@ -139,6 +139,7 @@ public class AllAppsActivity extends Screen {
         who.setOrientation(LinearLayout.VERTICAL);
         infoName = text(ui500, 30, Tokens.PLASTER_100);
         infoNote = text(ui400, 22, Tokens.MIST_400);
+        hintDirection(infoNote);
         who.addView(infoName);
         who.addView(infoNote);
         ((LinearLayout.LayoutParams) infoNote.getLayoutParams()).topMargin = Ui.ipx(6);
@@ -151,6 +152,7 @@ public class AllAppsActivity extends Screen {
         for (int i = 0; i < h.size(); i++) {
             TextView k = text(ui400, 22, Tokens.MIST_400);
             k.setText(h.get(i));
+            hintDirection(k);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
             if (i > 0) lp.setMarginStart(Ui.ipx(36));
             keys.addView(k, lp);
