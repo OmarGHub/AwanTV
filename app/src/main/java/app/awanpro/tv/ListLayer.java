@@ -64,7 +64,9 @@ final class ListLayer {
             TextView line = s.text(s.ui400, 20, Tokens.MIST_400);
             line.setText(note);
             line.setLineSpacing(0, 1.25f);
-            card.addView(line);
+            LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(-1, -2);
+            nlp.topMargin = Ui.ipx(8);  // clear of the title's low letters
+            card.addView(line, nlp);
         }
 
         ScrollView scroll = new ScrollView(s);

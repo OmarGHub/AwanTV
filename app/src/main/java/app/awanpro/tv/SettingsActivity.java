@@ -2348,7 +2348,10 @@ public class SettingsActivity extends Screen {
         if (sub != null) {
             TextView line = text(ui400, 20, Tokens.MIST_400);
             line.setText(sub);
-            card.addView(line);
+            // Clear of the title's low letters (the م of "الرقم").
+            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-1, -2);
+            slp.topMargin = Ui.ipx(8);
+            card.addView(line, slp);
         }
 
         ScrollView scroll = new ScrollView(this);

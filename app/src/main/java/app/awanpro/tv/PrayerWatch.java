@@ -206,8 +206,10 @@ final class PrayerWatch {
         words.addView(label);
         words.addView(title);
         words.addView(sub);
+        // Clear of the line above: the hamza of "الأذان" met its low letters.
+        ((LinearLayout.LayoutParams) title.getLayoutParams()).topMargin = Ui.ipx(7);
         Screen.lineHeight(title, 1.1f);
-        ((LinearLayout.LayoutParams) sub.getLayoutParams()).topMargin = Ui.ipx(4);
+        ((LinearLayout.LayoutParams) sub.getLayoutParams()).topMargin = Ui.ipx(6);
         LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(0, -2, 1);
         wlp.setMarginStart(Ui.ipx(20));
         row.addView(words, wlp);
