@@ -1721,7 +1721,7 @@ public class SettingsActivity extends Screen {
         }
     }
 
-    /** The adhan recording for every prayer but Fajr, or for Fajr: a list that plays each voice as focus reaches it. */
+    /** The adhan recording for every prayer but Fajr, or for Fajr: a list that plays each voice as focus moves to it. */
     private Row voiceRow(boolean fajr) {
         return new Row(VALUE) {
             String label() { return fajr ? t.fajrVoiceRow() : t.voiceRow(); }
@@ -1746,7 +1746,7 @@ public class SettingsActivity extends Screen {
         };
     }
 
-    /** Fajr's adhan level, each heard in the chosen voice as focus reaches it; Back keeps it as it was. */
+    /** Fajr's adhan level, each heard in the chosen voice as focus moves to it; Back keeps it as it was. */
     private void openFajrLevel() {
         int[] levels = Prefs.FAJR_LEVELS;
         String[] names = new String[levels.length];
@@ -2273,7 +2273,10 @@ public class SettingsActivity extends Screen {
         openChooser(title, items, selected, pick, null);
     }
 
-    /** onFocus, if given, hears each item as focus reaches it (the adhan list plays that voice). */
+    /**
+     * onFocus, if given, hears each item the focus moves to (the adhan list plays that voice), but not the one the list
+     * opens on: opening a list plays nothing (1.29.0; Afnon 0.12).
+     */
     private void openChooser(String title, String[] items, int selected, IntConsumer pick, IntConsumer onFocus) {
         openChooser(title, null, items, selected, pick, onFocus);
     }
@@ -2317,6 +2320,7 @@ public class SettingsActivity extends Screen {
         list.setOrientation(LinearLayout.VERTICAL);
         list.setClipChildren(false);
         FocusTile first = null;
+        final boolean[] opened = {false};
         for (int i = 0; i < items.length; i++) {
             final int index = i;
             boolean chosen = i == selected;
@@ -2332,7 +2336,7 @@ public class SettingsActivity extends Screen {
             item.addView(v, new FrameLayout.LayoutParams(-1, -1));
             item.setLook(f -> {
                 v.setTextColor(f ? Tokens.LAPIS_900 : (chosen ? Tokens.GOLD_400 : Tokens.PLASTER_100));
-                if (f && onFocus != null) onFocus.accept(index);
+                if (f && onFocus != null && opened[0]) onFocus.accept(index);
             });
             item.setOnClickListener(x -> {
                 pick.accept(index);
@@ -2358,7 +2362,10 @@ public class SettingsActivity extends Screen {
         // The key hints over the dimmed screen, not under it: they are the chooser's own ("Back  Later" on the first run).
         hints.bringToFront();
         FocusTile start = first;
-        if (start != null) root.post(start::requestFocus);
+        root.post(() -> {
+            if (start != null) start.requestFocus();
+            opened[0] = true;
+        });
         List<String> h = new ArrayList<>();
         h.add(t.hintMove());
         h.add(t.hintChoose());
