@@ -145,11 +145,29 @@ public class MainActivity extends Screen {
         super.onNewIntent(intent);
         boolean changed = loadSettings(intent);
         if (changed) build();
+        else closeOver();
         // Home key from anywhere: back to Home with focus on the first favourite app. Posted, because the window puts back its previously focused view when it regains
         // focus after onNewIntent.
         root.post(this::focusStart);
         takeSaverBefore(intent);
         runTest(intent);
+    }
+
+    /**
+     * The Home button closes what is open over Home (1.29.0; Afnon 0.12): a list, the radio card (the radio plays on),
+     * the reminder. Not What's new, a newer version or the TV clock's notice: Home also comes this way by itself, after
+     * an update or over the TV's own home, and they would go unseen.
+     */
+    private void closeOver() {
+        closeLists(false);
+        closeRadioCard(false);
+        if (card != null && android.os.SystemClock.uptimeMillis() - cardAt >= NowActivity.STRAY_KEY_MS) dismissReminder();
+    }
+
+    /** The lists over Home, nothing picked; back: focus returns to the button each opened from. */
+    private void closeLists(boolean back) {
+        closeStations(back);
+        closeLanguages(back);
     }
 
     /**
@@ -418,6 +436,7 @@ public class MainActivity extends Screen {
     @Override
     protected void onStop() {
         super.onStop();
+        closeLists(true);
         // Home went behind something: if that was the TV's own home screen after quick Home presses,
         // whose window event can come before Home's own, HomeGuard brings Home back.
         if (RemoteKeys.guard != null) RemoteKeys.guard.homeStopped();
@@ -432,6 +451,7 @@ public class MainActivity extends Screen {
         // The prayer the card was about has arrived (the call takes over) or the card outlived its prayer.
         if (card != null && day != null && !day.nextTime.equals(cardFor)) dismissReminder();
         shift();
+        if (System.currentTimeMillis() - lastKey >= LIST_IDLE_MS) closeLists(true);
         idle();
         Updates.refresh(this);
         refreshMark();

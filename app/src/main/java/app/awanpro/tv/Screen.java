@@ -37,6 +37,12 @@ import java.util.Locale;
 abstract class Screen extends Activity {
 
     final Handler tick = new Handler(Looper.getMainLooper());
+    /**
+     * A list or a choice being changed closes, nothing saved, after this long without a key, and when its screen is
+     * left (the Home button, another app, the screensaver): left open it waited, and the next OK, hours later, saved
+     * what it stood on (1.29.0; the leaving as Afnon 0.12).
+     */
+    static final long LIST_IDLE_MS = 10 * 60_000L;
 
     Text t;
     boolean rtl;

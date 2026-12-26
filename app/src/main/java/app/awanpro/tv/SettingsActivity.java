@@ -436,6 +436,7 @@ public class SettingsActivity extends Screen {
     @Override
     void onTick() {
         // Nothing moves on this screen; the preview changes only with the settings.
+        if (android.os.SystemClock.uptimeMillis() - lastKey >= LIST_IDLE_MS) closeOpen();
     }
 
     // ---------------------------------------------------------------- sections
@@ -1771,6 +1772,25 @@ public class SettingsActivity extends Screen {
     }
 
     @Override
+    protected void onStop() {
+        super.onStop();
+        if (!isFinishing()) closeOpen();
+    }
+
+    /** The last key here, uptimeMillis (LIST_IDLE_MS). */
+    private long lastKey = android.os.SystemClock.uptimeMillis();
+
+    /**
+     * What is open and would save on OK goes, nothing saved (LIST_IDLE_MS): a list, a choice being changed, a question
+     * and Reset. The first run's location list and its question stay: that is where the viewer left off.
+     */
+    private void closeOpen() {
+        if (editing != null) stopEditing(false);
+        if (chooser != null && chooser != firstChooser) closeChooser();
+        if (resetStage == 1 || resetStage == 2 || resetStage == ASK) closeReset();
+    }
+
+    @Override
     protected void onPause() {
         stopPreview();
         // The method row's word on a new location is for this visit only.
@@ -2065,6 +2085,7 @@ public class SettingsActivity extends Screen {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
+        lastKey = android.os.SystemClock.uptimeMillis();
         if (keepKey(e)) return true;
         int k = e.getKeyCode();
         boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
