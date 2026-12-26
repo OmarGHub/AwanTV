@@ -104,6 +104,9 @@ final class SaverScreen {
     private long lastShift, lastMinute = -1, started;
     /** The Mute.stamp shown. */
     private int muteShown;
+    /** The next prayer's adhan is off, and the label shown over the countdown. */
+    private boolean silenced;
+    private String labelShown = "";
     private boolean dark;
     /** The adhkar period on screen (Adhkar.NONE: the full layout) and its list, round position and timing. */
     private int period = -1;
@@ -186,6 +189,7 @@ final class SaverScreen {
         centre.setGravity(Gravity.CENTER_HORIZONTAL);
         nextLabel.setGravity(Gravity.CENTER);
         nextLabel.setTextDirection(dir);
+        Screen.fitWidth(nextLabel, 0.7f);  // a long name with the bell beside it
         centre.addView(nextLabel, new LinearLayout.LayoutParams(-1, -2));
         // A set width, so the countdown changing every second redraws without a layout pass.
         nextFull.setGravity(Gravity.CENTER);
@@ -474,16 +478,16 @@ final class SaverScreen {
             int all = Mute.own(c, Mute.ALL, now), mute = all != Mute.ON ? all : Mute.at(c, day.nextIndex, day.nextTime);
             String off = mute == Mute.ON ? "" : all != Mute.ON ? t.muted(all)
                 : t.mutedOne(day.friday && day.nextIndex == PrayerDay.DHUHR ? t.jumuah() : t.prayerNames()[day.nextIndex], mute);
-            CharSequence silent = mute == Mute.ON ? null : Icon.withBellOff(off, true);
-            if (silent != null) lines.add(new Season.Line(off, false));
+            silenced = mute != Mute.ON;
+            if (silenced) lines.add(new Season.Line(off, false));
             Season.Line line = lines.isEmpty() ? null : Season.turn(lines, now);
-            boolean says = silent != null && line == lines.get(lines.size() - 1);
+            boolean says = silenced && line == lines.get(lines.size() - 1);
             note.setTypeface(line != null && line.sacred ? amiri : regular);
             note.setTextColor(says ? TEXT : NEXT);
-            note.setText(says ? silent : line == null ? "" : line.text);
+            note.setText(line == null ? "" : line.text);
             note.setVisibility(line == null ? View.GONE : View.VISIBLE);
-            muteBar.setText(silent == null ? "" : silent);
-            muteBar.setVisibility(silent == null ? View.GONE : View.VISIBLE);
+            muteBar.setText(silenced ? Icon.withBellOff(off, true) : "");
+            muteBar.setVisibility(silenced ? View.VISIBLE : View.GONE);
             dateLine.setText(t.d(new SimpleDateFormat("EEEE d MMMM", loc).format(now)) + t.sep() + hijriText);
             onWeather.run();
             dim(now);
@@ -531,7 +535,14 @@ final class SaverScreen {
             label = t.khutbahIn();
             centreSecs = Screen.secondsUntil(khutbah, now);
         }
-        if (!label.contentEquals(nextLabel.getText())) nextLabel.setText(label);
+        // Its adhan off: the struck bell beside its name, there in the duas' minute too (1.29.0f). Not beside a khutbah
+        // that comes after Dhuhr's adhan: the next one is Asr's then.
+        boolean bell = silenced && (day.nextIndex == PrayerDay.DHUHR || !label.equals(t.khutbahIn()));
+        String shown = label + (bell ? "/off" : "");
+        if (!shown.equals(labelShown)) {
+            labelShown = shown;
+            nextLabel.setText(bell ? Icon.withBellOff(label, false, 0.92f) : label);
+        }
         // Always hours, minutes and seconds ("00:19:44"), so it never reads as a clock time.
         nextFull.setText(t.d(String.format(Locale.US, "%02d:%02d:%02d", centreSecs / 3600, (centreSecs % 3600) / 60, centreSecs % 60)));
         nextBar.setText(next);

@@ -217,11 +217,16 @@ final class Icon extends View {
      * Home, the screensaver's line.
      */
     static CharSequence withBellOff(CharSequence text, boolean before) {
+        return withBellOff(text, before, 1.15f);
+    }
+
+    /** The bell in the letters' size times scale (beside the screensaver's large name of the prayer: a little smaller). */
+    static CharSequence withBellOff(CharSequence text, boolean before, float scale) {
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(text);
         // An object replacement character takes no side of its own: it follows the text's direction.
         b.insert(before ? 0 : b.length(), before ? "\uFFFC " : " \uFFFC");
         int at = before ? 0 : b.length() - 1;
-        b.setSpan(new BellSpan(), at, at + 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        b.setSpan(new BellSpan(scale), at, at + 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return b;
     }
 
@@ -229,15 +234,20 @@ final class Icon extends View {
         private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final android.graphics.Path path = new android.graphics.Path();
         private final RectF r = new RectF();
+        private final float scale;
+
+        BellSpan(float scale) {
+            this.scale = scale;
+        }
 
         @Override
         public int getSize(Paint paint, CharSequence text, int start, int end, Paint.FontMetricsInt fm) {
-            return Math.round(paint.getTextSize() * 1.15f);
+            return Math.round(paint.getTextSize() * scale);
         }
 
         @Override
         public void draw(Canvas c, CharSequence text, int start, int end, float x, int top, int y, int bottom, Paint paint) {
-            float size = paint.getTextSize() * 1.15f, k = size / 24;
+            float size = paint.getTextSize() * scale, k = size / 24;
             line.setStyle(Paint.Style.STROKE);
             line.setStrokeCap(Paint.Cap.ROUND);
             line.setStrokeJoin(Paint.Join.ROUND);
