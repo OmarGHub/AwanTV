@@ -343,7 +343,7 @@ final class SettingsFile {
     }
 
     private static final Pattern BUTTON_ID = Pattern.compile("^s?\\d{1,6}$");
-    private static final Pattern BUTTON_DO = Pattern.compile("^(none|awan:(saver|today|radio)|app:[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+)$");
+    private static final Pattern BUTTON_DO = Pattern.compile("^(none|awan:(saver|today|radio|mute)|app:[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+)$");
 
     /** The file's buttons checked; their mistakes into errors. Null when there are none to take. */
     private static JSONArray buttonsIn(Object v, List<String> errors) {

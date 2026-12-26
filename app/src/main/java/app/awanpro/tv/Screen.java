@@ -459,6 +459,34 @@ abstract class Screen extends Activity {
     }
 
     /**
+     * The adhan's three choices (Mute), for all prayers (Mute.ALL: Home's bell, Settings) or one (Today & Qibla): on, off
+     * for a day with when it is heard again, off. It opens on what is so now, so an extra OK changes nothing. Saved here;
+     * done then closes the list. While all prayers' choice silences it, a prayer's own list says so.
+     */
+    ListLayer adhanList(int prayer, Runnable done) {
+        Date now = new Date();
+        int own = Mute.own(this, prayer, now);
+        boolean all = prayer == Mute.ALL;
+        String note = !all && Mute.own(this, Mute.ALL, now) != Mute.ON ? t.muteOneNote() : null;
+        return new ListLayer(this, t.muteTitle(all ? null : t.prayerNames()[prayer]), note, t.muteChoices(),
+            t.muteHelps(all, muteBack(this, t, prayer, now)), own, i -> root.post(() -> {
+                Mute.set(this, prayer, i, new Date());
+                done.run();
+            }));
+    }
+
+    /** When a silenced adhan is heard again, in words ("Fajr, Friday 05:34"; for one prayer, "Friday 05:34"); "" if unknown. */
+    static String muteBack(Context c, Text t, int prayer, Date now) {
+        Mute.Adhan a = Mute.back(c, prayer, now);
+        if (a == null) return "";
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(a.time);
+        boolean jumuah = a.prayer == PrayerDay.DHUHR && cal.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY;
+        return t.muteBack(prayer != Mute.ALL ? null : jumuah ? t.jumuah() : t.prayerNames()[a.prayer],
+            new SimpleDateFormat("EEEE", dateLocale(t)).format(a.time), clock(t, a.time, Prefs.clock24(c), 1f));
+    }
+
+    /**
      * The language list, Home's and Settings': the globe, the word and "Language" at its head; "TV (its language
      * now)", then each language by its own name, all at the screen's start edge; the setting marked ✓. pick gets the
      * index in Languages.values().

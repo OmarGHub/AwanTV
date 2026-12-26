@@ -27,22 +27,22 @@ final class Reminders {
         for (int i = 0; i < 6; i++) {
             if (i == PrayerDay.SUNRISE) continue;
             long since = now.getTime() - day.times[i].getTime();
-            if (since >= 0 && since < CALL_WINDOW_MS && Prefs.bell(c, i)) return i;
+            if (since >= 0 && since < CALL_WINDOW_MS && Mute.at(c, i, day.times[i]) == Mute.ON) return i;
         }
         return -1;
     }
 
     /**
      * The prayer whose time began within the last two minutes with its adhan off (all of them, or that prayer's
-     * bell), for the spoken «حان الآن موعد صلاة …»; -1 if none, or if that announcement is turned off.
+     * bell), for the spoken «حان الآن موعد صلاة …»; -1 if none, or if that announcement is turned off. An adhan off for a
+     * day is silence asked for (a child asleep): nothing is spoken in its place.
      */
     static int dueAnnounce(Context c, PrayerDay day, Date now) {
         if (!Prefs.announce(c)) return -1;
-        boolean adhan = Prefs.adhan(c);
         for (int i = 0; i < 6; i++) {
             if (i == PrayerDay.SUNRISE) continue;
             long since = now.getTime() - day.times[i].getTime();
-            if (since >= 0 && since < CALL_WINDOW_MS && !(adhan && Prefs.bell(c, i))) return i;
+            if (since >= 0 && since < CALL_WINDOW_MS && Mute.at(c, i, day.times[i]) == Mute.OFF) return i;
         }
         return -1;
     }

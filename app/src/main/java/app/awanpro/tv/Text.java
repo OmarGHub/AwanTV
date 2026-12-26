@@ -265,9 +265,11 @@ final class Text {
         if (!ar && minutes < 60) return d(s(one(minutes) ? R.string.apTitleOne : R.string.apTitleOther, prayer, minutes));
         return prayer + " " + inMinutes(minutes, hoursAndMinutes);
     }
-    String apSub(CharSequence time) { return d((s(R.string.apSub)) + time + (s(R.string.apSub_2))); }
+    String apSub(CharSequence time, int state) { return state != Mute.ON ? muteSub(time, state) : d((s(R.string.apSub)) + time + (s(R.string.apSub_2))); }
     String apOk() { return s(R.string.apOk); }
-    String bannerSub(CharSequence time, int seconds) {
+    /** state: the coming adhan's (Mute): off, the line says so. */
+    String bannerSub(CharSequence time, int seconds, int state) {
+        if (state != Mute.ON) return muteSub(time, state);
         return d((s(R.string.bannerSub)) + time + (s(R.string.bannerSub_2, seconds)));
     }
     String nowLabel() { return s(R.string.nowLabel); }
@@ -596,6 +598,7 @@ final class Text {
     /** Each version's lines: {name, where it is or what it does}; NewsActivity.VERSIONS lists the versions. */
     String[][] news(String version) {
         switch (version) {
+            case "1.29.0": return pairs(a(R.array.news_1_29_0), 2);
             case "1.28.1": return pairs(a(R.array.news_1_28_1), 2);
             case "1.28.0": {
                 // Its minutes in the viewer's digits.
@@ -985,6 +988,31 @@ final class Text {
     String north() { return s(R.string.north); }
     String qiblaHint() { return s(R.string.qiblaHint); }
     String bellToggle() { return s(R.string.bellToggle); }
+
+    // The adhan on, off for a day or off (Mute): for all prayers (prayer null) or for one by its name.
+    String muteTitle(String prayer) { return prayer == null ? s(R.string.muteAll) : s(R.string.muteOne, prayer); }
+    String[] muteChoices() { return new String[] {s(R.string.muteOn), s(R.string.muteDay), s(R.string.muteOff)}; }
+    /** The line under each choice; back is when the adhan would be heard again ({@link #muteBack}). */
+    String[] muteHelps(boolean all, String back) {
+        String day = d(s(all ? R.string.muteFive : R.string.muteOnce)) + (back.isEmpty() ? "" : sep() + muteReturns(all, back));
+        return new String[] {all ? s(R.string.muteOnAllHelp) : "", day, s(all ? R.string.muteOffAllHelp : R.string.muteOffOneHelp)};
+    }
+    /** "Fajr, Friday 05:34" for all prayers, "Friday 05:34" for one: the day by its name, "tomorrow" misleads at night. */
+    String muteBack(String prayer, String weekday, CharSequence time) {
+        return (prayer == null ? "" : prayer + (arabicScript() ? "، " : ", ")) + weekday + " " + time;
+    }
+    String muteReturns(boolean all, String back) { return d(s(all ? R.string.muteReturns : R.string.muteReturnsOne, back)); }
+    String muteOffHelp() { return s(R.string.muteOffOneHelp); }
+    String muteOneNote() { return s(R.string.muteOneNote); }
+    /** "The adhan is off (for a day)": the screensaver's line, the card over apps. */
+    String muted(int state) { return s(state == Mute.OFF ? R.string.mutedOff : R.string.mutedDay); }
+    String mutedOver() { return s(R.string.mutedOver); }
+    String muteWord(int state) { return state == Mute.ON ? adhanOn(true) : s(state == Mute.OFF ? R.string.rowMuteOff : R.string.rowMuteDay); }
+    /** The reminder's line while that adhan is off, in place of "Adhan 05:33". */
+    String muteSub(CharSequence time, int state) {
+        return d(s(R.string.muteTime, time.toString())) + sep() + s(state == Mute.OFF ? R.string.muteSayOff : R.string.muteSayDay);
+    }
+    String buttonMute() { return s(R.string.buttonMute); }
     String hintBackHome() { return s(R.string.hintBackHome); }
     String bell(boolean on) { return (on ? s(R.string.bell) : s(R.string.bell_2)); }
     String rowNow() { return s(R.string.rowNow); }

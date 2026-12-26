@@ -68,6 +68,8 @@ final class SaverScreen {
     private final TextView clockBig, gregorian, hijri, cityDay, nextLabel, nextFull, clockSmall, dateLine, nextBar;
     /** The gold line under the countdown: Friday's (from Thursday's Maghrib) and Ramadan's. */
     private final TextView note;
+    /** The adhkar layout's line under the next prayer while its adhan is off. */
+    private final TextView muteBar;
     /**
      * The gold line under the countdown (1.28.0c, as Home's arch): the coming occasion, Ramadan's count from Rajab,
      * or tomorrow's sunnah fast. Before, it followed the Hijri date; the adhkar layout now goes without it.
@@ -272,6 +274,15 @@ final class SaverScreen {
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(-1, -2);
         nlp.topMargin = Ui.ipx(16);
         endSide.addView(nextBar, nlp);
+        muteBar = text(regular, 28, TEXT);
+        muteBar.setTextDirection(dir);
+        muteBar.setGravity(Gravity.END);
+        muteBar.setSingleLine(true);
+        Screen.fitWidth(muteBar, 0.7f);
+        muteBar.setVisibility(View.GONE);
+        LinearLayout.LayoutParams ulp = new LinearLayout.LayoutParams(-1, -2);
+        ulp.topMargin = Ui.ipx(6);
+        endSide.addView(muteBar, ulp);
         radioBar = radio();
         endSide.addView(radioBar.row, wrap(14));
         topBar.addView(endSide, new LinearLayout.LayoutParams(Ui.ipx(760), -2));
@@ -449,10 +460,21 @@ final class SaverScreen {
             String friday = fridayNote(now);
             if (friday != null && !friday.equals(n)) lines.add(new Season.Line(friday, false));
             if (Prefs.citySet(c)) lines.addAll(Season.lines(c, t, day, now));
+            // The next prayer's adhan off, in the dates' colour (gold is for the prayer and the season), so it is seen
+            // before the time, not after it (1.29.0). For a day it takes the season's place; off for good, a choice that
+            // may last months, it takes turns with it: Ramadan's suhoor is never lost to it.
+            int mute = Mute.at(c, day.nextIndex, day.nextTime);
+            CharSequence silent = mute == Mute.ON ? null : Icon.withBellOff(t.muted(mute), true);
+            if (mute == Mute.DAY) lines.clear();
+            if (silent != null) lines.add(new Season.Line(t.muted(mute), false));
             Season.Line line = lines.isEmpty() ? null : Season.turn(lines, now);
+            boolean says = silent != null && line == lines.get(lines.size() - 1);
             note.setTypeface(line != null && line.sacred ? amiri : regular);
-            note.setText(line == null ? "" : line.text);
+            note.setTextColor(says ? TEXT : NEXT);
+            note.setText(says ? silent : line == null ? "" : line.text);
             note.setVisibility(line == null ? View.GONE : View.VISIBLE);
+            muteBar.setText(silent == null ? "" : silent);
+            muteBar.setVisibility(silent == null ? View.GONE : View.VISIBLE);
             dateLine.setText(t.d(new SimpleDateFormat("EEEE d MMMM", loc).format(now)) + t.sep() + hijriText);
             onWeather.run();
             dim(now);

@@ -19,6 +19,8 @@ final class Icon extends View {
     static final int PIN = 15;
     /** A globe: Home's language button. */
     static final int GLOBE = 16;
+    /** The bell struck through: an adhan off. */
+    static final int BELL_OFF = 17;
 
     private int kind;
     private final float strokeOn24;
@@ -64,19 +66,8 @@ final class Icon extends View {
             float[][] spokes = {{12, 1.8f, 12, 4.5f}, {12, 19.5f, 12, 22.2f}, {1.8f, 12, 4.5f, 12}, {19.5f, 12, 22.2f, 12},
                     {4.8f, 4.8f, 6.7f, 6.7f}, {17.3f, 17.3f, 19.2f, 19.2f}, {4.8f, 19.2f, 6.7f, 17.3f}, {17.3f, 6.7f, 19.2f, 4.8f}};
             for (float[] s : spokes) c.drawLine(s[0] * k, s[1] * k, s[2] * k, s[3] * k, p);
-        } else if (kind == BELL) {
-            // M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z · M10 21h4
-            path.reset();
-            path.moveTo(6 * k, 16 * k);
-            path.lineTo(6 * k, 11 * k);
-            r.set(6 * k, 5 * k, 18 * k, 17 * k);
-            path.arcTo(r, 180, 180);
-            path.lineTo(18 * k, 16 * k);
-            path.lineTo(19.5f * k, 18 * k);
-            path.lineTo(4.5f * k, 18 * k);
-            path.close();
-            c.drawPath(path, p);
-            c.drawLine(10 * k, 21 * k, 14 * k, 21 * k, p);
+        } else if (kind == BELL || kind == BELL_OFF) {
+            bell(c, k, kind == BELL_OFF, p, path, r);
         } else if (kind == STAR) {
             // M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z, filled.
             float[] pts = {12, 3, 14.6f, 8.6f, 20.6f, 9.3f, 16.1f, 13.4f, 17.3f, 19.4f, 12, 16.4f, 6.7f, 19.4f, 7.9f, 13.4f, 3.4f, 9.3f, 9.4f, 8.6f};
@@ -190,6 +181,74 @@ final class Icon extends View {
             c.drawCircle(12 * k, 12 * k, 9 * k, p);
             c.drawLine(12 * k, 12 * k, 15.5f * k, 5.5f * k, p);
             c.drawLine(12 * k, 12 * k, 8.5f * k, 18.5f * k, p);
+        }
+    }
+
+    /** The bell on its 24 grid (k px a unit); struck through, a line from corner to corner with a gap beside it. */
+    static void bell(Canvas c, float k, boolean off, Paint p, android.graphics.Path path, RectF r) {
+        int saved = c.save();
+        if (off) {
+            path.reset();
+            path.moveTo(-1.1f * k, 1.1f * k);
+            path.lineTo(2 * k, -2 * k);
+            path.lineTo(26 * k, 22 * k);
+            path.lineTo(22.9f * k, 25.1f * k);
+            path.close();
+            c.clipOutPath(path);
+        }
+        // M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z · M10 21h4
+        path.reset();
+        path.moveTo(6 * k, 16 * k);
+        path.lineTo(6 * k, 11 * k);
+        r.set(6 * k, 5 * k, 18 * k, 17 * k);
+        path.arcTo(r, 180, 180);
+        path.lineTo(18 * k, 16 * k);
+        path.lineTo(19.5f * k, 18 * k);
+        path.lineTo(4.5f * k, 18 * k);
+        path.close();
+        c.drawPath(path, p);
+        c.drawLine(10 * k, 21 * k, 14 * k, 21 * k, p);
+        c.restoreToCount(saved);
+        if (off) c.drawLine(3.6f * k, 3.6f * k, 20.6f * k, 20.6f * k, p);
+    }
+
+    /**
+     * A text with the struck bell before it or after it, in the text's own colour and size: the next prayer's tag on
+     * Home, the screensaver's line.
+     */
+    static CharSequence withBellOff(CharSequence text, boolean before) {
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(text);
+        // An object replacement character takes no side of its own: it follows the text's direction.
+        b.insert(before ? 0 : b.length(), before ? "\uFFFC " : " \uFFFC");
+        int at = before ? 0 : b.length() - 1;
+        b.setSpan(new BellSpan(), at, at + 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return b;
+    }
+
+    private static final class BellSpan extends android.text.style.ReplacementSpan {
+        private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Path path = new android.graphics.Path();
+        private final RectF r = new RectF();
+
+        @Override
+        public int getSize(Paint paint, CharSequence text, int start, int end, Paint.FontMetricsInt fm) {
+            return Math.round(paint.getTextSize() * 1.15f);
+        }
+
+        @Override
+        public void draw(Canvas c, CharSequence text, int start, int end, float x, int top, int y, int bottom, Paint paint) {
+            float size = paint.getTextSize() * 1.15f, k = size / 24;
+            line.setStyle(Paint.Style.STROKE);
+            line.setStrokeCap(Paint.Cap.ROUND);
+            line.setStrokeJoin(Paint.Join.ROUND);
+            line.setStrokeWidth(1.8f * k);
+            line.setColor(paint.getColor());
+            line.setAlpha(paint.getAlpha());
+            c.save();
+            // Centred on the letters' middle, not on the line's.
+            c.translate(x, y - paint.getTextSize() * 0.36f - size / 2);
+            bell(c, k, true, line, path, r);
+            c.restore();
         }
     }
 

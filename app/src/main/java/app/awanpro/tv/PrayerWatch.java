@@ -26,7 +26,7 @@ import java.util.Date;
  */
 final class PrayerWatch {
     private static final long CHECK_MS = 15_000;
-    private static final int BANNER_SECONDS = 12;
+    private static final int BANNER_SECONDS = 12, MUTE_SECONDS = 6;
 
     private final AccessibilityService service;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -149,12 +149,35 @@ final class PrayerWatch {
     // ---------------------------------------------------------------- banner
 
     void showBanner(PrayerDay day, Date now) {
-        hideBanner();
-        hideCounter();  // The reminder takes the corner; the countdown comes back after it
         Ui.init(service);
         Text t = Screen.loadText(service);
-        Tokens.apply(service);  // The banner in the chosen theme too
         boolean h24 = Prefs.clock24(service);
+        String[] names = t.prayerNames();
+        if (day.friday) names[PrayerDay.DHUHR] = t.jumuah();
+        showCard(t, new Icon(service, Icon.MIHRAB, 1.2f), t.apLabel(),
+            t.apTitle(names[day.nextIndex], Reminders.minutesLeft(day, now), Screen.duration(Screen.secondsUntil(day.nextTime, now), false)),
+            t.bannerSub(Screen.clock(t, day.nextTime, h24, 1f), BANNER_SECONDS, Mute.at(service, day.nextIndex, day.nextTime)), BANNER_SECONDS);
+    }
+
+    /**
+     * What the adhan's remote button did, over any app: off for a day and when it is heard again, or on again. Pressed by
+     * mistake, it is seen (1.29.0).
+     */
+    void showMute() {
+        Ui.init(service);
+        Text t = Screen.loadText(service);
+        Date now = new Date();
+        int state = Mute.own(service, Mute.ALL, now);
+        showCard(t, new Icon(service, state == Mute.ON ? Icon.BELL : Icon.BELL_OFF, 1.4f), t.muteTitle(null),
+            state == Mute.ON ? t.mutedOver() : t.muted(state),
+            state == Mute.DAY ? t.muteReturns(true, Screen.muteBack(service, t, Mute.ALL, now)) : t.muteHelps(true, "")[state], MUTE_SECONDS);
+    }
+
+    /** The card in the top corner over any app, for so many seconds. */
+    private void showCard(Text t, Icon mark, String over, String head, String under, int seconds) {
+        hideBanner();
+        hideCounter();  // The card takes the corner; the countdown comes back after it
+        Tokens.apply(service);  // The banner in the chosen theme too
         Typeface ui = service.getResources().getFont(R.font.alexandria_regular);
         Typeface display = service.getResources().getFont(t.arabicScript() ? R.font.amiri_bold : R.font.amiri_regular);
 
@@ -172,19 +195,14 @@ final class PrayerWatch {
 
         LinearLayout row = new LinearLayout(service);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        Icon mihrab = new Icon(service, Icon.MIHRAB, 1.2f);
-        mihrab.setColor(Tokens.GOLD_400);
-        row.addView(mihrab, new LinearLayout.LayoutParams(Ui.ipx(56), Ui.ipx(72)));
+        mark.setColor(Tokens.GOLD_400);
+        row.addView(mark, new LinearLayout.LayoutParams(Ui.ipx(56), Ui.ipx(72)));
         LinearLayout words = new LinearLayout(service);
         words.setOrientation(LinearLayout.VERTICAL);
-        String[] names = t.prayerNames();
-        if (day.friday) names[PrayerDay.DHUHR] = t.jumuah();
-        long minutes = Reminders.minutesLeft(day, now);
-        TextView label = text(ui, 20, Tokens.MIST_400, t.apLabel());
+        TextView label = text(ui, 20, Tokens.MIST_400, over);
         if (!t.arabicScript()) label.setLetterSpacing(0.2f);
-        TextView title = text(display, 44, Tokens.PLASTER_100,
-            t.apTitle(names[day.nextIndex], minutes, Screen.duration(Screen.secondsUntil(day.nextTime, now), false)));
-        TextView sub = text(ui, 22, Tokens.MIST_400, t.bannerSub(Screen.clock(t, day.nextTime, h24, 1f), BANNER_SECONDS));
+        TextView title = text(display, 44, Tokens.PLASTER_100, head);
+        TextView sub = text(ui, 22, Tokens.MIST_400, under);
         words.addView(label);
         words.addView(title);
         words.addView(sub);
@@ -226,9 +244,10 @@ final class PrayerWatch {
         banner = card;
         fill.post(() -> {
             fill.setPivotX(t.rtl() ? fill.getWidth() : 0);
-            fill.animate().scaleX(0f).setDuration(BANNER_SECONDS * 1000L).setInterpolator(null).start();
+            fill.animate().scaleX(0f).setDuration(seconds * 1000L).setInterpolator(null).start();
         });
-        handler.postDelayed(this::hideBanner, BANNER_SECONDS * 1000L);
+        View shown = card;
+        handler.postDelayed(() -> { if (banner == shown) hideBanner(); }, seconds * 1000L);
     }
 
     void hideBanner() {

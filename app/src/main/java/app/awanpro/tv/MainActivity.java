@@ -60,7 +60,7 @@ public class MainActivity extends Screen {
 
     // Awan TV adds SAVER: "Screensaver now", between Wi-Fi and Settings; and LANG, the language, between it and Settings.
     private static final int ARCH = 0, WIFI = 1, SETTINGS = 2, F0 = 3, M0 = F0 + FAVS, ALL = M0 + MORES, RADIO = ALL + 1,
-        SAVER = RADIO + 1, LANG = SAVER + 1, CAL = LANG + 1, NODES = CAL + 1;
+        SAVER = RADIO + 1, LANG = SAVER + 1, CAL = LANG + 1, BELL = CAL + 1, NODES = BELL + 1;  // BELL: the adhan (1.29.0)
 
     private final View[] nodes = new View[NODES];
     private final TextView[] cellTag = new TextView[6], cellName = new TextView[6], cellTime = new TextView[6];
@@ -114,6 +114,11 @@ public class MainActivity extends Screen {
     private View topPills;
     /** The language list over Home (the globe); null when closed. */
     private ListLayer languages;
+    /** The adhan's choices over Home (the bell); null when closed. */
+    private ListLayer adhans;
+    private Icon bellIcon;
+    /** The Mute.stamp shown. */
+    private int muteShown = -1;
     /** Home's buttons that were focusable when the list opened: none under it takes focus (Up from its first item). */
     private final List<View> underLanguages = new ArrayList<>();
     /** Back in the Station list: to its groups from a group, else null (closes it, focus on Station). */
@@ -168,6 +173,7 @@ public class MainActivity extends Screen {
     private void closeLists(boolean back) {
         closeStations(back);
         closeLanguages(back);
+        closeAdhans(back);
     }
 
     /**
@@ -450,6 +456,11 @@ public class MainActivity extends Screen {
         render(false);
         // The prayer the card was about has arrived (the call takes over) or the card outlived its prayer.
         if (card != null && day != null && !day.nextTime.equals(cardFor)) dismissReminder();
+        // The adhan turned off or on by a remote button, or in Settings.
+        if (muteShown != Mute.stamp) {
+            lastMinute = -1;
+            render(false);
+        }
         shift();
         if (System.currentTimeMillis() - lastKey >= LIST_IDLE_MS) closeLists(true);
         idle();
@@ -525,6 +536,7 @@ public class MainActivity extends Screen {
         stations = null;
         stationsBack = null;
         languages = null;
+        adhans = null;
         underLanguages.clear();
         // The short arch and the month's calendar instead of Afnon's tall arch.
         buildShortArch();
@@ -592,6 +604,7 @@ public class MainActivity extends Screen {
         nodes[SETTINGS] = settingsButton();
         nodes[LANG] = languageButton();
         nodes[SAVER] = saverButton();
+        nodes[BELL] = bellButton();
 
         // The prayer strip: information only, never focusable.
         float cw = (Tokens.COURT_W - 5 * 12) / 6f;
@@ -804,6 +817,57 @@ public class MainActivity extends Screen {
         nodeLabel[SAVER] = t.saverNowRow();
         placeEnd(b, 1920 - (Tokens.COURT_X + Tokens.COURT_W) + 2 * (72 + 20), 56, 72, 72);
         return b;
+    }
+
+    /**
+     * The adhan for all prayers, a round button like Settings' in its row's line, at the arch's shoulder: heard, it looks
+     * as its neighbours do; silent, the bell is struck and the edge grey, with a red ring inside it when that won't end by
+     * itself (Omar's design, 1.29.0). OK opens the choices.
+     */
+    private View bellButton() {
+        FocusTile b = new FocusTile(this, 36);
+        bellIcon = new Icon(this, Icon.BELL, 1.8f);
+        b.addView(bellIcon, new FrameLayout.LayoutParams(Ui.ipx(34), Ui.ipx(34), Gravity.CENTER));
+        nodes[BELL] = b;
+        b.setLook(f -> styleBell());
+        b.setOnClickListener(v -> openAdhans());
+        nodeLabel[BELL] = t.muteTitle(null);
+        placeTile(b, Tokens.ARCH_X, 56, 72, 72);
+        return b;
+    }
+
+    private void styleBell() {
+        FocusTile b = (FocusTile) nodes[BELL];
+        int state = Mute.own(this, Mute.ALL, now());
+        boolean on = state == Mute.ON;
+        bellIcon.setKind(on ? Icon.BELL : Icon.BELL_OFF);
+        bellIcon.setColor(b.isFocused() ? Tokens.LAPIS_900 : on ? Tokens.PLASTER_100 : Tokens.MIST_400);
+        b.setRest(Tokens.LAPIS_800, on ? Tokens.GOLD_400_60 : Tokens.alpha(Tokens.MIST_400, 0x99), 2);
+        if (state == Mute.OFF) b.setInnerRing(Tokens.STATUS_BAD, Tokens.STATUS_BAD_ON_GOLD);
+        else b.setInnerRing(0, 0);
+        b.setContentDescription(t.muteTitle(null) + t.sep() + t.muteWord(state));
+    }
+
+    /** The adhan's choices (Screen.adhanList) over Home. OK picks, Back closes. */
+    private void openAdhans() {
+        closeAdhans(false);
+        adhans = adhanList(Mute.ALL, () -> {
+            closeAdhans(true);
+            lastMinute = -1;
+            render(false);
+        });
+        overHome(adhans);
+    }
+
+    private void closeAdhans(boolean focusButton) {
+        if (adhans == null) return;
+        root.removeView(adhans.layer);
+        adhans = null;
+        for (View n : underLanguages) n.setFocusable(true);
+        underLanguages.clear();
+        if (!focusButton || nodes[BELL] == null) return;
+        if (nodes[BELL].isFocused()) onNodeFocused(BELL);
+        else nodes[BELL].requestFocus();
     }
 
     /** A favourite, a square the app's icon fills, no name (the hint line names it). */
@@ -1125,6 +1189,9 @@ public class MainActivity extends Screen {
         }
         archSub2.setVisibility(line == null ? View.GONE : View.VISIBLE);
         renderCalendar(now);
+        muteShown = Mute.stamp;
+        styleBell();
+        if (nodes[BELL].isFocused()) onNodeFocused(BELL);
 
         for (int i = 0; i < 6; i++) {
             String tag = i == day.nowIndex ? t.nowTag() : (i == day.nextIndex ? t.nextTag() : "");
@@ -1142,7 +1209,9 @@ public class MainActivity extends Screen {
             g.setColor(bg);
             if (ring != 0) g.setStroke(Ui.ipx(3), ring);
             cell[i].setBackground(g);
-            cellTag[i].setText(tag);
+            // The next prayer's adhan off, for a day or for good: a struck bell beside its tag (1.29.0).
+            boolean silent = i == day.nextIndex && Mute.at(this, i, day.times[i]) != Mute.ON;
+            cellTag[i].setText(silent ? Icon.withBellOff(tag, false) : tag);
             // How far the current prayer's time has gone, to the next time (Sunrise ends Fajr's). After
             // midnight, before Fajr, it is still Isha's: from yesterday's Isha.
             boolean beforeDawn = day.nowIndex == -1 && now.before(day.times[PrayerDay.FAJR]);
@@ -1235,6 +1304,11 @@ public class MainActivity extends Screen {
             h.add(t.hintApps());
         } else if (n == RADIO) {
             h.add(t.hintOk(nodeLabel[n]));
+        } else if (n == BELL) {
+            // What it is now, and when a day's silence ends.
+            h.add(t.hintOk(nodeLabel[n]));
+            int state = Mute.own(this, Mute.ALL, now());
+            h.add(state == Mute.DAY ? t.muteReturns(true, muteBack(this, t, Mute.ALL, now())) : t.muteWord(state));
         } else if (n >= F0 && n < M0) {
             h.add(t.hintOk(t.open(nodeLabel[n])));
             h.add(t.hintMore());
@@ -1509,7 +1583,12 @@ public class MainActivity extends Screen {
             closeLanguages(false);
             chooseLanguage(values[i]);
         }));
-        root.addView(languages.layer, new FrameLayout.LayoutParams(-1, -1));
+        overHome(languages);
+    }
+
+    /** A list over all of Home: nothing under it takes focus. */
+    private void overHome(ListLayer list) {
+        root.addView(list.layer, new FrameLayout.LayoutParams(-1, -1));
         hints.bringToFront();
         underLanguages.clear();
         for (View n : nodes) {
@@ -1518,7 +1597,7 @@ public class MainActivity extends Screen {
                 n.setFocusable(false);
             }
         }
-        if (languages.start != null) root.post(languages.start::requestFocus);
+        if (list.start != null) root.post(list.start::requestFocus);
         List<String> h = new ArrayList<>();
         h.add(t.hintMove());
         h.add(t.hintChoose());
@@ -1632,7 +1711,7 @@ public class MainActivity extends Screen {
         TextView title = text(displayBold, 52, Tokens.LAPIS_900);
         title.setText(t.apTitle(names[day.nextIndex], Reminders.minutesLeft(day, now), duration(secondsUntil(day.nextTime, now), false)));
         TextView sub = text(ui400, 24, Tokens.ON_PLASTER_SECONDARY);
-        sub.setText(t.apSub(time(day.nextTime, 1f)));
+        sub.setText(t.apSub(time(day.nextTime, 1f), Mute.at(this, day.nextIndex, day.nextTime)));
         card.addView(label);
         card.addView(title);
         card.addView(sub);
@@ -1736,6 +1815,14 @@ public class MainActivity extends Screen {
             if (k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT) return true;
             return super.dispatchKeyEvent(e);
         }
+        if (adhans != null) {
+            if (k == KeyEvent.KEYCODE_BACK) {
+                if (e.getAction() == KeyEvent.ACTION_UP) closeAdhans(true);
+                return true;
+            }
+            if (k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT) return true;
+            return super.dispatchKeyEvent(e);
+        }
         if (stations != null) {
             if (k == KeyEvent.KEYCODE_BACK) {
                 if (e.getAction() == KeyEvent.ACTION_UP) {
@@ -1806,11 +1893,14 @@ public class MainActivity extends Screen {
         boolean up = key == KeyEvent.KEYCODE_DPAD_UP, down = key == KeyEvent.KEYCODE_DPAD_DOWN;
         int to = -1;
         switch (from) {
-            // The month calendar above the arch's button: Up to it, and from it Up to the radio.
+            // The month calendar above the arch's button: Up to it, and from it Up to the adhan's bell, whose own
+            // neighbour in the header's line is the radio (1.29.0: Up from the month was the radio, Left of the radio
+            // the arch's button).
             case ARCH: to = right ? F0 : up ? CAL : -1; break;
-            case CAL: to = right ? F0 : up ? RADIO : down ? ARCH : -1; break;
+            case CAL: to = right ? F0 : up ? BELL : down ? ARCH : -1; break;
+            case BELL: to = right ? RADIO : down ? CAL : -1; break;
             // Six favourites under the header, each going up to what is above it.
-            case RADIO: to = left ? ARCH : right ? WIFI : down ? F0 + 3 : -1; break;
+            case RADIO: to = left ? BELL : right ? WIFI : down ? F0 + 3 : -1; break;
             case WIFI: to = left ? RADIO : right ? SAVER : down ? F0 + 4 : -1; break;
             case SAVER: to = left ? WIFI : right ? LANG : down ? F0 + 5 : -1; break;
             case LANG: to = left ? SAVER : right ? SETTINGS : down ? F0 + 5 : -1; break;

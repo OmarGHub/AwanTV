@@ -56,7 +56,7 @@
     <string name="basedOn" formatted="false">"Basado en Afnon y Masjid TV"</string>
     <string name="bell" formatted="false">"Adhan activado"</string>
     <string name="bellRow" formatted="false">"%1$s adhan on"</string>
-    <string name="bellToggle" formatted="false">"Activar o desactivar el adhan de esta oración"</string>
+    <string name="bellToggle" formatted="false">"El adhan de esta oración"</string>
     <string name="bell_2" formatted="false">"Adhan desactivado"</string>
     <string name="bellsNoteFile" formatted="false">"On the TV: Today &amp; Qibla, the bell by each prayer"</string>
     <string name="boolValues" formatted="false">"Values: true = on, false = off"</string>
@@ -66,6 +66,7 @@
     <string name="buttonLongNote" formatted="false">"Mantener es medio segundo o más"</string>
     <string name="buttonLongShort" formatted="false">"Mantenido: "</string>
     <string name="buttonLongTitle" formatted="false">"%1$s, mantenido"</string>
+    <string name="buttonMute" formatted="false">"Silenciar el adhan un día (y activarlo de nuevo)"</string>
     <string name="buttonNone" formatted="false">"Nada (desactiva el botón)"</string>
     <string name="buttonOff" formatted="false">"Nada (desactivado)"</string>
     <string name="buttonOpens" formatted="false">"%1$s abre"</string>
@@ -400,6 +401,25 @@
     <string name="moveLaterMore" formatted="false">"Retrasar en Más"</string>
     <string name="moveToFav" formatted="false">"Mover a favoritos…"</string>
     <string name="moveToMore" formatted="false">"Mover a Más…"</string>
+    <string name="muteAll" formatted="false">"Adhan de todas las oraciones"</string>
+    <string name="muteDay" formatted="false">"Silenciar un día"</string>
+    <string name="mutedDay" formatted="false">"Adhan silenciado un día"</string>
+    <string name="mutedOff" formatted="false">"Adhan silenciado"</string>
+    <string name="mutedOver" formatted="false">"Adhan activado de nuevo"</string>
+    <string name="muteFive" formatted="false">"Cinco adhans"</string>
+    <string name="muteOff" formatted="false">"Silenciar del todo"</string>
+    <string name="muteOffAllHelp" formatted="false">"Hasta que lo actives de nuevo · cada oración conserva su ajuste"</string>
+    <string name="muteOffOneHelp" formatted="false">"Hasta que lo actives de nuevo"</string>
+    <string name="muteOn" formatted="false">"Activar"</string>
+    <string name="muteOnAllHelp" formatted="false">"Suena en cada oración como la hayas ajustado"</string>
+    <string name="muteOnce" formatted="false">"Solo el próximo adhan"</string>
+    <string name="muteOne" formatted="false">"Adhan de %1$s"</string>
+    <string name="muteOneNote" formatted="false">"El adhan está silenciado ahora en todas las oraciones; la campana de Inicio lo activa de nuevo."</string>
+    <string name="muteReturns" formatted="false">"Vuelve con %1$s"</string>
+    <string name="muteReturnsOne" formatted="false">"Vuelve el %1$s"</string>
+    <string name="muteSayDay" formatted="false">"adhan silenciado un día"</string>
+    <string name="muteSayOff" formatted="false">"adhan silenciado"</string>
+    <string name="muteTime" formatted="false">"Hora: %1$s"</string>
     <string name="near" formatted="false">"Cerca de %1$s"</string>
     <string name="netNoInternet" formatted="false">"Conectado, sin internet"</string>
     <string name="netOff" formatted="false">"Sin conexión"</string>
@@ -537,6 +557,8 @@
     <string name="roomKeys" formatted="false">"◀ ▶  5°     ▲ ▼  45°     OK  Guardar     Atrás  Cancelar"</string>
     <string name="roomTip" formatted="false">"Ponte de cara al televisor, abre la brújula del móvil y sostenlo plano delante de ti; después pon aquí el número que marca. Basta una vez mientras el televisor no cambie de sitio."</string>
     <string name="roomTitle" formatted="false">"Orientación de la sala"</string>
+    <string name="rowMuteDay" formatted="false">"Silenciado un día"</string>
+    <string name="rowMuteOff" formatted="false">"Silenciado"</string>
     <string name="rowNow" formatted="false">"ahora"</string>
     <string name="runHelp" formatted="false">"Inicio necesita el servicio Awan TV activado (Accesibilidad, abajo)"</string>
     <string name="runHelp_2" formatted="false">"Inicio y salvapantallas con horarios e invocaciones"</string>
@@ -818,6 +840,18 @@
     <string-array name="news_1_22_0">
         <item>"Español"</item>
         <item>"Todas las pantallas en español, con los términos de las mezquitas de España, y los recitadores y las suras con sus nombres en español. Elígelo con el botón del globo en inicio."</item>
+    </string-array>
+    <string-array name="news_1_29_0">
+        <item>"La campana del adhan en Inicio"</item>
+        <item>"Una campana en la parte superior para todas las oraciones: activado, silenciado un día o silenciado del todo. Un día son cinco adhans; después el adhan vuelve solo."</item>
+        <item>"El adhan de cada oración"</item>
+        <item>"OK sobre una oración en Hoy y qibla abre ahora las mismas opciones solo para ella. Antes una pulsación silenciaba su adhan sin que se notara."</item>
+        <item>"Un adhan silenciado se ve"</item>
+        <item>"Una campana tachada en la próxima oración, una línea en el salvapantallas, y el recordatorio lo dice."</item>
+        <item>"Un botón del mando"</item>
+        <item>"Ajustes › Ajustes del dispositivo › Botones del mando: un botón puede silenciar el adhan un día y activarlo de nuevo."</item>
+        <item>"Sin pulsaciones accidentales"</item>
+        <item>"OK y Atrás esperan 2,5 segundos cuando aparece el adhan o el recordatorio. Una lista que quede abierta se cierra sin guardar nada, y la de voces del adhan se abre en silencio. El televisor ya no se suspende cuando el salvapantallas termina para el adhan."</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"Hoy y qibla en Android 8"</item>

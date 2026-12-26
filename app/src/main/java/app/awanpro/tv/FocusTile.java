@@ -34,6 +34,8 @@ class FocusTile extends FrameLayout {
     private Look look;
     private float focusScale = Tokens.FOCUS_SCALE;
     private boolean ringOnly;
+    /** A thin ring inside the tile's edge, at rest and focused; 0 for none. */
+    private int innerRest, innerFocused;
 
     FocusTile(Context c, float radiusDesignPx) {
         super(c);
@@ -56,6 +58,14 @@ class FocusTile extends FrameLayout {
         restFill = fillColor;
         restBorder = borderColor;
         restBorderWidth = Ui.px(borderWidthDesignPx);
+        invalidate();
+        return this;
+    }
+
+    /** A thin ring inside the edge, in a colour of its own (Home's bell with the adhan off for good); 0, 0 for none. */
+    FocusTile setInnerRing(int atRest, int focused) {
+        innerRest = atRest;
+        innerFocused = focused;
         invalidate();
         return this;
     }
@@ -113,6 +123,14 @@ class FocusTile extends FrameLayout {
             box.inset(h, h);
             c.drawRoundRect(box, radius - h, radius - h, border);
             box.inset(-h, -h);
+        }
+        if ((focused ? innerFocused : innerRest) != 0) {
+            float w = Ui.px(focused ? 3f : 2.5f), in = Ui.px(focused ? 6 : 4) + w / 2;
+            border.setColor(focused ? innerFocused : innerRest);
+            border.setStrokeWidth(w);
+            box.inset(in, in);
+            c.drawRoundRect(box, radius - in, radius - in, border);
+            box.inset(-in, -in);
         }
         if (focused) {
             float w = Ui.px(Tokens.FOCUS_RING_WIDTH);

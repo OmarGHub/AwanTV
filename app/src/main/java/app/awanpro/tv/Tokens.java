@@ -35,7 +35,6 @@ final class Tokens {
     /** color.arch-inner: Inner arch line */
     static int ARCH_INNER = 0x73D8B46A;
     /** color.bell-off-border: Prayer Day: reminder bell when off (mist-400 at 40%) */
-    static int BELL_OFF_BORDER = 0x669FB0CC;
     /** color.banner-track: Reminder banner: time-left track (gold-400 at 25%) */
     static int BANNER_TRACK = 0x40D8B46A;
     /** color.seg-track-focused: Settings: segmented control track on a focused gold row (lapis-900 at 15%) */
@@ -62,6 +61,8 @@ final class Tokens {
     static int ON_PLASTER_BUTTON_BORDER = 0x590C1B33;
     /** App status dots: working, missing a part, stopped. The same in every theme. */
     static final int STATUS_OK = 0xFF7FB685, STATUS_WARN = 0xFFE0B25C, STATUS_BAD = 0xFFD9776C;
+    /** STATUS_BAD on a focused tile's gold: darker, to be seen there. */
+    static final int STATUS_BAD_ON_GOLD = 0xFFA5352B;
     /** color.screensaver.ground: Screensaver and Audio Only ground */
     static final int SCREENSAVER_GROUND = 0xFF000000;
     /** color.screensaver.text */
@@ -315,7 +316,6 @@ final class Tokens {
         LINE_SOFT = alpha(text, 0x40);
         LINE_DASH = alpha(text, 0x4D);
         ARCH_INNER = alpha(gold, 0x73);
-        BELL_OFF_BORDER = alpha(secondary, 0x66);
         BANNER_TRACK = alpha(gold, 0x40);
         SEG_TRACK_FOCUSED = alpha(ground, 0x26);
         QIBLA_RING = alpha(text, 0x1A);

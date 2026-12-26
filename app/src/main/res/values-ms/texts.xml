@@ -56,7 +56,7 @@
     <string name="basedOn" formatted="false">"Dibina berdasarkan Afnon dan Masjid TV"</string>
     <string name="bell" formatted="false">"Azan hidup"</string>
     <string name="bellRow" formatted="false">"%1$s adhan on"</string>
-    <string name="bellToggle" formatted="false">"Azan hidup/mati bagi solat ini"</string>
+    <string name="bellToggle" formatted="false">"Azan solat ini"</string>
     <string name="bell_2" formatted="false">"Azan mati"</string>
     <string name="bellsNoteFile" formatted="false">"On the TV: Today &amp; Qibla, the bell by each prayer"</string>
     <string name="boolValues" formatted="false">"Values: true = on, false = off"</string>
@@ -66,6 +66,7 @@
     <string name="buttonLongNote" formatted="false">"Tahan ialah setengah saat atau lebih"</string>
     <string name="buttonLongShort" formatted="false">"Ditahan: "</string>
     <string name="buttonLongTitle" formatted="false">"%1$s, ditahan"</string>
+    <string name="buttonMute" formatted="false">"Matikan azan sehari (dan hidupkan semula)"</string>
     <string name="buttonNone" formatted="false">"Tiada (mematikan butang)"</string>
     <string name="buttonOff" formatted="false">"Tiada (mati)"</string>
     <string name="buttonOpens" formatted="false">"%1$s membuka"</string>
@@ -400,6 +401,25 @@
     <string name="moveLaterMore" formatted="false">"Alih ke belakang dalam Lagi"</string>
     <string name="moveToFav" formatted="false">"Alih ke kegemaran…"</string>
     <string name="moveToMore" formatted="false">"Alih ke Lagi…"</string>
+    <string name="muteAll" formatted="false">"Azan semua solat"</string>
+    <string name="muteDay" formatted="false">"Matikan sehari"</string>
+    <string name="mutedDay" formatted="false">"Azan dimatikan sehari"</string>
+    <string name="mutedOff" formatted="false">"Azan dimatikan"</string>
+    <string name="mutedOver" formatted="false">"Azan dihidupkan semula"</string>
+    <string name="muteFive" formatted="false">"Lima azan"</string>
+    <string name="muteOff" formatted="false">"Matikan sepenuhnya"</string>
+    <string name="muteOffAllHelp" formatted="false">"Sehingga anda hidupkan semula · tetapan setiap solat kekal"</string>
+    <string name="muteOffOneHelp" formatted="false">"Sehingga anda hidupkan semula"</string>
+    <string name="muteOn" formatted="false">"Hidupkan"</string>
+    <string name="muteOnAllHelp" formatted="false">"Berkumandang bagi setiap solat seperti yang anda tetapkan"</string>
+    <string name="muteOnce" formatted="false">"Azan seterusnya sahaja"</string>
+    <string name="muteOne" formatted="false">"Azan %1$s"</string>
+    <string name="muteOneNote" formatted="false">"Azan sedang dimatikan bagi semua solat; hidupkan semula dari loceng di Skrin Utama."</string>
+    <string name="muteReturns" formatted="false">"Kembali pada %1$s"</string>
+    <string name="muteReturnsOne" formatted="false">"Kembali %1$s"</string>
+    <string name="muteSayDay" formatted="false">"azan dimatikan sehari"</string>
+    <string name="muteSayOff" formatted="false">"azan dimatikan"</string>
+    <string name="muteTime" formatted="false">"Pada %1$s"</string>
     <string name="near" formatted="false">"Dekat %1$s"</string>
     <string name="netNoInternet" formatted="false">"Disambungkan, tiada internet"</string>
     <string name="netOff" formatted="false">"Tidak disambungkan"</string>
@@ -537,6 +557,8 @@
     <string name="roomKeys" formatted="false">"◀ ▶  5°     ▲ ▼  45°     OK  Simpan     Kembali  Batal"</string>
     <string name="roomTip" formatted="false">"Berdiri menghadap TV, buka apl kompas pada telefon anda dan pegang rata di hadapan anda, kemudian tetapkan nombor di sini mengikut bacaannya. Sekali sudah memadai selagi TV kekal di tempatnya."</string>
     <string name="roomTitle" formatted="false">"Arah bilik"</string>
+    <string name="rowMuteDay" formatted="false">"Mati sehari"</string>
+    <string name="rowMuteOff" formatted="false">"Mati"</string>
     <string name="rowNow" formatted="false">"sekarang"</string>
     <string name="runHelp" formatted="false">"Skrin Utama memerlukan perkhidmatan Awan TV dihidupkan (Kebolehcapaian, di bawah)"</string>
     <string name="runHelp_2" formatted="false">"Skrin Utama dan penyelamat skrin, waktu dan zikir"</string>
@@ -818,6 +840,18 @@
     <string-array name="news_1_22_0">
         <item>"Bahasa Sepanyol"</item>
         <item>"Setiap skrin dalam bahasa Sepanyol, mengikut istilah masjid di Sepanyol, dengan nama qari dan surah dalam bahasa Sepanyol. Pilih dari butang glob pada Skrin Utama."</item>
+    </string-array>
+    <string-array name="news_1_29_0">
+        <item>"Loceng azan di Skrin Utama"</item>
+        <item>"Loceng di bahagian atas skrin bagi semua solat: hidup, mati sehari atau mati sepenuhnya. Mati sehari bermaksud lima azan; selepas itu azan kembali sendiri."</item>
+        <item>"Azan setiap solat"</item>
+        <item>"OK pada sesuatu solat dalam Hari ini &amp; Kiblat kini membuka pilihan yang sama untuk solat itu sahaja. Dahulu satu tekanan mematikan azannya tanpa disedari."</item>
+        <item>"Azan yang dimatikan kelihatan"</item>
+        <item>"Loceng berpalang pada solat seterusnya, satu baris dalam penyelamat skrin, dan peringatan turut menyatakannya."</item>
+        <item>"Satu butang alat kawalan jauh"</item>
+        <item>"Tetapan › Tetapan peranti › Butang alat kawalan jauh: satu butang boleh mematikan azan sehari dan menghidupkannya semula."</item>
+        <item>"Tiada lagi tertekan"</item>
+        <item>"OK dan Kembali menunggu 2.5 saat apabila azan atau peringatan muncul. Senarai yang dibiarkan terbuka ditutup tanpa menyimpan, dan senarai suara azan dibuka tanpa bunyi. TV tidak lagi tidur apabila penyelamat skrin tamat untuk azan."</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"Hari ini &amp; Kiblat pada Android 8"</item>

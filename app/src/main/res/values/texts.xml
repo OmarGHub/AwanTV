@@ -56,7 +56,7 @@
     <string name="basedOn" formatted="false">"Built on Afnon and Masjid TV"</string>
     <string name="bell" formatted="false">"Adhan on"</string>
     <string name="bellRow" formatted="false">"%1$s adhan on"</string>
-    <string name="bellToggle" formatted="false">"Adhan on/off for this prayer"</string>
+    <string name="bellToggle" formatted="false">"This prayer's adhan"</string>
     <string name="bell_2" formatted="false">"Adhan off"</string>
     <string name="bellsNoteFile" formatted="false">"On the TV: Today &amp; Qibla, the bell by each prayer"</string>
     <string name="boolValues" formatted="false">"Values: true = on, false = off"</string>
@@ -66,6 +66,7 @@
     <string name="buttonLongNote" formatted="false">"A hold is half a second or more"</string>
     <string name="buttonLongShort" formatted="false">"Held: "</string>
     <string name="buttonLongTitle" formatted="false">"%1$s, held"</string>
+    <string name="buttonMute" formatted="false">"Adhan off for a day (and back on)"</string>
     <string name="buttonNone" formatted="false">"Nothing (turns the button off)"</string>
     <string name="buttonOff" formatted="false">"Nothing (off)"</string>
     <string name="buttonOpens" formatted="false">"%1$s opens"</string>
@@ -400,6 +401,25 @@
     <string name="moveLaterMore" formatted="false">"Move later in More"</string>
     <string name="moveToFav" formatted="false">"Move to favourites…"</string>
     <string name="moveToMore" formatted="false">"Move to More…"</string>
+    <string name="muteAll" formatted="false">"Adhan for all prayers"</string>
+    <string name="muteDay" formatted="false">"Off for a day"</string>
+    <string name="mutedDay" formatted="false">"Adhan off for a day"</string>
+    <string name="mutedOff" formatted="false">"Adhan off"</string>
+    <string name="mutedOver" formatted="false">"Adhan on again"</string>
+    <string name="muteFive" formatted="false">"Five adhans"</string>
+    <string name="muteOff" formatted="false">"Off completely"</string>
+    <string name="muteOffAllHelp" formatted="false">"Until you turn it on again · each prayer keeps its own choice"</string>
+    <string name="muteOffOneHelp" formatted="false">"Until you turn it on again"</string>
+    <string name="muteOn" formatted="false">"On"</string>
+    <string name="muteOnAllHelp" formatted="false">"Heard for each prayer as you set it"</string>
+    <string name="muteOnce" formatted="false">"The next adhan only"</string>
+    <string name="muteOne" formatted="false">"%1$s adhan"</string>
+    <string name="muteOneNote" formatted="false">"The adhan is off for all prayers now; the bell on Home brings it back."</string>
+    <string name="muteReturns" formatted="false">"Back at %1$s"</string>
+    <string name="muteReturnsOne" formatted="false">"Back on %1$s"</string>
+    <string name="muteSayDay" formatted="false">"adhan off for a day"</string>
+    <string name="muteSayOff" formatted="false">"adhan off"</string>
+    <string name="muteTime" formatted="false">"Begins at %1$s"</string>
     <string name="near" formatted="false">"Near %1$s"</string>
     <string name="netNoInternet" formatted="false">"Connected, no internet"</string>
     <string name="netOff" formatted="false">"Not connected"</string>
@@ -537,6 +557,8 @@
     <string name="roomKeys" formatted="false">"◀ ▶  5°     ▲ ▼  45°     OK  Save     Back  Cancel"</string>
     <string name="roomTip" formatted="false">"Stand facing the TV, open the compass app on your phone and hold it flat in front of you, then set the number here to what it reads. Once is enough while the TV stays where it is."</string>
     <string name="roomTitle" formatted="false">"Room direction"</string>
+    <string name="rowMuteDay" formatted="false">"Off for a day"</string>
+    <string name="rowMuteOff" formatted="false">"Off"</string>
     <string name="rowNow" formatted="false">"now"</string>
     <string name="runHelp" formatted="false">"Home needs the Awan TV service on (Accessibility, below)"</string>
     <string name="runHelp_2" formatted="false">"Home and the screensaver with times and adhkar"</string>
@@ -818,6 +840,18 @@
     <string-array name="news_1_22_0">
         <item>"Spanish"</item>
         <item>"Every screen in Spanish, in the terms of Spain's mosques, with reciters and surahs named in Spanish. Pick it from the globe button on Home."</item>
+    </string-array>
+    <string-array name="news_1_29_0">
+        <item>"The adhan's bell on Home"</item>
+        <item>"A bell at the top of the screen for all prayers: on, off for a day, or off completely. Off for a day is five adhans; then it comes back by itself."</item>
+        <item>"Each prayer's adhan"</item>
+        <item>"OK on a prayer in Today &amp; Qibla now opens the same choices for it alone. One press used to turn its adhan off, unnoticed."</item>
+        <item>"A silent adhan shows"</item>
+        <item>"A struck bell on the next prayer, a line in the screensaver, and the reminder says so."</item>
+        <item>"A remote button"</item>
+        <item>"Settings › Device settings › Remote buttons: one can turn the adhan off for a day and back on."</item>
+        <item>"No accidental presses"</item>
+        <item>"OK and Back wait 2.5 seconds as the adhan or the reminder appears. A list left open closes, nothing saved, and the adhan voices open in silence. The TV no longer falls asleep as the screensaver ends for the adhan."</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"Today &amp; Qibla on Android 8"</item>

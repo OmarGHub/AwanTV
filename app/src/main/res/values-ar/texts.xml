@@ -56,7 +56,7 @@
     <string name="basedOn" formatted="false">"مبني على تطبيقي أفنون وMasjid TV"</string>
     <string name="bell" formatted="false">"الأذان مفعّل"</string>
     <string name="bellRow" formatted="false">"تشغيل أذان %1$s"</string>
-    <string name="bellToggle" formatted="false">"تشغيل/إيقاف الأذان لهذه الصلاة"</string>
+    <string name="bellToggle" formatted="false">"أذان هذه الصلاة"</string>
     <string name="bell_2" formatted="false">"الأذان متوقف"</string>
     <string name="bellsNoteFile" formatted="false">"في التلفاز: مواقيت اليوم والقبلة، زر الجرس بجانب كل صلاة"</string>
     <string name="boolValues" formatted="false">"القيم: true = نعم، false = لا"</string>
@@ -66,6 +66,7 @@
     <string name="buttonLongNote" formatted="false">"الضغطة المطوّلة نصف ثانية أو أكثر"</string>
     <string name="buttonLongShort" formatted="false">"مطوّلًا: "</string>
     <string name="buttonLongTitle" formatted="false">"%1$s مطوّلًا"</string>
+    <string name="buttonMute" formatted="false">"إيقاف الأذان ليوم (وإعادته)"</string>
     <string name="buttonNone" formatted="false">"لا شيء (يعطّل الزر)"</string>
     <string name="buttonOff" formatted="false">"لا شيء (معطّل)"</string>
     <string name="buttonOpens" formatted="false">"%1$s يفتح"</string>
@@ -400,6 +401,25 @@
     <string name="moveLaterMore" formatted="false">"تأخيره في المزيد"</string>
     <string name="moveToFav" formatted="false">"نقله إلى المفضلة…"</string>
     <string name="moveToMore" formatted="false">"نقله إلى المزيد…"</string>
+    <string name="muteAll" formatted="false">"الأذان للصلوات كلها"</string>
+    <string name="muteDay" formatted="false">"إيقاف ليوم"</string>
+    <string name="mutedDay" formatted="false">"تم إيقاف الأذان ليوم"</string>
+    <string name="mutedOff" formatted="false">"تم إيقاف الأذان"</string>
+    <string name="mutedOver" formatted="false">"تم تشغيل الأذان"</string>
+    <string name="muteFive" formatted="false">"خمسة أذانات"</string>
+    <string name="muteOff" formatted="false">"إيقاف تام"</string>
+    <string name="muteOffAllHelp" formatted="false">"حتى تعيد تشغيله · ضبط كل صلاة يبقى كما هو"</string>
+    <string name="muteOffOneHelp" formatted="false">"حتى تعيد تشغيله"</string>
+    <string name="muteOn" formatted="false">"تشغيل"</string>
+    <string name="muteOnAllHelp" formatted="false">"يُسمع لكل صلاة كما ضبطتها"</string>
+    <string name="muteOnce" formatted="false">"الأذان القادم وحده"</string>
+    <string name="muteOne" formatted="false">"أذان %1$s"</string>
+    <string name="muteOneNote" formatted="false">"الأذان موقوف الآن للصلوات كلها، ويعود من زر الأذان في الشاشة الرئيسية."</string>
+    <string name="muteReturns" formatted="false">"يعود مع أذان %1$s"</string>
+    <string name="muteReturnsOne" formatted="false">"يعود %1$s"</string>
+    <string name="muteSayDay" formatted="false">"الأذان موقوف ليوم"</string>
+    <string name="muteSayOff" formatted="false">"الأذان متوقف"</string>
+    <string name="muteTime" formatted="false">"الوقت %1$s"</string>
     <string name="near" formatted="false">"قرب %1$s"</string>
     <string name="netNoInternet" formatted="false">"متصل بلا إنترنت"</string>
     <string name="netOff" formatted="false">"غير متصل"</string>
@@ -537,6 +557,8 @@
     <string name="roomKeys" formatted="false">"◀ ▶  5°     ▲ ▼  45°     OK  حفظ     رجوع  إلغاء"</string>
     <string name="roomTip" formatted="false">"قف مواجهًا للتلفاز، وافتح تطبيق البوصلة في هاتفك وأمسكه مستويًا أمامك، ثم اضبط الرقم هنا على ما تقرؤه. يكفي ذلك مرة واحدة ما دام التلفاز في مكانه."</string>
     <string name="roomTitle" formatted="false">"اتجاه الغرفة"</string>
+    <string name="rowMuteDay" formatted="false">"موقوف ليوم"</string>
+    <string name="rowMuteOff" formatted="false">"متوقف"</string>
     <string name="rowNow" formatted="false">"الآن"</string>
     <string name="runHelp" formatted="false">"الرئيسية تحتاج تشغيل خدمة Awan TV (إمكانية الوصول، أدناه)"</string>
     <string name="runHelp_2" formatted="false">"الرئيسية وشاشة الاستراحة بالمواقيت والأذكار"</string>
@@ -818,6 +840,18 @@
     <string-array name="news_1_22_0">
         <item>"الإسبانية"</item>
         <item>"الواجهة كلها بالإسبانية بمصطلحات المساجد في إسبانيا، وأسماء القرّاء والسور بها. اخترها من زر الكرة الأرضية في الرئيسية."</item>
+    </string-array>
+    <string-array name="news_1_29_0">
+        <item>"زر الأذان في الشاشة الرئيسية"</item>
+        <item>"جرس في أعلى الشاشة للصلوات كلها: تشغيل، أو إيقاف ليوم، أو إيقاف تام. و«إيقاف ليوم» خمسة أذانات، ثم يعود الأذان وحده."</item>
+        <item>"أذان كل صلاة"</item>
+        <item>"OK على صلاة في «مواقيت اليوم والقبلة» يفتح الخيارات نفسها لها وحدها. كانت ضغطة واحدة توقف أذانها دون أن يُلاحظ."</item>
+        <item>"الأذان المتوقف ظاهر"</item>
+        <item>"جرس مشطوب على الصلاة القادمة، وسطر في شاشة الاستراحة، والتذكير يذكره."</item>
+        <item>"زر في الريموت"</item>
+        <item>"الإعدادات › إعدادات الجهاز › أزرار الريموت: اجعل زرًّا يوقف الأذان ليوم ويعيده."</item>
+        <item>"لا ضغطات خاطئة"</item>
+        <item>"OK ورجوع ينتظران ثانيتين ونصفًا عند ظهور الأذان أو التذكير. والقائمة المتروكة مفتوحة تُغلق دون حفظ، وقائمة أصوات الأذان تُفتح صامتة. ولا ينام التلفاز حين تنتهي شاشة الاستراحة للأذان."</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"«مواقيت اليوم والقبلة» على Android 8"</item>

@@ -855,11 +855,16 @@ public class SettingsActivity extends Screen {
                     boolean on() { return Prefs.remindVoice(c); }
                     void set(boolean on) { Prefs.setRemindVoice(c, on); }
                 },
-                new Row(TOGGLE) {
+                // The same three choices as Home's bell (Mute; a switch until 1.29.0).
+                new Row(VALUE) {
+                    private int state() { return Mute.own(c, Mute.ALL, new Date()); }
                     String label() { return t.adhanRow(); }
-                    String help() { return t.adhanHelp(); }
-                    boolean on() { return Prefs.adhan(c); }
-                    void set(boolean on) { Prefs.setAdhan(c, on); }
+                    String help() {
+                        int s = state();
+                        return s == Mute.DAY ? t.muteReturns(true, muteBack(c, t, Mute.ALL, new Date())) : s == Mute.OFF ? t.muteOffHelp() : t.adhanHelp();
+                    }
+                    String value() { return t.muteWord(state()); }
+                    void open() { openAdhans(); }
                 },
                 new Row(TOGGLE) {
                     String label() { return t.announceRow(); }
@@ -1598,10 +1603,12 @@ public class SettingsActivity extends Screen {
         int next = day.nextIndex == PrayerDay.SUNRISE ? PrayerDay.DHUHR : day.nextIndex;
         Date nextAt = day.times[next];
         if (nextAt.before(new Date())) nextAt = day.nextTime;
-        boolean bell = Prefs.adhan(c) && Prefs.bell(c, next);
+        int bell = Mute.at(c, next, nextAt);
+        String back = bell != Mute.DAY ? "" : t.sep()
+            + (Mute.own(c, Mute.ALL, new Date()) == Mute.DAY ? t.muteReturns(true, muteBack(c, t, Mute.ALL, new Date())) : t.muteReturns(false, muteBack(c, t, next, new Date())));
         String nextName = next == PrayerDay.DHUHR && day.friday ? t.jumuah() : names[next];
         out.add(status(t.nextAdhanRow(), nextName + " " + time(nextAt, 1f) + t.sep()
-            + t.in(Screen.duration(Screen.secondsUntil(nextAt, new Date()), false)), t.adhanOn(bell), bell ? Tokens.STATUS_OK : 0));
+            + t.in(Screen.duration(Screen.secondsUntil(nextAt, new Date()), false)) + back, t.muteWord(bell), bell == Mute.ON ? Tokens.STATUS_OK : 0));
 
         boolean granted = checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS)
             == android.content.pm.PackageManager.PERMISSION_GRANTED;
@@ -1814,12 +1821,25 @@ public class SettingsActivity extends Screen {
         return items;
     }
 
+    /** Home's adhan list (Screen.adhanList) as this screen's chooser. */
+    private void openAdhans() {
+        layChooser(adhanList(Mute.ALL, () -> {
+            closeChooser();
+            showSaved();
+        }));
+    }
+
     /** Home's language list (Screen.languageList) as this screen's chooser: Back closes it as any other. */
     private void openLanguages(IntConsumer pick) {
         ListLayer l = languageList(i -> {
             closeChooser();
             root.post(() -> pick.accept(i));
         });
+        layChooser(l);
+    }
+
+    /** A list of Home's (ListLayer) as this screen's chooser, its keys as any other's. */
+    private void layChooser(ListLayer l) {
         chooser = l.layer;
         setRowsFocusable(false);
         root.addView(chooser, new FrameLayout.LayoutParams(-1, -1));
@@ -2703,7 +2723,7 @@ public class SettingsActivity extends Screen {
         names.add(t.buttonOriginal());
         actions.add(Buttons.NONE);
         names.add(t.buttonNone());
-        for (String a : new String[] {Buttons.SAVER, Buttons.TODAY, Buttons.RADIO}) {
+        for (String a : new String[] {Buttons.SAVER, Buttons.TODAY, Buttons.RADIO, Buttons.MUTE}) {
             actions.add(a);
             names.add(Buttons.label(c, t, a));
         }
@@ -2771,7 +2791,7 @@ public class SettingsActivity extends Screen {
         names.add(t.buttonLongNone());
         actions.add(Buttons.NONE);
         names.add(t.buttonNone());
-        for (String a : new String[] {Buttons.SAVER, Buttons.TODAY, Buttons.RADIO}) {
+        for (String a : new String[] {Buttons.SAVER, Buttons.TODAY, Buttons.RADIO, Buttons.MUTE}) {
             actions.add(a);
             names.add(Buttons.label(c, t, a));
         }

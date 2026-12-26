@@ -22,16 +22,21 @@ final class ListLayer {
     FocusTile start;
 
     ListLayer(Screen s, String title, String[] items, int selected, IntConsumer pick) {
-        this(s, null, title, items, selected, false, 900, pick);
+        this(s, null, title, null, items, null, selected, false, 900, pick);
     }
 
     /** With a head of its own (in place of the title), the chosen item marked ✓ when mark, width in design px. */
     ListLayer(Screen s, View head, CharSequence[] items, int selected, boolean mark, int width, IntConsumer pick) {
-        this(s, head, null, items, selected, mark, width, pick);
+        this(s, head, null, null, items, null, selected, mark, width, pick);
     }
 
-    private ListLayer(Screen s, View ownHead, String title, CharSequence[] items, int selected, boolean mark, int width,
-            IntConsumer pick) {
+    /** Each item with a line under it (subs, "" for none), the chosen one marked ✓, and a note under the title or null. */
+    ListLayer(Screen s, String title, String note, String[] items, String[] subs, int selected, IntConsumer pick) {
+        this(s, null, title, note, items, subs, selected, true, 900, pick);
+    }
+
+    private ListLayer(Screen s, View ownHead, String title, String note, CharSequence[] items, String[] subs, int selected,
+            boolean mark, int width, IntConsumer pick) {
         layer = new FrameLayout(s);
         layer.setBackgroundColor(Tokens.SCRIM_MENU);
         layer.setClickable(true);
@@ -54,6 +59,12 @@ final class ListLayer {
             card.addView(head);
             s.lineHeight(head, 1.2f);
         }
+        if (note != null) {
+            TextView line = s.text(s.ui400, 20, Tokens.MIST_400);
+            line.setText(note);
+            line.setLineSpacing(0, 1.25f);
+            card.addView(line);
+        }
 
         ScrollView scroll = new ScrollView(s);
         scroll.setVerticalScrollBarEnabled(false);
@@ -63,7 +74,7 @@ final class ListLayer {
         scroll.setPadding(reach, 0, reach, 0);
         scroll.setClipToPadding(true);
         scroll.setClipChildren(true);
-        int itemH = Ui.ipx(68 + 2 * FocusTile.REACH), gap = Ui.ipx(6 - 2 * FocusTile.REACH);
+        int itemH = Ui.ipx((subs == null ? 68 : 100) + 2 * FocusTile.REACH), gap = Ui.ipx((subs == null ? 6 : 14) - 2 * FocusTile.REACH);
         LinearLayout list = new LinearLayout(s);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setClipChildren(false);
@@ -83,11 +94,29 @@ final class ListLayer {
             v.setTextDirection(s.t.rtl() ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR);
             v.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
             v.setPadding(Ui.ipx(24), 0, Ui.ipx(24), 0);
+            // The item's own view: its words, or its words over the line under them.
+            View words = v;
+            TextView sub = null;
+            if (subs != null && !subs[i].isEmpty()) {
+                sub = s.text(s.ui400, 20, Tokens.MIST_400);
+                sub.setText(subs[i]);
+                sub.setSingleLine(true);
+                Screen.fitWidth(sub, 0.75f);
+                sub.setTextDirection(s.t.rtl() ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR);
+                sub.setPadding(Ui.ipx(24), 0, Ui.ipx(24), 0);
+                LinearLayout two = new LinearLayout(s);
+                two.setOrientation(LinearLayout.VERTICAL);
+                two.setGravity(Gravity.CENTER_VERTICAL);
+                two.addView(v, new LinearLayout.LayoutParams(-1, -2));
+                two.addView(sub, new LinearLayout.LayoutParams(-1, -2));
+                words = two;
+            }
+            TextView under = sub;
             TextView tick = null;
             if (mark && chosen) {
                 LinearLayout line = new LinearLayout(s);
                 line.setGravity(Gravity.CENTER_VERTICAL);
-                line.addView(v, new LinearLayout.LayoutParams(0, -1, 1));
+                line.addView(words, new LinearLayout.LayoutParams(0, -1, 1));
                 tick = s.text(s.ui500, 26, Tokens.GOLD_400);
                 tick.setText("✓");
                 LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(-2, -2);
@@ -95,11 +124,12 @@ final class ListLayer {
                 line.addView(tick, tlp);
                 item.addView(line, new FrameLayout.LayoutParams(-1, -1));
             } else {
-                item.addView(v, new FrameLayout.LayoutParams(-1, -1));
+                item.addView(words, new FrameLayout.LayoutParams(-1, -1));
             }
             TextView ticked = tick;
             item.setLook(f -> {
                 v.setTextColor(f ? Tokens.LAPIS_900 : (chosen ? Tokens.GOLD_400 : Tokens.PLASTER_100));
+                if (under != null) under.setTextColor(f ? Tokens.LAPIS_900 : Tokens.MIST_400);
                 if (ticked != null) ticked.setTextColor(f ? Tokens.LAPIS_900 : Tokens.GOLD_400);
             });
             item.setOnClickListener(x -> pick.accept(index));

@@ -38,7 +38,7 @@ final class Buttons {
     /** Test builds show each button's keycode or scancode under its name, to learn the remotes; off in a release. */
     static final boolean SHOW_CODES = false;
 
-    static final String NONE = "none", SAVER = "awan:saver", TODAY = "awan:today", RADIO = "awan:radio";
+    static final String NONE = "none", SAVER = "awan:saver", TODAY = "awan:today", RADIO = "awan:radio", MUTE = "awan:mute";
     private static final String APP = "app:";
 
     /** One customised button: its press, and what holding it does (null: holding it is a press). */
@@ -252,6 +252,7 @@ final class Buttons {
         if (SAVER.equals(action)) open = SaverActivity.now(c);
         else if (TODAY.equals(action)) open = new Intent(c, PrayerDayActivity.class);
         else if (RADIO.equals(action)) app.awanpro.tv.Radio.toggle(c);
+        else if (MUTE.equals(action)) Mute.toggle(c);
         if (open == null) return;
         try {
             c.startActivity(open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
@@ -261,7 +262,7 @@ final class Buttons {
     }
 
     /**
-     * The action as an intent, for TCL's remapping ({@link TclKeys}): an activity, or for the radio and nothing a
+     * The action as an intent, for TCL's remapping ({@link TclKeys}): an activity, or for the radio, the adhan and nothing a
      * broadcast (TclKeys sends "app.awanpro.tv." actions as broadcasts). Null when its app is gone.
      */
     static Intent intent(Context c, String action) {
@@ -271,20 +272,22 @@ final class Buttons {
         else if (SAVER.equals(action)) i = SaverActivity.now(c);
         else if (TODAY.equals(action)) i = new Intent(c, PrayerDayActivity.class);
         else if (RADIO.equals(action)) return new Intent(RADIO_TOGGLE).setClass(c, Radio.class);
+        else if (MUTE.equals(action)) return new Intent(MUTE_TOGGLE).setClass(c, Radio.class);
         else if (NONE.equals(action)) return new Intent(NOTHING).setPackage(c.getPackageName());
         else return null;
         return i == null ? null : i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
     }
 
-    static final String RADIO_TOGGLE = "app.awanpro.tv.RADIO_TOGGLE";
+    static final String RADIO_TOGGLE = "app.awanpro.tv.RADIO_TOGGLE", MUTE_TOGGLE = "app.awanpro.tv.MUTE_TOGGLE";
     /** A broadcast no one receives: TCL swallows the button and nothing happens. */
     static final String NOTHING = "app.awanpro.tv.KEY_NOTHING";
 
-    /** The radio button through TCL's remapping: starts or stops the radio. */
+    /** The radio button through TCL's remapping: starts or stops the radio; and the adhan's, off for a day or back. */
     public static final class Radio extends android.content.BroadcastReceiver {
         @Override
         public void onReceive(Context c, Intent i) {
             if (RADIO_TOGGLE.equals(i.getAction())) app.awanpro.tv.Radio.toggle(c);
+            else if (MUTE_TOGGLE.equals(i.getAction())) Mute.toggle(c);
         }
     }
 
@@ -294,6 +297,7 @@ final class Buttons {
         if (SAVER.equals(action)) return t.buttonAwan(t.saverNowRow());
         if (TODAY.equals(action)) return t.buttonAwan(t.today());
         if (RADIO.equals(action)) return t.buttonAwan(t.buttonRadio());
+        if (MUTE.equals(action)) return t.buttonAwan(t.buttonMute());
         String pkg = pkg(action);
         return pkg == null ? "" : Apps.name(c, t, pkg);
     }

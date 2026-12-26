@@ -56,7 +56,7 @@
     <string name="basedOn" formatted="false">"افنون اور Masjid TV پر مبنی"</string>
     <string name="bell" formatted="false">"اذان آن"</string>
     <string name="bellRow" formatted="false">"%1$s adhan on"</string>
-    <string name="bellToggle" formatted="false">"اس نماز کی اذان آن/بند"</string>
+    <string name="bellToggle" formatted="false">"اس نماز کی اذان"</string>
     <string name="bell_2" formatted="false">"اذان بند"</string>
     <string name="bellsNoteFile" formatted="false">"On the TV: Today &amp; Qibla, the bell by each prayer"</string>
     <string name="boolValues" formatted="false">"Values: true = on, false = off"</string>
@@ -66,6 +66,7 @@
     <string name="buttonLongNote" formatted="false">"دبائے رکھنا آدھا سیکنڈ یا زیادہ ہے"</string>
     <string name="buttonLongShort" formatted="false">"دبائے رکھنے پر: "</string>
     <string name="buttonLongTitle" formatted="false">"%1$s، دبائے رکھنے پر"</string>
+    <string name="buttonMute" formatted="false">"اذان ایک دن کے لیے بند کریں (اور دوبارہ آن)"</string>
     <string name="buttonNone" formatted="false">"کچھ نہیں (بٹن بند کر دیتا ہے)"</string>
     <string name="buttonOff" formatted="false">"کچھ نہیں (بند)"</string>
     <string name="buttonOpens" formatted="false">"%1$s کھولتا ہے"</string>
@@ -400,6 +401,25 @@
     <string name="moveLaterMore" formatted="false">"مزید میں بعد میں کریں"</string>
     <string name="moveToFav" formatted="false">"پسندیدہ میں منتقل کریں…"</string>
     <string name="moveToMore" formatted="false">"مزید میں منتقل کریں…"</string>
+    <string name="muteAll" formatted="false">"تمام نمازوں کی اذان"</string>
+    <string name="muteDay" formatted="false">"ایک دن کے لیے بند"</string>
+    <string name="mutedDay" formatted="false">"اذان ایک دن کے لیے بند"</string>
+    <string name="mutedOff" formatted="false">"اذان بند"</string>
+    <string name="mutedOver" formatted="false">"اذان دوبارہ آن"</string>
+    <string name="muteFive" formatted="false">"پانچ اذانیں"</string>
+    <string name="muteOff" formatted="false">"مکمل بند"</string>
+    <string name="muteOffAllHelp" formatted="false">"جب تک آپ دوبارہ آن نہ کریں · ہر نماز کی اپنی ترتیب برقرار رہتی ہے"</string>
+    <string name="muteOffOneHelp" formatted="false">"جب تک آپ دوبارہ آن نہ کریں"</string>
+    <string name="muteOn" formatted="false">"آن کریں"</string>
+    <string name="muteOnAllHelp" formatted="false">"ہر نماز کے لیے آپ کی ترتیب کے مطابق چلتی ہے"</string>
+    <string name="muteOnce" formatted="false">"صرف اگلی اذان"</string>
+    <string name="muteOne" formatted="false">"%1$s کی اذان"</string>
+    <string name="muteOneNote" formatted="false">"اذان اس وقت تمام نمازوں کے لیے بند ہے؛ ہوم پر گھنٹی کے بٹن سے دوبارہ آن ہو گی۔"</string>
+    <string name="muteReturns" formatted="false">"دوبارہ: %1$s"</string>
+    <string name="muteReturnsOne" formatted="false">"دوبارہ: %1$s"</string>
+    <string name="muteSayDay" formatted="false">"اذان ایک دن کے لیے بند"</string>
+    <string name="muteSayOff" formatted="false">"اذان بند"</string>
+    <string name="muteTime" formatted="false">"وقت %1$s"</string>
     <string name="near" formatted="false">"%1$s کے قریب"</string>
     <string name="netNoInternet" formatted="false">"جڑا ہوا، انٹرنیٹ نہیں"</string>
     <string name="netOff" formatted="false">"جڑا ہوا نہیں"</string>
@@ -537,6 +557,8 @@
     <string name="roomKeys" formatted="false">"◀ ▶  5°     ▲ ▼  45°     OK  محفوظ کریں     واپس  منسوخ"</string>
     <string name="roomTip" formatted="false">"ٹی وی کی طرف رخ کر کے کھڑے ہوں، فون میں قطب نما ایپ کھولیں اور اسے اپنے سامنے سیدھا پکڑیں، پھر یہاں عدد وہی کریں جو وہ دکھائے۔ جب تک ٹی وی اپنی جگہ پر ہے ایک بار کافی ہے۔"</string>
     <string name="roomTitle" formatted="false">"کمرے کا رخ"</string>
+    <string name="rowMuteDay" formatted="false">"ایک دن کے لیے بند"</string>
+    <string name="rowMuteOff" formatted="false">"بند"</string>
     <string name="rowNow" formatted="false">"ابھی"</string>
     <string name="runHelp" formatted="false">"ہوم کے لیے Awan TV سروس آن ہونا ضروری ہے (ایکسیسبلٹی، نیچے)"</string>
     <string name="runHelp_2" formatted="false">"ہوم اور اوقات و اذکار کے ساتھ اسکرین سیور"</string>
@@ -818,6 +840,18 @@
     <string-array name="news_1_22_0">
         <item>"ہسپانوی"</item>
         <item>"ہر اسکرین ہسپانوی میں، اسپین کی مساجد کی اصطلاحات کے ساتھ، قاریوں اور سورتوں کے نام بھی۔ ہوم پر گلوب کے بٹن سے منتخب کریں۔"</item>
+    </string-array>
+    <string-array name="news_1_29_0">
+        <item>"ہوم پر اذان کا بٹن"</item>
+        <item>"اسکرین کے اوپر تمام نمازوں کے لیے ایک گھنٹی: آن، ایک دن کے لیے بند، یا مکمل بند۔ ایک دن یعنی پانچ اذانیں؛ پھر اذان خود واپس آ جاتی ہے۔"</item>
+        <item>"ہر نماز کی اذان"</item>
+        <item>"«آج کے اوقات اور قبلہ» میں کسی نماز پر OK اب صرف اسی نماز کے لیے یہی اختیارات کھولتا ہے۔ پہلے ایک ہی بار دبانے سے اس کی اذان بند ہو جاتی تھی اور پتا نہیں چلتا تھا۔"</item>
+        <item>"بند اذان نظر آتی ہے"</item>
+        <item>"اگلی نماز پر کٹی ہوئی گھنٹی، اسکرین سیور میں ایک سطر، اور یاد دہانی بھی یہ بتاتی ہے۔"</item>
+        <item>"ریموٹ کا ایک بٹن"</item>
+        <item>"ترتیبات › ڈیوائس کی ترتیبات › ریموٹ کے بٹن: ایک بٹن اذان کو ایک دن کے لیے بند اور دوبارہ آن کر سکتا ہے۔"</item>
+        <item>"غلطی سے دبنے کا مسئلہ ختم"</item>
+        <item>"اذان یا یاد دہانی ظاہر ہوتے وقت OK اور «واپس» ڈھائی سیکنڈ انتظار کرتے ہیں۔ کھلی رہ جانے والی فہرست کچھ محفوظ کیے بغیر بند ہو جاتی ہے، اور اذان کی آوازوں کی فہرست خاموشی سے کھلتی ہے۔ اذان کے لیے اسکرین سیور ختم ہونے پر ٹی وی اب سو نہیں جاتا۔"</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"Android 8 پر «آج کے اوقات اور قبلہ»"</item>

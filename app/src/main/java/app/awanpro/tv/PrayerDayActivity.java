@@ -29,6 +29,8 @@ public class PrayerDayActivity extends Screen {
     private final TextView[] rowName = new TextView[ROWS], rowStatus = new TextView[ROWS], rowTime = new TextView[ROWS];
     private final FrameLayout[] bell = new FrameLayout[ROWS];
     private final Icon[] bellIcon = new Icon[ROWS];
+    /** The red ring inside a bell whose adhan is off for good. */
+    private final View[] ring = new View[ROWS];
     /** 0 past, 1 now, 2 upcoming; the row's resting look. */
     private final int[] state = new int[ROWS];
     private FocusTile homePill;
@@ -43,6 +45,13 @@ public class PrayerDayActivity extends Screen {
     private int lastRow;
     // Room-direction picker, shown over the screen while open.
     private FrameLayout picker;
+    /** A prayer's adhan choices over the screen (OK on its row), and that prayer; null when closed. */
+    private ListLayer adhans;
+    private int adhansFor;
+    /** What each prayer's next adhan does (Mute), and the Mute.stamp shown. */
+    private final int[] mute = new int[ROWS];
+    private int muteShown = -1;
+    private long lastKey = android.os.SystemClock.uptimeMillis();
     private QiblaView pickerDial;
     private TextView pickerValue, pickerWhere;
     private int pickerFacing;
@@ -62,6 +71,7 @@ public class PrayerDayActivity extends Screen {
 
     @Override
     void build() {
+        adhans = null;   // an open list went with the old root
         newRoot();
         buildArch(500, 24, 16, Tokens.MIST_400, 0);
 
@@ -177,6 +187,11 @@ public class PrayerDayActivity extends Screen {
         rowTime[i].setSingleLine(true);
         bell[i] = new FrameLayout(this);
         bellIcon[i] = new Icon(this, Icon.BELL, 2f);
+        ring[i] = new View(this);
+        GradientDrawable red = new GradientDrawable();
+        red.setShape(GradientDrawable.OVAL);
+        ring[i].setBackground(red);
+        bell[i].addView(ring[i], new FrameLayout.LayoutParams(Ui.ipx(46), Ui.ipx(46), Gravity.CENTER));
         bell[i].addView(bellIcon[i], new FrameLayout.LayoutParams(Ui.ipx(26), Ui.ipx(26), Gravity.CENTER));
 
         r.addView(rowName[i], new LinearLayout.LayoutParams(0, -2, 1));
@@ -185,23 +200,74 @@ public class PrayerDayActivity extends Screen {
         r.addView(bell[i], gap(new LinearLayout.LayoutParams(Ui.ipx(56), Ui.ipx(56))));
         b.addView(r, new FrameLayout.LayoutParams(-1, -1));
         b.setLook(f -> paintRow(i));
-        b.setOnClickListener(v -> {
-            String key = "bell_" + i;
-            prefs().edit().putBoolean(key, !bellOn(i)).apply();
-            paintRow(i);
-        });
+        // The adhan's choices, opening on what is so now. OK turned it off and on by itself: a double press on Home's
+        // button, which opens this screen on the next prayer, silenced that prayer unseen (1.29.0; Afnon 0.12). Sunrise
+        // has no adhan: no bell, and OK does nothing.
+        if (i != PrayerDay.SUNRISE) b.setOnClickListener(v -> openAdhans(i));
         b.setOnFocusChangeListener((v, has) -> {
             if (has) {
                 lastRow = i;
-                List<String> h = new ArrayList<>();
-                h.add(t.hintOk(t.bellToggle()));
-                h.add(t.hintQibla());
-                h.add(t.hintBackHome());
-                setHints(hints, h);
+                rowHints(i);
             }
         });
         placeTile(b, Tokens.COURT_X, ROW_TOP + i * (ROW_H + ROW_GAP), 620, ROW_H);
         return b;
+    }
+
+    private void rowHints(int i) {
+        List<String> h = new ArrayList<>();
+        if (i != PrayerDay.SUNRISE) h.add(t.hintOk(t.bellToggle()));
+        h.add(t.hintQibla());
+        h.add(t.hintBackHome());
+        setHints(hints, h);
+    }
+
+    /** One prayer's adhan (Screen.adhanList): OK picks, Back closes. */
+    private void openAdhans(int i) {
+        if (adhans != null) return;
+        adhansFor = i;
+        adhans = adhanList(i, () -> {
+            closeAdhans();
+            readMute(new Date());
+        });
+        root.addView(adhans.layer, new FrameLayout.LayoutParams(-1, -1));
+        hints.bringToFront();
+        for (FocusTile b : tiles()) b.setFocusable(false);
+        if (adhans.start != null) root.post(adhans.start::requestFocus);
+        List<String> h = new ArrayList<>();
+        h.add(t.hintMove());
+        h.add(t.hintChoose());
+        h.add(t.hintBackCancel());
+        setHints(hints, h);
+    }
+
+    private void closeAdhans() {
+        if (adhans == null) return;
+        root.removeView(adhans.layer);
+        adhans = null;
+        for (FocusTile b : tiles()) b.setFocusable(true);
+        row[adhansFor].requestFocus();
+        rowHints(adhansFor);
+    }
+
+    private List<FocusTile> tiles() {
+        List<FocusTile> all = new ArrayList<>(java.util.Arrays.asList(row));
+        all.add(homePill);
+        all.add(monthPill);
+        all.add(roomButton);
+        return all;
+    }
+
+    /** Left (the Home button, another app, the screensaver): the list and the room's picker go, nothing saved (LIST_IDLE_MS). */
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (!isFinishing()) closeOpen();
+    }
+
+    private void closeOpen() {
+        closeAdhans();
+        if (picker != null) closePicker(false);
     }
 
     private LinearLayout.LayoutParams gap(LinearLayout.LayoutParams lp) {
@@ -358,6 +424,7 @@ public class PrayerDayActivity extends Screen {
 
     @Override
     void onTick() {
+        if (android.os.SystemClock.uptimeMillis() - lastKey >= LIST_IDLE_MS) closeOpen();
         render(false);
     }
 
@@ -373,9 +440,12 @@ public class PrayerDayActivity extends Screen {
             renderMinute(now);
         }
         renderCountdown(day, now, false);
+        if (muteShown != Mute.stamp) readMute(now);
         for (int i = 0; i < ROWS; i++) {
             String status;
-            if (state[i] == 1) status = t.rowNow();
+            // An adhan off says so in place of the time left (the arch has the next prayer's).
+            if (mute[i] != Mute.ON) status = t.muteWord(mute[i]);
+            else if (state[i] == 1) status = t.rowNow();
             else if (state[i] == 0) status = t.passed(i == PrayerDay.SUNRISE);
             else status = t.in(duration(secondsUntil(day.times[i], now), false));
             rowStatus[i].setText(status);
@@ -401,8 +471,8 @@ public class PrayerDayActivity extends Screen {
             state[i] = i == day.nowIndex ? 1 : (i != day.nextIndex && !day.times[i].after(now) ? 0 : 2);
             rowName[i].setText(names[i]);
             rowTime[i].setText(time(day.times[i], 0.55f));
-            paintRow(i);
         }
+        readMute(now);
 
         degrees.setText(t.d(Math.round(day.qibla) + "°"));
         int facing = facing();
@@ -428,8 +498,13 @@ public class PrayerDayActivity extends Screen {
         }
     }
 
-    private boolean bellOn(int i) {
-        return prefs().getBoolean("bell_" + i, i != PrayerDay.SUNRISE);
+    /** Each prayer's next adhan, all prayers' choice (Home's bell) counted: its row's bell and word. */
+    private void readMute(Date now) {
+        muteShown = Mute.stamp;
+        for (int i = 0; i < ROWS; i++) {
+            mute[i] = i == PrayerDay.SUNRISE ? Mute.ON : Mute.coming(this, i, now);
+            paintRow(i);
+        }
     }
 
     /** Design: now = plaster, focused = gold, past = lapis-800 at 60% with mist text, upcoming = lapis-800. */
@@ -444,7 +519,12 @@ public class PrayerDayActivity extends Screen {
         for (TextView v : new TextView[] {rowName[i], rowStatus[i], rowTime[i]}) v.setTextColor(fg);
         rowName[i].setTypeface(dark ? ui600 : ui400);
 
-        boolean on = bellOn(i);
+        bell[i].setVisibility(i == PrayerDay.SUNRISE ? View.INVISIBLE : View.VISIBLE);
+        boolean on = mute[i] == Mute.ON;
+        bellIcon[i].setKind(on ? Icon.BELL : Icon.BELL_OFF);
+        // Off for good: a red ring inside the edge, as Home's bell.
+        ring[i].setVisibility(mute[i] == Mute.OFF ? View.VISIBLE : View.GONE);
+        ((GradientDrawable) ring[i].getBackground()).setStroke(Ui.ipx(3), dark ? Tokens.STATUS_BAD_ON_GOLD : Tokens.STATUS_BAD);
         GradientDrawable g = new GradientDrawable();
         g.setShape(GradientDrawable.OVAL);
         if (on) {
@@ -453,9 +533,9 @@ public class PrayerDayActivity extends Screen {
             bell[i].setAlpha(1f);
         } else {
             g.setColor(0);
-            g.setStroke(Ui.ipx(2), Tokens.BELL_OFF_BORDER);
+            g.setStroke(Ui.ipx(2), dark ? Tokens.LAPIS_900 : Tokens.alpha(Tokens.MIST_400, 0x99));
             bellIcon[i].setColor(dark ? Tokens.LAPIS_900 : Tokens.MIST_400);
-            bell[i].setAlpha(0.7f);
+            bell[i].setAlpha(dark || mute[i] == Mute.OFF ? 1f : 0.85f);
         }
         bell[i].setBackground(g);
         bell[i].setContentDescription(t.bell(on));
@@ -464,7 +544,16 @@ public class PrayerDayActivity extends Screen {
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
+        lastKey = android.os.SystemClock.uptimeMillis();
         if (picker != null) return pickerKey(e);
+        if (adhans != null) {
+            if (k == KeyEvent.KEYCODE_BACK) {
+                if (e.getAction() == KeyEvent.ACTION_UP) closeAdhans();
+                return true;
+            }
+            if (k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT) return true;
+            return super.dispatchKeyEvent(e);
+        }
         if (k == KeyEvent.KEYCODE_BACK) {
             if (e.getAction() == KeyEvent.ACTION_UP) finish();
             return true;

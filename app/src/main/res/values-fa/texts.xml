@@ -56,7 +56,7 @@
     <string name="basedOn" formatted="false">"ساخته‌شده بر پایه Afnon و Masjid TV"</string>
     <string name="bell" formatted="false">"اذان روشن"</string>
     <string name="bellRow" formatted="false">"%1$s adhan on"</string>
-    <string name="bellToggle" formatted="false">"روشن/خاموش کردن اذان این نماز"</string>
+    <string name="bellToggle" formatted="false">"اذان این نماز"</string>
     <string name="bell_2" formatted="false">"اذان خاموش"</string>
     <string name="bellsNoteFile" formatted="false">"On the TV: Today &amp; Qibla, the bell by each prayer"</string>
     <string name="boolValues" formatted="false">"Values: true = on, false = off"</string>
@@ -66,6 +66,7 @@
     <string name="buttonLongNote" formatted="false">"نگه داشتن یعنی نیم ثانیه یا بیشتر"</string>
     <string name="buttonLongShort" formatted="false">"نگه داشته: "</string>
     <string name="buttonLongTitle" formatted="false">"%1$s، نگه داشته"</string>
+    <string name="buttonMute" formatted="false">"خاموش کردن اذان برای یک روز (و روشن کردن دوباره)"</string>
     <string name="buttonNone" formatted="false">"هیچ (دکمه را خاموش می‌کند)"</string>
     <string name="buttonOff" formatted="false">"هیچ (خاموش)"</string>
     <string name="buttonOpens" formatted="false">"%1$s باز می‌کند"</string>
@@ -400,6 +401,25 @@
     <string name="moveLaterMore" formatted="false">"عقب‌تر در بیشتر"</string>
     <string name="moveToFav" formatted="false">"انتقال به برگزیده‌ها…"</string>
     <string name="moveToMore" formatted="false">"انتقال به بیشتر…"</string>
+    <string name="muteAll" formatted="false">"اذان همه نمازها"</string>
+    <string name="muteDay" formatted="false">"خاموش برای یک روز"</string>
+    <string name="mutedDay" formatted="false">"اذان یک روز خاموش است"</string>
+    <string name="mutedOff" formatted="false">"اذان خاموش است"</string>
+    <string name="mutedOver" formatted="false">"اذان دوباره روشن شد"</string>
+    <string name="muteFive" formatted="false">"پنج اذان"</string>
+    <string name="muteOff" formatted="false">"خاموش کامل"</string>
+    <string name="muteOffAllHelp" formatted="false">"تا وقتی دوباره روشنش کنید · تنظیم هر نماز سر جایش می‌ماند"</string>
+    <string name="muteOffOneHelp" formatted="false">"تا وقتی دوباره روشنش کنید"</string>
+    <string name="muteOn" formatted="false">"روشن"</string>
+    <string name="muteOnAllHelp" formatted="false">"برای هر نماز همان‌طور که تنظیم کرده‌اید پخش می‌شود"</string>
+    <string name="muteOnce" formatted="false">"فقط اذان بعدی"</string>
+    <string name="muteOne" formatted="false">"اذان %1$s"</string>
+    <string name="muteOneNote" formatted="false">"اذان اکنون برای همه نمازها خاموش است؛ با زنگ صفحه اصلی دوباره روشن می‌شود."</string>
+    <string name="muteReturns" formatted="false">"بازگشت با اذان %1$s"</string>
+    <string name="muteReturnsOne" formatted="false">"بازگشت: %1$s"</string>
+    <string name="muteSayDay" formatted="false">"اذان یک روز خاموش"</string>
+    <string name="muteSayOff" formatted="false">"اذان خاموش"</string>
+    <string name="muteTime" formatted="false">"وقت %1$s"</string>
     <string name="near" formatted="false">"نزدیک %1$s"</string>
     <string name="netNoInternet" formatted="false">"وصل، بدون اینترنت"</string>
     <string name="netOff" formatted="false">"وصل نیست"</string>
@@ -537,6 +557,8 @@
     <string name="roomKeys" formatted="false">"◀ ▶  5°     ▲ ▼  45°     OK  ذخیره     بازگشت  لغو"</string>
     <string name="roomTip" formatted="false">"رو به تلویزیون بایستید، برنامه قطب‌نمای گوشی را باز کنید و آن را صاف جلوی خود بگیرید، سپس عدد اینجا را برابر عددی که نشان می‌دهد قرار دهید. تا وقتی تلویزیون جابه‌جا نشود یک بار کافی است."</string>
     <string name="roomTitle" formatted="false">"جهت اتاق"</string>
+    <string name="rowMuteDay" formatted="false">"یک روز خاموش"</string>
+    <string name="rowMuteOff" formatted="false">"خاموش"</string>
     <string name="rowNow" formatted="false">"اکنون"</string>
     <string name="runHelp" formatted="false">"صفحه اصلی به روشن بودن سرویس Awan TV نیاز دارد (دسترس‌پذیری، در زیر)"</string>
     <string name="runHelp_2" formatted="false">"صفحه اصلی و محافظ صفحه با اوقات و اذکار"</string>
@@ -818,6 +840,18 @@
     <string-array name="news_1_22_0">
         <item>"اسپانیایی"</item>
         <item>"همه صفحه‌ها به اسپانیایی، با اصطلاحات مساجد اسپانیا، و نام قاریان و سوره‌ها به اسپانیایی. از دکمه کره زمین در صفحه اصلی انتخابش کنید."</item>
+    </string-array>
+    <string-array name="news_1_29_0">
+        <item>"زنگ اذان در صفحه اصلی"</item>
+        <item>"زنگی در بالای صفحه برای همه نمازها: روشن، خاموش برای یک روز، یا خاموش کامل. یک روز یعنی پنج اذان؛ سپس اذان خودش بازمی‌گردد."</item>
+        <item>"اذان هر نماز"</item>
+        <item>"OK روی یک نماز در «امروز و قبله» اکنون همین گزینه‌ها را فقط برای همان نماز باز می‌کند. پیش از این یک فشار، اذانش را بی‌آنکه دیده شود خاموش می‌کرد."</item>
+        <item>"اذان خاموش دیده می‌شود"</item>
+        <item>"زنگ خط‌خورده روی نماز بعدی، یک سطر در محافظ صفحه، و یادآوری هم آن را می‌گوید."</item>
+        <item>"یک دکمه کنترل"</item>
+        <item>"تنظیمات › تنظیمات دستگاه › دکمه‌های کنترل: یک دکمه می‌تواند اذان را برای یک روز خاموش و دوباره روشن کند."</item>
+        <item>"بدون فشار ناخواسته"</item>
+        <item>"هنگام نمایان شدن اذان یا یادآوری، OK و «بازگشت» دو و نیم ثانیه صبر می‌کنند. فهرستی که باز مانده بدون ذخیره بسته می‌شود و فهرست صداهای اذان بی‌صدا باز می‌شود. وقتی محافظ صفحه برای اذان پایان می‌یابد، تلویزیون دیگر به خواب نمی‌رود."</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"«امروز و قبله» در اندروید 8"</item>

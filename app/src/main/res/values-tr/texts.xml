@@ -56,7 +56,7 @@
     <string name="basedOn" formatted="false">"Afnon ve Masjid TV üzerine kuruldu"</string>
     <string name="bell" formatted="false">"Ezan açık"</string>
     <string name="bellRow" formatted="false">"%1$s adhan on"</string>
-    <string name="bellToggle" formatted="false">"Bu namaz için ezanı aç/kapat"</string>
+    <string name="bellToggle" formatted="false">"Bu namazın ezanı"</string>
     <string name="bell_2" formatted="false">"Ezan kapalı"</string>
     <string name="bellsNoteFile" formatted="false">"On the TV: Today &amp; Qibla, the bell by each prayer"</string>
     <string name="boolValues" formatted="false">"Values: true = on, false = off"</string>
@@ -66,6 +66,7 @@
     <string name="buttonLongNote" formatted="false">"Basılı tutma yarım saniye veya daha uzundur"</string>
     <string name="buttonLongShort" formatted="false">"Basılı: "</string>
     <string name="buttonLongTitle" formatted="false">"%1$s, basılı tutulunca"</string>
+    <string name="buttonMute" formatted="false">"Ezanı bir gün kapat (ve yeniden aç)"</string>
     <string name="buttonNone" formatted="false">"Hiçbir şey (düğmeyi kapatır)"</string>
     <string name="buttonOff" formatted="false">"Hiçbir şey (kapalı)"</string>
     <string name="buttonOpens" formatted="false">"%1$s şunu açar"</string>
@@ -400,6 +401,25 @@
     <string name="moveLaterMore" formatted="false">"Diğer'de geriye al"</string>
     <string name="moveToFav" formatted="false">"Favorilere taşı…"</string>
     <string name="moveToMore" formatted="false">"Diğer'e taşı…"</string>
+    <string name="muteAll" formatted="false">"Tüm namazların ezanı"</string>
+    <string name="muteDay" formatted="false">"Bir gün kapat"</string>
+    <string name="mutedDay" formatted="false">"Ezan bir gün kapalı"</string>
+    <string name="mutedOff" formatted="false">"Ezan kapalı"</string>
+    <string name="mutedOver" formatted="false">"Ezan yeniden açık"</string>
+    <string name="muteFive" formatted="false">"Beş ezan"</string>
+    <string name="muteOff" formatted="false">"Tamamen kapat"</string>
+    <string name="muteOffAllHelp" formatted="false">"Siz açana kadar · her namazın kendi ayarı korunur"</string>
+    <string name="muteOffOneHelp" formatted="false">"Siz açana kadar"</string>
+    <string name="muteOn" formatted="false">"Aç"</string>
+    <string name="muteOnAllHelp" formatted="false">"Her namaz için ayarladığınız gibi okunur"</string>
+    <string name="muteOnce" formatted="false">"Yalnızca sonraki ezan"</string>
+    <string name="muteOne" formatted="false">"%1$s ezanı"</string>
+    <string name="muteOneNote" formatted="false">"Ezan şu an tüm namazlar için kapalı; Ana ekrandaki ezan düğmesiyle yeniden açılır."</string>
+    <string name="muteReturns" formatted="false">"Yeniden: %1$s"</string>
+    <string name="muteReturnsOne" formatted="false">"Yeniden: %1$s"</string>
+    <string name="muteSayDay" formatted="false">"ezan bir gün kapalı"</string>
+    <string name="muteSayOff" formatted="false">"ezan kapalı"</string>
+    <string name="muteTime" formatted="false">"Vakit %1$s"</string>
     <string name="near" formatted="false">"%1$s yakını"</string>
     <string name="netNoInternet" formatted="false">"Bağlı, internet yok"</string>
     <string name="netOff" formatted="false">"Bağlı değil"</string>
@@ -537,6 +557,8 @@
     <string name="roomKeys" formatted="false">"◀ ▶  5°     ▲ ▼  45°     OK  Kaydet     Geri  İptal"</string>
     <string name="roomTip" formatted="false">"TV'ye dönük durun, telefonunuzda pusula uygulamasını açıp önünüzde düz tutun, sonra buradaki sayıyı onun gösterdiğine ayarlayın. TV yerinde kaldıkça bir kez yeterlidir."</string>
     <string name="roomTitle" formatted="false">"Oda yönü"</string>
+    <string name="rowMuteDay" formatted="false">"Bir gün kapalı"</string>
+    <string name="rowMuteOff" formatted="false">"Kapalı"</string>
     <string name="rowNow" formatted="false">"şimdi"</string>
     <string name="runHelp" formatted="false">"Ana ekran için Awan TV hizmeti açık olmalı (Erişilebilirlik, aşağıda)"</string>
     <string name="runHelp_2" formatted="false">"Ana ekran ve vakitli, zikirli ekran koruyucu"</string>
@@ -818,6 +840,18 @@
     <string-array name="news_1_22_0">
         <item>"İspanyolca"</item>
         <item>"Her ekran İspanyolca, İspanya'daki camilerin terimleriyle; kâriler ve sureler de İspanyolca adlarıyla. Ana ekrandaki dünya düğmesinden seçin."</item>
+    </string-array>
+    <string-array name="news_1_29_0">
+        <item>"Ana ekranda ezan düğmesi"</item>
+        <item>"Ekranın üstünde tüm namazlar için bir zil: açık, bir gün kapalı ya da tamamen kapalı. Bir gün beş ezandır; sonra ezan kendiliğinden geri gelir."</item>
+        <item>"Her namazın ezanı"</item>
+        <item>"Bugün ve Kıble'de bir namazın üzerinde OK artık yalnızca o namaz için aynı seçenekleri açıyor. Eskiden tek basış, fark edilmeden ezanını kapatıyordu."</item>
+        <item>"Kapalı ezan görünüyor"</item>
+        <item>"Sonraki namazda üstü çizili bir zil, ekran koruyucuda bir satır; hatırlatma da bunu söylüyor."</item>
+        <item>"Kumandada bir düğme"</item>
+        <item>"Ayarlar › Cihaz ayarları › Kumanda düğmeleri: bir düğme ezanı bir gün kapatıp yeniden açabilir."</item>
+        <item>"Yanlış basışlara son"</item>
+        <item>"Ezan ya da hatırlatma belirirken OK ve Geri 2,5 saniye bekler. Açık bırakılan liste kaydetmeden kapanır, ezan sesleri listesi sessiz açılır. Ekran koruyucu ezan için kapanırken TV artık uykuya geçmiyor."</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"Android 8'de Bugün ve Kıble"</item>

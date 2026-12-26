@@ -56,7 +56,7 @@
     <string name="basedOn" formatted="false">"Basé sur Afnon et Masjid TV"</string>
     <string name="bell" formatted="false">"Adhan activé"</string>
     <string name="bellRow" formatted="false">"%1$s adhan on"</string>
-    <string name="bellToggle" formatted="false">"Activer ou désactiver l'adhan de cette prière"</string>
+    <string name="bellToggle" formatted="false">"L'adhan de cette prière"</string>
     <string name="bell_2" formatted="false">"Adhan désactivé"</string>
     <string name="bellsNoteFile" formatted="false">"On the TV: Today &amp; Qibla, the bell by each prayer"</string>
     <string name="boolValues" formatted="false">"Values: true = on, false = off"</string>
@@ -66,6 +66,7 @@
     <string name="buttonLongNote" formatted="false">"Un appui long dure une demi-seconde ou plus"</string>
     <string name="buttonLongShort" formatted="false">"Appui long : "</string>
     <string name="buttonLongTitle" formatted="false">"%1$s, appui long"</string>
+    <string name="buttonMute" formatted="false">"Couper l'adhan pour un jour (et le réactiver)"</string>
     <string name="buttonNone" formatted="false">"Rien (désactive le bouton)"</string>
     <string name="buttonOff" formatted="false">"Rien (désactivé)"</string>
     <string name="buttonOpens" formatted="false">"%1$s ouvre"</string>
@@ -400,6 +401,25 @@
     <string name="moveLaterMore" formatted="false">"Reculer dans Plus"</string>
     <string name="moveToFav" formatted="false">"Déplacer vers les favoris…"</string>
     <string name="moveToMore" formatted="false">"Déplacer vers Plus…"</string>
+    <string name="muteAll" formatted="false">"Adhan de toutes les prières"</string>
+    <string name="muteDay" formatted="false">"Couper pour un jour"</string>
+    <string name="mutedDay" formatted="false">"Adhan coupé pour un jour"</string>
+    <string name="mutedOff" formatted="false">"Adhan coupé"</string>
+    <string name="mutedOver" formatted="false">"Adhan réactivé"</string>
+    <string name="muteFive" formatted="false">"Cinq adhans"</string>
+    <string name="muteOff" formatted="false">"Couper complètement"</string>
+    <string name="muteOffAllHelp" formatted="false">"Jusqu'à ce que vous le réactiviez · chaque prière garde son réglage"</string>
+    <string name="muteOffOneHelp" formatted="false">"Jusqu'à ce que vous le réactiviez"</string>
+    <string name="muteOn" formatted="false">"Activer"</string>
+    <string name="muteOnAllHelp" formatted="false">"Retentit pour chaque prière selon votre réglage"</string>
+    <string name="muteOnce" formatted="false">"Le prochain adhan seulement"</string>
+    <string name="muteOne" formatted="false">"Adhan : %1$s"</string>
+    <string name="muteOneNote" formatted="false">"L'adhan est coupé en ce moment pour toutes les prières ; la cloche de l'accueil le réactive."</string>
+    <string name="muteReturns" formatted="false">"Reprise : %1$s"</string>
+    <string name="muteReturnsOne" formatted="false">"Reprise : %1$s"</string>
+    <string name="muteSayDay" formatted="false">"adhan coupé pour un jour"</string>
+    <string name="muteSayOff" formatted="false">"adhan coupé"</string>
+    <string name="muteTime" formatted="false">"À %1$s"</string>
     <string name="near" formatted="false">"Près de %1$s"</string>
     <string name="netNoInternet" formatted="false">"Connecté, pas d'internet"</string>
     <string name="netOff" formatted="false">"Non connecté"</string>
@@ -537,6 +557,8 @@
     <string name="roomKeys" formatted="false">"◀ ▶  5°     ▲ ▼  45°     OK  Enregistrer     Retour  Annuler"</string>
     <string name="roomTip" formatted="false">"Placez-vous face au téléviseur, ouvrez l'appli boussole de votre téléphone et tenez-le à plat devant vous, puis réglez ici le nombre qu'elle indique. Une fois suffit tant que le téléviseur ne bouge pas."</string>
     <string name="roomTitle" formatted="false">"Orientation de la pièce"</string>
+    <string name="rowMuteDay" formatted="false">"Coupé pour un jour"</string>
+    <string name="rowMuteOff" formatted="false">"Coupé"</string>
     <string name="rowNow" formatted="false">"maintenant"</string>
     <string name="runHelp" formatted="false">"L'accueil nécessite le service Awan TV activé (Accessibilité, plus bas)"</string>
     <string name="runHelp_2" formatted="false">"Accueil et économiseur, horaires et invocations"</string>
@@ -818,6 +840,18 @@
     <string-array name="news_1_22_0">
         <item>"Espagnol"</item>
         <item>"Tous les écrans en espagnol, dans les termes des mosquées d'Espagne, avec les récitateurs et les sourates nommés en espagnol. Choisissez cette langue avec le bouton globe de l'accueil."</item>
+    </string-array>
+    <string-array name="news_1_29_0">
+        <item>"La cloche de l'adhan à l'accueil"</item>
+        <item>"En haut de l'écran, une cloche pour toutes les prières : activé, coupé pour un jour ou coupé complètement. Un jour, c'est cinq adhans ; puis l'adhan revient de lui-même."</item>
+        <item>"L'adhan de chaque prière"</item>
+        <item>"OK sur une prière dans Aujourd'hui et qibla ouvre désormais les mêmes choix pour elle seule. Un seul appui coupait son adhan sans qu'on le remarque."</item>
+        <item>"Un adhan coupé se voit"</item>
+        <item>"Une cloche barrée sur la prochaine prière, une ligne dans l'économiseur, et le rappel le dit."</item>
+        <item>"Un bouton de la télécommande"</item>
+        <item>"Paramètres › Paramètres de l'appareil › Boutons de la télécommande : un bouton peut couper l'adhan pour un jour et le réactiver."</item>
+        <item>"Plus d'appuis involontaires"</item>
+        <item>"OK et Retour attendent 2,5 secondes quand l'adhan ou le rappel apparaît. Une liste laissée ouverte se ferme sans rien enregistrer, et celle des voix de l'adhan s'ouvre en silence. Le téléviseur ne se met plus en veille quand l'économiseur s'arrête pour l'adhan."</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"Aujourd'hui et qibla sous Android 8"</item>

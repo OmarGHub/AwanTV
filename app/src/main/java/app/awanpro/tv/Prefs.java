@@ -695,7 +695,7 @@ final class Prefs {
         of(c).edit().putInt("call_close", minutes).apply();
     }
 
-    /** The adhan as a whole; each prayer's bell (Prayer day) still applies under it. */
+    /** The adhan as a whole; each prayer's bell (Prayer day) still applies under it. Off for a day is {@link Mute}'s. */
     static boolean adhan(Context c) {
         return of(c).getBoolean("adhan", true);
     }
