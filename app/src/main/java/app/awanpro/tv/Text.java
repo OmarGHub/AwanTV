@@ -1006,6 +1006,8 @@ final class Text {
     String muteOneNote() { return s(R.string.muteOneNote); }
     /** "The adhan is off (for a day)": the screensaver's line, the card over apps. */
     String muted(int state) { return s(state == Mute.OFF ? R.string.mutedOff : R.string.mutedDay); }
+    /** The same of one prayer alone, the others heard ("Fajr adhan · Off for a day"). */
+    String mutedOne(String prayer, int state) { return muteTitle(prayer) + sep() + muteWord(state); }
     String mutedOver() { return s(R.string.mutedOver); }
     String muteWord(int state) { return state == Mute.ON ? adhanOn(true) : s(state == Mute.OFF ? R.string.rowMuteOff : R.string.rowMuteDay); }
     /** The reminder's line while that adhan is off, in place of "Adhan 05:33". */

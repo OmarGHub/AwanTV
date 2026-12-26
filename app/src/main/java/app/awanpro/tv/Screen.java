@@ -834,7 +834,7 @@ abstract class Screen extends Activity {
     }
 
     /** The view's margins moved by half, and room above and below its line that takes no place. */
-    private static void inLine(TextView v, int half) {
+    static void inLine(TextView v, int half) {
         android.graphics.Paint.FontMetricsInt fm = v.getPaint().getFontMetricsInt();
         int room = Math.max(0, Math.max(fm.ascent - fm.top, fm.bottom - fm.descent));
         ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();

@@ -27,7 +27,7 @@ history is in its repository.
 - The Home button closes what is open over Home and Settings, nothing saved; so do ten minutes without a key.
 - Arabic, Urdu and Persian letters cut at a line's edges: the hamza in the lists' titles, the ى and the dots under
   "Qibla on your right", ق and ج in Home's prayer names, the month calendar, and in Settings' help lines the dots of a
-  last ي, without which a word reads as another. A line without the font's padding now has
+  last ي, without which a word reads as another; the harakat over a hadith's first line in the screensaver. A line without the font's padding now has
   room above and below that takes no place (`Screen.lineHeight`, `Screen.tight`), so nothing moves.
 - What's new: a list longer than its card fades out at its edge, and Home's hints say it scrolls.
 

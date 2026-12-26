@@ -154,6 +154,7 @@ final class SaverScreen {
 
         group = new LinearLayout(c);
         group.setOrientation(LinearLayout.VERTICAL);
+        group.setClipChildren(false);  // a hadith as tall as its room, harakat and all
         // 20px less above and 24px less below than Afnon's, room for the hadith in the middle (the
         // three-minute shift moves 8px at most).
         group.setPadding(Ui.ipx(128), Ui.ipx(76), Ui.ipx(128), Ui.ipx(64));
@@ -469,10 +470,13 @@ final class SaverScreen {
             // The next prayer's adhan off, in the dates' colour (gold is for the prayer and the season), so it is seen
             // before the time, not after it (1.29.0). For a day it takes the season's place; off for good, a choice that
             // may last months, it takes turns with it: Ramadan's suhoor is never lost to it.
-            int mute = Mute.at(c, day.nextIndex, day.nextTime);
-            CharSequence silent = mute == Mute.ON ? null : Icon.withBellOff(t.muted(mute), true);
+            // Only that prayer's own: its name is in the line, or it read as every prayer's.
+            int all = Mute.own(c, Mute.ALL, now), mute = all != Mute.ON ? all : Mute.at(c, day.nextIndex, day.nextTime);
+            String off = mute == Mute.ON ? "" : all != Mute.ON ? t.muted(all)
+                : t.mutedOne(day.friday && day.nextIndex == PrayerDay.DHUHR ? t.jumuah() : t.prayerNames()[day.nextIndex], mute);
+            CharSequence silent = mute == Mute.ON ? null : Icon.withBellOff(off, true);
             if (mute == Mute.DAY) lines.clear();
-            if (silent != null) lines.add(new Season.Line(t.muted(mute), false));
+            if (silent != null) lines.add(new Season.Line(off, false));
             Season.Line line = lines.isEmpty() ? null : Season.turn(lines, now);
             boolean says = silent != null && line == lines.get(lines.size() - 1);
             note.setTypeface(line != null && line.sacred ? amiri : regular);
@@ -573,6 +577,8 @@ final class SaverScreen {
             if (l.getHeight() <= room) break;
         }
         hadithText.setTextSize(TypedValue.COMPLEX_UNIT_PX, Math.max(size, min));
+        // The harakat over its first line and under its last, cut at the text's own edges without it.
+        Screen.inLine(hadithText, 0);
     }
 
     /**
