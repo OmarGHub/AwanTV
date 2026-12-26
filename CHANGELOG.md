@@ -6,6 +6,26 @@ history is in its repository.
 
 ## [Unreleased]
 
+### The app
+- What's new for 1.29.0 in the nine languages.
+- The adhan off for a day or for good (`Mute`), for all prayers from a bell at the top of Home, or for one prayer from
+  its row in Today & Qibla. "Off for a day" is five adhans from the press, back with the prayer that was next (for one
+  prayer: its next adhan only); nothing has to be turned on again. All prayers' choice is over each prayer's own and
+  leaves it as it was. An adhan off for a day is not announced in words either; off for good keeps the announcement
+  chosen in Settings, as before.
+- Where it shows: Home's bell and the next prayer's cell, the prayer's row, the screensaver's line (in turn with the
+  season's when off for good), the reminder, Settings › Adhan (the same three choices, a switch until now) and App
+  status, with the weekday and time the adhan is heard again.
+- Remote buttons: "Adhan off for a day (and back on)", with a card for six seconds over whatever is open.
+- OK on a prayer in Today & Qibla turned its adhan off at once, so a double press on Home's button, which opens that
+  screen on the next prayer, silenced it unseen; it opens the choices now. Sunrise shows no bell. This and the four
+  below follow Afnon 0.12.
+- The call screen and Home's reminder ignore OK and Back for their first 2.5 seconds: a press meant for what was on
+  screen before closed them.
+- The screensaver ending for the adhan keeps the TV on: some went to sleep instead of showing the call.
+- Settings' adhan voices open in silence; the voice in use played as the list opened.
+- The Home button closes what is open over Home and Settings, nothing saved; so do ten minutes without a key.
+
 ## [1.28.1]
 
 ### The app
