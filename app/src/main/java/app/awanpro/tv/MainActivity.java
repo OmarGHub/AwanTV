@@ -301,6 +301,15 @@ public class MainActivity extends Screen {
         java.util.List<String> versions = NewsActivity.pending(this);
         if (versions.isEmpty()) return;
         news = NewsActivity.card(this, versions, false, this::closeNews);
+        // Longer than the card: Up and Down scroll it, and the hints say so (1.29.0b).
+        news.scrolls = () -> {
+            if (news == null) return;
+            java.util.List<String> h = new java.util.ArrayList<>();
+            h.add(t.hintMove());
+            h.add(t.hintChoose());
+            h.add(t.hintBackClose());
+            setHints(hints, h);
+        };
         root.addView(news.layer, new FrameLayout.LayoutParams(-1, -1));
         for (View n : nodes) if (n != null) n.setFocusable(false);
         root.post(news.ok::requestFocus);
@@ -660,7 +669,7 @@ public class MainActivity extends Screen {
         }
 
         TextView fav = caps(text(ui400, 22, Tokens.MIST_400));
-        fav.setIncludeFontPadding(false);
+        tight(fav);
         fav.setText(t.fav());
         place(fav, Tokens.COURT_X, LABEL_ABOVE_FAV, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         float fw = (Tokens.COURT_W - (FAVS - 1) * 24) / (float) FAVS;
@@ -670,7 +679,7 @@ public class MainActivity extends Screen {
         }
 
         TextView more = caps(text(ui400, 22, Tokens.MIST_400));
-        more.setIncludeFontPadding(false);
+        tight(more);
         more.setText(t.more());
         place(more, Tokens.COURT_X, LABEL_ABOVE_MORE, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         // Six apps and All apps, seven equal squares.
@@ -973,7 +982,8 @@ public class MainActivity extends Screen {
         archSub = text(ui400, 24, Tokens.GOLD_200);
         archSub2 = text(ui400, 22, Tokens.MIST_400);
         // Alexandria's lines without the font's tall padding, so all five fit in the short arch.
-        for (TextView v : new TextView[] {archLabel, archSub, archSub2}) v.setIncludeFontPadding(false);
+        tight(archLabel);
+        for (TextView v : new TextView[] {archSub, archSub2}) v.setIncludeFontPadding(false);
         for (TextView v : new TextView[] {archLabel, archName, archCount, archSub, archSub2}) {
             v.setGravity(Gravity.CENTER_HORIZONTAL);
             v.setSingleLine(true);
@@ -1002,6 +1012,7 @@ public class MainActivity extends Screen {
         calendar = new LinearLayout(this);
         calendar.setOrientation(LinearLayout.VERTICAL);
         calendar.setPadding(Ui.ipx(22), Ui.ipx(20), Ui.ipx(22), Ui.ipx(20));
+        calendar.setClipChildren(false);  // its lines are as low as their font's: ى and ق reach past them
         FocusTile card = new FocusTile(this, 24);
         card.setRest(panelColor, Tokens.GOLD_400, 3).setRingOnly().setFocusScale(Tokens.FOCUS_PRESSED_SCALE);
         card.addView(calendar, new FrameLayout.LayoutParams(-1, -1));
@@ -1036,8 +1047,8 @@ public class MainActivity extends Screen {
         TextView source = text(ui400, 18, Tokens.MIST_400);
         source.setText(t.calendarSource());
         source.setSingleLine(true);
-        title.setIncludeFontPadding(false);
-        source.setIncludeFontPadding(false);
+        tight(title);
+        tight(source);
         head.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
         head.addView(source, new LinearLayout.LayoutParams(-2, -2));
         calendar.addView(head, new LinearLayout.LayoutParams(-1, -2));
@@ -1048,7 +1059,7 @@ public class MainActivity extends Screen {
             v.setText(w);
             v.setGravity(Gravity.CENTER);
             v.setSingleLine(true);
-            v.setIncludeFontPadding(false);
+            tight(v);
             week.addView(v, new LinearLayout.LayoutParams(0, -2, 1));
         }
         LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(-1, -2);
@@ -1090,7 +1101,7 @@ public class MainActivity extends Screen {
                     TextView gl = text(ui400, six ? 14 : 15, today ? Tokens.LAPIS_900 : Tokens.MIST_400);
                     gl.setText(t.d(gd == 1 ? gd + " " + monthName.format(d) : String.valueOf(gd)));
                     for (TextView v : new TextView[] {hd, gl}) {
-                        v.setIncludeFontPadding(false);
+                        tight(v);
                         v.setSingleLine(true);
                         v.setGravity(Gravity.CENTER);
                         cellBox.addView(v, new LinearLayout.LayoutParams(-2, -2));

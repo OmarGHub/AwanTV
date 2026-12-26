@@ -50,6 +50,7 @@ final class ListLayer {
         bg.setStroke(Ui.ipx(2), Tokens.GOLD_400_60);
         card.setBackground(bg);
         card.setClipChildren(true);
+        card.setClipToPadding(false);  // the title's hamza reaches above the card's padding (1.29.0b)
 
         if (ownHead != null) {
             card.addView(ownHead);

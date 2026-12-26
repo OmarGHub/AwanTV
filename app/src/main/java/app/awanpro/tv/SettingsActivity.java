@@ -2335,6 +2335,7 @@ public class SettingsActivity extends Screen {
         bg.setStroke(Ui.ipx(2), Tokens.GOLD_400_60);
         card.setBackground(bg);
         card.setClipChildren(true);
+        card.setClipToPadding(false);  // the title's hamza, as ListLayer's
 
         TextView head = text(displayBold, Tokens.FONT_SIZE_DISPLAY_S, Tokens.GOLD_400);
         head.setText(title);
@@ -3190,6 +3191,7 @@ public class SettingsActivity extends Screen {
         bg.setStroke(Ui.ipx(2), Tokens.GOLD_400_60);
         card.setBackground(bg);
         card.setClipChildren(false);
+        card.setClipToPadding(false);
         return card;
     }
 

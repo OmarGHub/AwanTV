@@ -843,15 +843,15 @@
     </string-array>
     <string-array name="news_1_29_0">
         <item>"La campana del adhan en Inicio"</item>
-        <item>"Una campana en la parte superior para todas las oraciones: activado, silenciado un día o silenciado del todo. Un día son cinco adhans; después el adhan vuelve solo."</item>
+        <item>"Para todas las oraciones: activado, silenciado un día (cinco adhans y vuelve solo) o silenciado del todo."</item>
         <item>"El adhan de cada oración"</item>
-        <item>"OK sobre una oración en Hoy y qibla abre ahora las mismas opciones solo para ella. Antes una pulsación silenciaba su adhan sin que se notara."</item>
+        <item>"OK sobre una oración en Hoy y qibla abre las mismas opciones solo para ella."</item>
         <item>"Un adhan silenciado se ve"</item>
         <item>"Una campana tachada en la próxima oración, una línea en el salvapantallas, y el recordatorio lo dice."</item>
         <item>"Un botón del mando"</item>
-        <item>"Ajustes › Ajustes del dispositivo › Botones del mando: un botón puede silenciar el adhan un día y activarlo de nuevo."</item>
-        <item>"Sin pulsaciones accidentales"</item>
-        <item>"OK y Atrás esperan 2,5 segundos cuando aparece el adhan o el recordatorio. Una lista que quede abierta se cierra sin guardar nada, y la de voces del adhan se abre en silencio. El televisor ya no se suspende cuando el salvapantallas termina para el adhan."</item>
+        <item>"Ajustes › Ajustes del dispositivo › Botones del mando: silencia el adhan un día y lo activa de nuevo."</item>
+        <item>"Cuando aparece el adhan"</item>
+        <item>"OK y Atrás esperan 2,5 segundos, así una pulsación accidental no lo cierra. El televisor sigue encendido cuando el salvapantallas termina para el adhan."</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"Hoy y qibla en Android 8"</item>

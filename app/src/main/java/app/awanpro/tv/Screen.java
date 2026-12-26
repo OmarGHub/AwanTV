@@ -804,17 +804,47 @@ abstract class Screen extends Activity {
      * CSS line-height for a single line already in a LinearLayout: the glyph box is centred in a line box of
      * lh × size. Android keeps the font's full ascent and descent instead, which for Amiri is far taller than the
      * design, so negative margins take back the difference. Safe to call again after the text size changes.
+     * A TextView also cuts what it draws at its own edges, and Arabic reaches past the font's line (ى and ق below it,
+     * a shadda above): room for that on both sides alike, taken back by the margins, so nothing moves (1.29.0b).
      */
     static void lineHeight(TextView v, float lh) {
         v.setIncludeFontPadding(false);
         android.graphics.Paint.FontMetricsInt fm = v.getPaint().getFontMetricsInt();
         int half = Math.round((v.getTextSize() * lh - (fm.descent - fm.ascent)) / 2);
+        inLine(v, half);
+    }
+
+    /**
+     * A line without the font's padding (setIncludeFontPadding(false)) whose letters are not cut above or below it, as
+     * in {@link #lineHeight}: set as the view reaches the screen, once its place in its parent is known.
+     */
+    static void tight(TextView v) {
+        v.setIncludeFontPadding(false);
+        v.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(View x) {
+                v.removeOnAttachStateChangeListener(this);
+                if (!(v.getTag() instanceof int[])) inLine(v, 0);
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(View x) {
+            }
+        });
+    }
+
+    /** The view's margins moved by half, and room above and below its line that takes no place. */
+    private static void inLine(TextView v, int half) {
+        android.graphics.Paint.FontMetricsInt fm = v.getPaint().getFontMetricsInt();
+        int room = Math.max(0, Math.max(fm.ascent - fm.top, fm.bottom - fm.descent));
         ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
         Object base = v.getTag();
         int[] b = base instanceof int[] ? (int[]) base : new int[] {lp.topMargin, lp.bottomMargin};
         v.setTag(b);
-        lp.topMargin = b[0] + half;
-        lp.bottomMargin = b[1] + half;
+        lp.topMargin = b[0] + half - room;
+        lp.bottomMargin = b[1] + half - room;
+        if (v.isPaddingRelative()) v.setPaddingRelative(v.getPaddingStart(), room, v.getPaddingEnd(), room);
+        else v.setPadding(v.getPaddingLeft(), room, v.getPaddingRight(), room);
         v.setLayoutParams(lp);
     }
 

@@ -843,15 +843,15 @@
     </string-array>
     <string-array name="news_1_29_0">
         <item>"Ana ekranda ezan düğmesi"</item>
-        <item>"Ekranın üstünde tüm namazlar için bir zil: açık, bir gün kapalı ya da tamamen kapalı. Bir gün beş ezandır; sonra ezan kendiliğinden geri gelir."</item>
+        <item>"Tüm namazlar için: açık, bir gün kapalı (beş ezan, sonra kendiliğinden geri gelir) ya da tamamen kapalı."</item>
         <item>"Her namazın ezanı"</item>
-        <item>"Bugün ve Kıble'de bir namazın üzerinde OK artık yalnızca o namaz için aynı seçenekleri açıyor. Eskiden tek basış, fark edilmeden ezanını kapatıyordu."</item>
+        <item>"Bugün ve Kıble'de bir namazın üzerinde OK, yalnızca o namaz için aynı seçenekleri açar."</item>
         <item>"Kapalı ezan görünüyor"</item>
         <item>"Sonraki namazda üstü çizili bir zil, ekran koruyucuda bir satır; hatırlatma da bunu söylüyor."</item>
         <item>"Kumandada bir düğme"</item>
         <item>"Ayarlar › Cihaz ayarları › Kumanda düğmeleri: bir düğme ezanı bir gün kapatıp yeniden açabilir."</item>
-        <item>"Yanlış basışlara son"</item>
-        <item>"Ezan ya da hatırlatma belirirken OK ve Geri 2,5 saniye bekler. Açık bırakılan liste kaydetmeden kapanır, ezan sesleri listesi sessiz açılır. Ekran koruyucu ezan için kapanırken TV artık uykuya geçmiyor."</item>
+        <item>"Ezan belirirken"</item>
+        <item>"OK ve Geri 2,5 saniye bekler, yanlış bir basış ezanı kapatmaz. Ekran koruyucu ezan için kapanırken TV açık kalır."</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"Android 8'de Bugün ve Kıble"</item>

@@ -843,15 +843,15 @@
     </string-array>
     <string-array name="news_1_29_0">
         <item>"La cloche de l'adhan à l'accueil"</item>
-        <item>"En haut de l'écran, une cloche pour toutes les prières : activé, coupé pour un jour ou coupé complètement. Un jour, c'est cinq adhans ; puis l'adhan revient de lui-même."</item>
+        <item>"Pour toutes les prières : activé, coupé un jour (cinq adhans, puis il revient seul) ou complètement."</item>
         <item>"L'adhan de chaque prière"</item>
-        <item>"OK sur une prière dans Aujourd'hui et qibla ouvre désormais les mêmes choix pour elle seule. Un seul appui coupait son adhan sans qu'on le remarque."</item>
+        <item>"OK sur une prière dans Aujourd'hui et qibla ouvre les mêmes choix pour elle seule."</item>
         <item>"Un adhan coupé se voit"</item>
         <item>"Une cloche barrée sur la prochaine prière, une ligne dans l'économiseur, et le rappel le dit."</item>
         <item>"Un bouton de la télécommande"</item>
-        <item>"Paramètres › Paramètres de l'appareil › Boutons de la télécommande : un bouton peut couper l'adhan pour un jour et le réactiver."</item>
-        <item>"Plus d'appuis involontaires"</item>
-        <item>"OK et Retour attendent 2,5 secondes quand l'adhan ou le rappel apparaît. Une liste laissée ouverte se ferme sans rien enregistrer, et celle des voix de l'adhan s'ouvre en silence. Le téléviseur ne se met plus en veille quand l'économiseur s'arrête pour l'adhan."</item>
+        <item>"Paramètres › Paramètres de l'appareil › Boutons de la télécommande : l'adhan coupé un jour puis réactivé."</item>
+        <item>"Quand l'adhan apparaît"</item>
+        <item>"OK et Retour attendent 2,5 secondes, un appui involontaire ne le ferme plus. Le téléviseur reste allumé quand l'économiseur s'arrête pour l'adhan."</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"Aujourd'hui et qibla sous Android 8"</item>

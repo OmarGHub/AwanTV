@@ -174,7 +174,8 @@ final class SaverScreen {
         // "Fajr in" on its own line and the countdown under it, so the name never moves as the digits change.
         nextLabel = text(regular, 52, NEXT);
         nextFull = text(regular, 72, NEXT);
-        for (TextView v : new TextView[] {cityDay, nextFull, nextLabel}) v.setIncludeFontPadding(false);
+        nextFull.setIncludeFontPadding(false);
+        for (TextView v : new TextView[] {cityDay, nextLabel}) Screen.tight(v);
         nextFull.setTextDirection(dir);
         // The centre on the screen's own middle, over the city and the day (CentreRow), moving aside
         // only when a wide clock ("12:08 PM") needs the room.

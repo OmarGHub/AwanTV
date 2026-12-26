@@ -843,15 +843,15 @@
     </string-array>
     <string-array name="news_1_29_0">
         <item>"The adhan's bell on Home"</item>
-        <item>"A bell at the top of the screen for all prayers: on, off for a day, or off completely. Off for a day is five adhans; then it comes back by itself."</item>
+        <item>"For all prayers: on, off for a day (five adhans, then it comes back by itself), or off completely."</item>
         <item>"Each prayer's adhan"</item>
-        <item>"OK on a prayer in Today &amp; Qibla now opens the same choices for it alone. One press used to turn its adhan off, unnoticed."</item>
+        <item>"OK on a prayer in Today &amp; Qibla opens the same choices for it alone."</item>
         <item>"A silent adhan shows"</item>
         <item>"A struck bell on the next prayer, a line in the screensaver, and the reminder says so."</item>
         <item>"A remote button"</item>
         <item>"Settings › Device settings › Remote buttons: one can turn the adhan off for a day and back on."</item>
-        <item>"No accidental presses"</item>
-        <item>"OK and Back wait 2.5 seconds as the adhan or the reminder appears. A list left open closes, nothing saved, and the adhan voices open in silence. The TV no longer falls asleep as the screensaver ends for the adhan."</item>
+        <item>"As the adhan appears"</item>
+        <item>"OK and Back wait 2.5 seconds, so a stray press does not close it. The TV stays on as the screensaver ends for it."</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"Today &amp; Qibla on Android 8"</item>

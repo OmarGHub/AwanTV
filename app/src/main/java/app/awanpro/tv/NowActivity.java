@@ -259,7 +259,7 @@ public class NowActivity extends Screen {
         text.setGravity(Gravity.CENTER);
         text.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         text.setTextDirection(View.TEXT_DIRECTION_RTL);
-        text.setIncludeFontPadding(false);
+        tight(text);
         box.addView(text, new LinearLayout.LayoutParams(-1, -2));
         TextView source = text(ui400, 20, Tokens.MIST_400);
         source.setText(t.afterAdhanLabel() + t.sep() + t.hadithSource(h.bukhari, h.muslim));

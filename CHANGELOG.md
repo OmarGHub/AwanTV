@@ -25,6 +25,10 @@ history is in its repository.
 - The screensaver ending for the adhan keeps the TV on: some went to sleep instead of showing the call.
 - Settings' adhan voices open in silence; the voice in use played as the list opened.
 - The Home button closes what is open over Home and Settings, nothing saved; so do ten minutes without a key.
+- Arabic, Urdu and Persian letters cut at a line's edges: the hamza in the lists' titles, the ى and the dots under
+  "Qibla on your right", ق and ج in Home's prayer names, the month calendar. A line without the font's padding now has
+  room above and below that takes no place (`Screen.lineHeight`, `Screen.tight`), so nothing moves.
+- What's new: a list longer than its card fades out at its edge, and Home's hints say it scrolls.
 
 ## [1.28.1]
 

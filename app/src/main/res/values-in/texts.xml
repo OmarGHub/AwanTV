@@ -843,15 +843,15 @@
     </string-array>
     <string-array name="news_1_29_0">
         <item>"Lonceng azan di Layar Utama"</item>
-        <item>"Lonceng di bagian atas layar untuk semua salat: aktif, mati sehari, atau mati sepenuhnya. Mati sehari berarti lima azan; setelah itu azan kembali sendiri."</item>
+        <item>"Untuk semua salat: aktif, mati sehari (lima azan, lalu kembali sendiri), atau mati sepenuhnya."</item>
         <item>"Azan tiap salat"</item>
-        <item>"OK pada suatu salat di Hari ini &amp; Kiblat kini membuka pilihan yang sama khusus untuk salat itu. Dulu satu tekanan mematikan azannya tanpa disadari."</item>
+        <item>"OK pada suatu salat di Hari ini &amp; Kiblat membuka pilihan yang sama khusus untuk salat itu."</item>
         <item>"Azan yang mati terlihat"</item>
         <item>"Lonceng dicoret pada salat berikutnya, satu baris di screensaver, dan pengingat pun menyebutkannya."</item>
         <item>"Satu tombol remote"</item>
-        <item>"Setelan › Setelan perangkat › Tombol remote: satu tombol bisa mematikan azan sehari dan mengaktifkannya lagi."</item>
-        <item>"Tanpa salah tekan"</item>
-        <item>"OK dan Kembali menunggu 2,5 detik saat azan atau pengingat muncul. Daftar yang dibiarkan terbuka tertutup tanpa menyimpan, dan daftar suara azan terbuka tanpa suara. TV tidak lagi tertidur saat screensaver berakhir untuk azan."</item>
+        <item>"Setelan › Setelan perangkat › Tombol remote: matikan azan sehari dan aktifkan lagi."</item>
+        <item>"Saat azan muncul"</item>
+        <item>"OK dan Kembali menunggu 2,5 detik, jadi salah tekan tidak menutupnya. TV tetap menyala saat screensaver berakhir untuk azan."</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"Hari ini &amp; Kiblat di Android 8"</item>

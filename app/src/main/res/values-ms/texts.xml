@@ -843,15 +843,15 @@
     </string-array>
     <string-array name="news_1_29_0">
         <item>"Loceng azan di Skrin Utama"</item>
-        <item>"Loceng di bahagian atas skrin bagi semua solat: hidup, mati sehari atau mati sepenuhnya. Mati sehari bermaksud lima azan; selepas itu azan kembali sendiri."</item>
+        <item>"Bagi semua solat: hidup, mati sehari (lima azan, kemudian kembali sendiri) atau mati sepenuhnya."</item>
         <item>"Azan setiap solat"</item>
-        <item>"OK pada sesuatu solat dalam Hari ini &amp; Kiblat kini membuka pilihan yang sama untuk solat itu sahaja. Dahulu satu tekanan mematikan azannya tanpa disedari."</item>
+        <item>"OK pada sesuatu solat dalam Hari ini &amp; Kiblat membuka pilihan yang sama untuk solat itu sahaja."</item>
         <item>"Azan yang dimatikan kelihatan"</item>
-        <item>"Loceng berpalang pada solat seterusnya, satu baris dalam penyelamat skrin, dan peringatan turut menyatakannya."</item>
+        <item>"Loceng berpalang pada solat seterusnya, satu baris dalam penyelamat skrin, dan dalam peringatan."</item>
         <item>"Satu butang alat kawalan jauh"</item>
-        <item>"Tetapan › Tetapan peranti › Butang alat kawalan jauh: satu butang boleh mematikan azan sehari dan menghidupkannya semula."</item>
-        <item>"Tiada lagi tertekan"</item>
-        <item>"OK dan Kembali menunggu 2.5 saat apabila azan atau peringatan muncul. Senarai yang dibiarkan terbuka ditutup tanpa menyimpan, dan senarai suara azan dibuka tanpa bunyi. TV tidak lagi tidur apabila penyelamat skrin tamat untuk azan."</item>
+        <item>"Tetapan › Tetapan peranti › Butang alat kawalan jauh: matikan azan sehari dan hidupkannya semula."</item>
+        <item>"Apabila azan muncul"</item>
+        <item>"OK dan Kembali menunggu 2.5 saat, jadi tekanan tidak sengaja tidak menutupnya. TV kekal hidup apabila penyelamat skrin tamat untuk azan."</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"Hari ini &amp; Kiblat pada Android 8"</item>

@@ -167,7 +167,7 @@ public final class MonthActivity extends Screen {
                 // Under Maghrib's name, centred as it (1.28.0a sat it at the start: the right in Arabic).
                 iftar.setGravity(Gravity.CENTER_HORIZONTAL);
                 iftar.setSingleLine(true);
-                iftar.setIncludeFontPadding(false);
+                tight(iftar);
                 two.addView(iftar);
                 r.addView(two, cell(timeW));
             } else {
@@ -196,7 +196,7 @@ public final class MonthActivity extends Screen {
                 v.setText(u);
                 v.setGravity(Gravity.CENTER);
                 v.setSingleLine(true);
-                v.setIncludeFontPadding(false);
+                tight(v);
                 units.addView(v, new LinearLayout.LayoutParams(0, -2, 1));
             }
             fast.addView(units, new LinearLayout.LayoutParams(-1, -2));
@@ -210,7 +210,7 @@ public final class MonthActivity extends Screen {
         v.setText(s);
         v.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
         v.setSingleLine(true);
-        v.setIncludeFontPadding(false);
+        tight(v);
         Screen.fitWidth(v, 0.75f);
         return v;
     }

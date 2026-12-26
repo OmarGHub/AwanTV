@@ -81,7 +81,7 @@ public class PrayerDayActivity extends Screen {
         title.setText(t.dayTitle());
         dates = text(ui400, 26, Tokens.MIST_400);
         night = text(ui400, 22, Tokens.MIST_400);
-        night.setIncludeFontPadding(false);
+        tight(night);
         head.addView(title);
         head.addView(dates);
         head.addView(night);
@@ -312,7 +312,7 @@ public class PrayerDayActivity extends Screen {
         lineHeight(northLabel, 1.3f);
         lineHeight(degrees, 1f);
         lineHeight(direction, 1.3f);
-        qiblaHint.setIncludeFontPadding(false);
+        tight(qiblaHint);
         lineSpacing(qiblaHint, Ui.ipx(20 * 1.4f));
         panel.setClipChildren(false);
         place(panel, 1424, 236, 400, 698);
@@ -352,6 +352,7 @@ public class PrayerDayActivity extends Screen {
         bg.setCornerRadius(Ui.px(24));
         bg.setStroke(Ui.ipx(2), Tokens.GOLD_400_60);
         card.setBackground(bg);
+        card.setClipToPadding(false);
 
         TextView title = text(displayBold, 52, Tokens.GOLD_400);
         title.setText(t.roomTitle());

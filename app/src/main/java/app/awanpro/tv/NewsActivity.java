@@ -79,6 +79,8 @@ public class NewsActivity extends Screen {
         FrameLayout layer;
         ScrollView scroll;
         FocusTile ok;
+        /** Called once when the list is longer than the card; null: nothing to do. */
+        Runnable scrolls;
     }
 
     /**
@@ -127,6 +129,9 @@ public class NewsActivity extends Screen {
         ScrollView scroll = new ScrollView(s);
         scroll.setVerticalScrollBarEnabled(false);
         scroll.setFocusable(false);
+        // More above or below fades out instead of ending in half a line (1.29.0b).
+        scroll.setVerticalFadingEdgeEnabled(true);
+        scroll.setFadingEdgeLength(Ui.ipx(48));
         // The list cut at the scroll's own edges: the card draws past its children for OK's focus ring, which let
         // scrolled lines show under OK and over the title (seen since 1.2.0a; 1.27.0d).
         scroll.setOutlineProvider(android.view.ViewOutlineProvider.BOUNDS);
@@ -141,6 +146,7 @@ public class NewsActivity extends Screen {
             if (scroll.getHeight() > most) {
                 scroll.getLayoutParams().height = most;
                 scroll.requestLayout();
+                if (out.scrolls != null) out.scrolls.run();
             }
         });
         out.scroll = scroll;
