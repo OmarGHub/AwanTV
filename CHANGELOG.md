@@ -14,7 +14,7 @@ history is in its repository.
   leaves it as it was. An adhan off for a day is not announced in words either; off for good keeps the announcement
   chosen in Settings, as before.
 - Where it shows: Home's bell and the next prayer's cell, the prayer's row, the screensaver's line (in turn with the
-  season's when off for good), the reminder, Settings › Adhan (the same three choices, a switch until now) and App
+  season's, a minute each: the duas stay), the reminder, Settings › Adhan (the same three choices, a switch until now) and App
   status, with the weekday and time the adhan is heard again.
 - Remote buttons: "Adhan off for a day (and back on)", with a card for six seconds over whatever is open.
 - OK on a prayer in Today & Qibla turned its adhan off at once, so a double press on Home's button, which opens that

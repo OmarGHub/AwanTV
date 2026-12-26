@@ -468,14 +468,13 @@ final class SaverScreen {
             if (friday != null && !friday.equals(n)) lines.add(new Season.Line(friday, false));
             if (Prefs.citySet(c)) lines.addAll(Season.lines(c, t, day, now));
             // The next prayer's adhan off, in the dates' colour (gold is for the prayer and the season), so it is seen
-            // before the time, not after it (1.29.0). For a day it takes the season's place; off for good, a choice that
-            // may last months, it takes turns with it: Ramadan's suhoor is never lost to it.
+            // before the time, not after it (1.29.0). It takes turns with the season's lines, a minute each, for a day as
+            // for good: an adhan turned off doesn't turn off the duas (Omar).
             // Only that prayer's own: its name is in the line, or it read as every prayer's.
             int all = Mute.own(c, Mute.ALL, now), mute = all != Mute.ON ? all : Mute.at(c, day.nextIndex, day.nextTime);
             String off = mute == Mute.ON ? "" : all != Mute.ON ? t.muted(all)
                 : t.mutedOne(day.friday && day.nextIndex == PrayerDay.DHUHR ? t.jumuah() : t.prayerNames()[day.nextIndex], mute);
             CharSequence silent = mute == Mute.ON ? null : Icon.withBellOff(off, true);
-            if (mute == Mute.DAY) lines.clear();
             if (silent != null) lines.add(new Season.Line(off, false));
             Season.Line line = lines.isEmpty() ? null : Season.turn(lines, now);
             boolean says = silent != null && line == lines.get(lines.size() - 1);
