@@ -700,10 +700,6 @@ final class Prefs {
         return of(c).getBoolean("adhan", true);
     }
 
-    static void setAdhan(Context c, boolean on) {
-        of(c).edit().putBoolean("adhan", on).apply();
-    }
-
     /** Each prayer's own adhan bell (Prayer day); on by default except Sunrise, which has no adhan. */
     static boolean bell(Context c, int prayer) {
         return of(c).getBoolean("bell_" + prayer, prayer != PrayerDay.SUNRISE);

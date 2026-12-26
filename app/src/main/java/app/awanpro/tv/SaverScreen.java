@@ -102,6 +102,8 @@ final class SaverScreen {
 
     private PrayerDay day;
     private long lastShift, lastMinute = -1, started;
+    /** The Mute.stamp shown. */
+    private int muteShown;
     private boolean dark;
     /** The adhkar period on screen (Adhkar.NONE: the full layout) and its list, round position and timing. */
     private int period = -1;
@@ -436,8 +438,10 @@ final class SaverScreen {
         }
         long minute = now.getTime() / 60000;
         boolean arrived = day != null && Screen.secondsUntil(day.nextTime, now) == 0;
-        if (day == null || arrived || minute != lastMinute) {
+        // Or the adhan turned off or on by a remote button, over the screensaver.
+        if (day == null || arrived || minute != lastMinute || muteShown != Mute.stamp) {
             lastMinute = minute;
+            muteShown = Mute.stamp;
             day = new PrayerDay(c, arrived ? new Date(now.getTime() + 1000) : now);
             CharSequence clock = Screen.clock(t, now, h24, 0.3f);
             clockBig.setText(clock);
