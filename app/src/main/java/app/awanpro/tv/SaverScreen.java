@@ -163,6 +163,7 @@ final class SaverScreen {
         // (the Hijri date, the city and the day, the Gregorian date).
         topFull = new LinearLayout(c);
         topFull.setOrientation(LinearLayout.VERTICAL);
+        topFull.setClipChildren(false);  // the date line is as low as its letters: a last ي keeps its dots
         clockBig = text(light, 200, CLOCK);
         clockBig.setIncludeFontPadding(false);
         // Alexandria's tabular digits, so the clock keeps its width from one minute to the next.

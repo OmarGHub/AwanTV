@@ -341,6 +341,7 @@ final class PrayerWatch {
         bg.setCornerRadius(Ui.px(22));
         bg.setStroke(Ui.ipx(2), Tokens.GOLD_400);
         card.setBackground(bg);
+        card.setClipChildren(false);
 
         Icon mihrab = new Icon(service, Icon.MIHRAB, 1.2f);
         mihrab.setColor(Tokens.GOLD_400);

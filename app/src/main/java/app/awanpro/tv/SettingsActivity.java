@@ -284,7 +284,7 @@ public class SettingsActivity extends Screen {
         TextView body = resetLine(t.locationAskBody(t.ar ? guess.ar : guess.en), Tokens.MIST_400, 24, null);
         body.setLineSpacing(0, 1.35f);
         // Room under the title, as the reset question's lines have.
-        ((LinearLayout.LayoutParams) body.getLayoutParams()).topMargin = Ui.ipx(14);
+        above(body, 14);
         card.addView(body);
         LinearLayout buttons = new LinearLayout(this);
         float r = FocusTile.REACH;
@@ -646,12 +646,12 @@ public class SettingsActivity extends Screen {
         words.addView(have);
         TextView why = resetLine(t.updateWhy(), Tokens.PLASTER_100, 24, null);
         why.setLineSpacing(0, 1.3f);
-        ((LinearLayout.LayoutParams) why.getLayoutParams()).topMargin = Ui.ipx(10);
+        above(why, 10);
         words.addView(why);
         boolean self = SelfUpdate.allowed(this);
         TextView how = resetLine(self ? t.updateHowSelf() : t.updateHow(), Tokens.MIST_400, 24, null);
         how.setLineSpacing(0, 1.3f);
-        ((LinearLayout.LayoutParams) how.getLayoutParams()).topMargin = Ui.ipx(10);
+        above(how, 10);
         words.addView(how);
         TextView where = resetLine(Updates.shown(Updates.RELEASE), Tokens.MIST_400, 18, null);
         where.setTextDirection(View.TEXT_DIRECTION_LTR);
@@ -661,7 +661,7 @@ public class SettingsActivity extends Screen {
             // Installed by hand (no install appop): how to get Update now, instead of a button that can't work.
             TextView manual = resetLine(t.updateManual(), Tokens.GOLD_400, 22, null);
             manual.setLineSpacing(0, 1.3f);
-            ((LinearLayout.LayoutParams) manual.getLayoutParams()).topMargin = Ui.ipx(10);
+            above(manual, 10);
             words.addView(manual);
         }
         boolean browse = !self && canBrowse(Updates.RELEASE);
@@ -1659,7 +1659,7 @@ public class SettingsActivity extends Screen {
         for (int i = 0; i < l.length; i++) {
             TextView v = resetLine(l[i], colour[i], size[i], null);
             v.setLineSpacing(0, 1.3f);
-            ((LinearLayout.LayoutParams) v.getLayoutParams()).topMargin = Ui.ipx(top[i]);
+            above(v, top[i]);
             card.addView(v);
         }
         LinearLayout buttons = new LinearLayout(this);
@@ -1894,10 +1894,14 @@ public class SettingsActivity extends Screen {
         r.help.setTextDirection(dir);
         words.addView(r.label);
         // The row's width, not the text's: a long help line grows smaller to fit it (Screen.fitWidth).
-        words.addView(r.help, new LinearLayout.LayoutParams(-1, -2));
+        // A little under the label: its low letters (the dots of في) met the hamza of the line below.
+        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(-1, -2);
+        hlp.topMargin = Ui.ipx(5);
+        words.addView(r.help, hlp);
         lineHeight(r.label, 1.25f);
         lineHeight(r.help, 1.35f);
         fitWidth(r.help, 0.8f);
+        line.setClipChildren(false);  // the help's last letters: without their dots "الهجري" read "الهجرى"
         line.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
         r.control = new LinearLayout(this);
         r.control.setGravity(Gravity.CENTER_VERTICAL);
@@ -2934,7 +2938,7 @@ public class SettingsActivity extends Screen {
         for (int i = 0; i < lines.length; i++) {
             TextView v = resetLine(lines[i], i == 0 ? Tokens.PLASTER_100 : Tokens.MIST_400, 24, null);
             v.setLineSpacing(0, 1.3f);
-            if (i > 0) ((LinearLayout.LayoutParams) v.getLayoutParams()).topMargin = Ui.ipx(10);
+            if (i > 0) above(v, 10);
             card.addView(v);
         }
         LinearLayout buttons = new LinearLayout(this);
@@ -2983,7 +2987,7 @@ public class SettingsActivity extends Screen {
         card.addView(resetLine(t.resetGoesHead(), Tokens.MIST_400, 22, null));
         for (String x : t.resetGoes()) card.addView(resetMarked(x, "•  ", Tokens.STATUS_BAD));
         TextView stays = resetLine(t.resetStaysHead(), Tokens.MIST_400, 22, null);
-        ((LinearLayout.LayoutParams) stays.getLayoutParams()).topMargin = Ui.ipx(16);
+        above(stays, 16);
         card.addView(stays);
         for (String x : t.resetStays()) card.addView(resetMarked(x, "✓  ", Tokens.STATUS_OK));
 
@@ -3203,6 +3207,11 @@ public class SettingsActivity extends Screen {
         v.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
         lineHeight(v, 1.2f);
         return v;
+    }
+
+    /** The gap above a line that lineHeight has set: from its letters, not from the room it keeps around them. */
+    private static void above(TextView v, float px) {
+        ((LinearLayout.LayoutParams) v.getLayoutParams()).topMargin = Ui.ipx(px) - v.getPaddingTop();
     }
 
     private TextView resetLine(String s, int color, float size, String mark) {

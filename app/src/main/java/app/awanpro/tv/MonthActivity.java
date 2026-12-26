@@ -150,6 +150,8 @@ public final class MonthActivity extends Screen {
         LinearLayout r = new LinearLayout(this);
         r.setGravity(Gravity.BOTTOM);
         r.setPaddingRelative(0, 0, 0, Ui.ipx(8));
+        r.setClipToPadding(false);
+        r.setClipChildren(false);
         String[] names = t.prayerNames();
         TextView day = headText(t.monthDay());
         day.setGravity(Gravity.START | Gravity.BOTTOM);
