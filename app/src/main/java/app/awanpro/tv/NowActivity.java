@@ -38,6 +38,19 @@ public class NowActivity extends Screen {
     private boolean started;
 
     private final Runnable autoClose = this::finish;
+    /**
+     * OK and Back do nothing for the call's first moments (Home's reminder card too): the press was meant for what was
+     * on the screen before it, and it stopped the adhan as it began, or closed the call unseen (1.29.0; Afnon 0.12).
+     */
+    static final long STRAY_KEY_MS = 2500;
+    /** When this call opened, uptimeMillis. */
+    private long openedAt;
+    /** Those moments gone: the buttons take focus, the first one lit. */
+    private final Runnable ready = () -> {
+        playButton.setFocusable(true);
+        dismissButton.setFocusable(true);
+        (playButton.getVisibility() == View.VISIBLE ? playButton : dismissButton).requestFocus();
+    };
     /** The supplication after the adhan, shown in the play button's place when the adhan ends. */
     private LinearLayout dua;
     /** The adhan played to its end: a rebuild (language, settings) keeps the supplication showing. */
@@ -118,7 +131,17 @@ public class NowActivity extends Screen {
         place(col, 640, 230, 640, ViewGroup.LayoutParams.WRAP_CONTENT);
         setContentView(root);
         updatePlayLabel();
-        playButton.requestFocus();
+        if (openedAt == 0) openedAt = android.os.SystemClock.uptimeMillis();
+        long wait = openedAt + STRAY_KEY_MS - android.os.SystemClock.uptimeMillis();
+        if (wait > 0) {
+            // Nothing lit while OK and Back do nothing.
+            playButton.setFocusable(false);
+            dismissButton.setFocusable(false);
+            tick.removeCallbacks(ready);
+            tick.postDelayed(ready, wait);
+        } else {
+            playButton.requestFocus();
+        }
         if (adhanEnded) showDua();
 
         if (!started) {
@@ -266,6 +289,7 @@ public class NowActivity extends Screen {
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
+        if (stray(e, openedAt)) return true;
         if (k == KeyEvent.KEYCODE_BACK) {
             if (e.getAction() == KeyEvent.ACTION_UP) finish();
             return true;
@@ -277,6 +301,25 @@ public class NowActivity extends Screen {
         }
         if (k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT) return true;
         return super.dispatchKeyEvent(e);
+    }
+
+    /** OK, Back or an arrow whose press began before a screen opened at `opened` (uptimeMillis) or within STRAY_KEY_MS of it. */
+    static boolean stray(KeyEvent e, long opened) {
+        switch (e.getKeyCode()) {
+            case KeyEvent.KEYCODE_BACK:
+            case KeyEvent.KEYCODE_ESCAPE:
+            case KeyEvent.KEYCODE_DPAD_CENTER:
+            case KeyEvent.KEYCODE_ENTER:
+            case KeyEvent.KEYCODE_NUMPAD_ENTER:
+            case KeyEvent.KEYCODE_DPAD_UP:
+            case KeyEvent.KEYCODE_DPAD_DOWN:
+            case KeyEvent.KEYCODE_DPAD_LEFT:
+            case KeyEvent.KEYCODE_DPAD_RIGHT:
+                // The press, not the release: a key held from before is that press still.
+                return e.getDownTime() < opened + STRAY_KEY_MS;
+            default:
+                return false;
+        }
     }
 
     /** The call screen is in front; the iqamah countdown waits until it has gone. */
@@ -301,6 +344,7 @@ public class NowActivity extends Screen {
     @Override
     protected void onDestroy() {
         tick.removeCallbacks(autoClose);
+        tick.removeCallbacks(ready);
         stopAdhan();
         super.onDestroy();
     }

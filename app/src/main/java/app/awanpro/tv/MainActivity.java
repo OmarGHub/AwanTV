@@ -1643,12 +1643,27 @@ public class MainActivity extends Screen {
         lp.bottomMargin = Ui.ipx(56);
         root.addView(card, lp);
         for (View n : nodes) if (n != null) n.setFocusable(false);
+        // Nothing lit and no hint while OK and Back do nothing (NowActivity.STRAY_KEY_MS).
+        cardOk.setFocusable(false);
+        cardDay.setFocusable(false);
+        cardAt = android.os.SystemClock.uptimeMillis();
+        setHints(hints, new ArrayList<>());
+        tick.removeCallbacks(cardReady);
+        tick.postDelayed(cardReady, NowActivity.STRAY_KEY_MS);
+    }
+
+    /** When the reminder card came up, uptimeMillis; its buttons light up a moment later. */
+    private long cardAt;
+    private final Runnable cardReady = () -> {
+        if (card == null) return;
+        cardOk.setFocusable(true);
+        cardDay.setFocusable(true);
         cardOk.requestFocus();
         List<String> h = new ArrayList<>();
         h.add(t.hintOk(t.apOk()));
         h.add(t.hintBackHome().replace(t.home(), t.dismiss()));
         setHints(hints, h);
-    }
+    };
 
     /** A 68px pill on the cream card: lapis (Got it) or outlined; gold when focused. */
     private FocusTile cardButton(String label, boolean filled) {
@@ -1734,6 +1749,7 @@ public class MainActivity extends Screen {
             return super.dispatchKeyEvent(e);
         }
         if (card != null) {
+            if (NowActivity.stray(e, cardAt)) return true;
             if (k == KeyEvent.KEYCODE_BACK) {
                 if (e.getAction() == KeyEvent.ACTION_UP) dismissReminder();
                 return true;
