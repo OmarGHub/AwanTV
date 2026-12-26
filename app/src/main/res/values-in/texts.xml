@@ -408,10 +408,10 @@
     <string name="mutedOver" formatted="false">"Azan aktif lagi"</string>
     <string name="muteFive" formatted="false">"Lima azan"</string>
     <string name="muteOff" formatted="false">"Matikan sepenuhnya"</string>
-    <string name="muteOffAllHelp" formatted="false">"Sampai Anda aktifkan lagi · pengaturan tiap salat tetap"</string>
+    <string name="muteOffAllHelp" formatted="false">"Sampai Anda aktifkan lagi · setelan tiap salat tetap"</string>
     <string name="muteOffOneHelp" formatted="false">"Sampai Anda aktifkan lagi"</string>
     <string name="muteOn" formatted="false">"Aktifkan"</string>
-    <string name="muteOnAllHelp" formatted="false">"Berkumandang untuk setiap salat sesuai pengaturan Anda"</string>
+    <string name="muteOnAllHelp" formatted="false">"Berkumandang untuk setiap salat sesuai setelan Anda"</string>
     <string name="muteOnce" formatted="false">"Hanya azan berikutnya"</string>
     <string name="muteOne" formatted="false">"Azan %1$s"</string>
     <string name="muteOneNote" formatted="false">"Azan sedang dimatikan untuk semua salat; aktifkan lagi dari lonceng di Layar Utama."</string>

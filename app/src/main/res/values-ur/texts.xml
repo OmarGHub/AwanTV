@@ -411,7 +411,7 @@
     <string name="muteOffAllHelp" formatted="false">"جب تک آپ دوبارہ آن نہ کریں · ہر نماز کی اپنی ترتیب برقرار رہتی ہے"</string>
     <string name="muteOffOneHelp" formatted="false">"جب تک آپ دوبارہ آن نہ کریں"</string>
     <string name="muteOn" formatted="false">"آن کریں"</string>
-    <string name="muteOnAllHelp" formatted="false">"ہر نماز کے لیے آپ کی ترتیب کے مطابق چلتی ہے"</string>
+    <string name="muteOnAllHelp" formatted="false">"ہر نماز کے لیے آپ کی ترتیب سے دی جاتی ہے"</string>
     <string name="muteOnce" formatted="false">"صرف اگلی اذان"</string>
     <string name="muteOne" formatted="false">"%1$s کی اذان"</string>
     <string name="muteOneNote" formatted="false">"اذان اس وقت تمام نمازوں کے لیے بند ہے؛ ہوم پر گھنٹی کے بٹن سے دوبارہ آن ہو گی۔"</string>
@@ -847,7 +847,7 @@
         <item>"ہر نماز کی اذان"</item>
         <item>"«آج کے اوقات اور قبلہ» میں کسی نماز پر OK صرف اسی نماز کے لیے یہی اختیارات کھولتا ہے۔"</item>
         <item>"بند اذان نظر آتی ہے"</item>
-        <item>"اگلی نماز پر کٹی ہوئی گھنٹی، اسکرین سیور میں ایک سطر، اور یاد دہانی بھی یہ بتاتی ہے۔"</item>
+        <item>"اگلی نماز پر کراس لگی گھنٹی، اسکرین سیور میں ایک سطر، اور یاد دہانی بھی یہ بتاتی ہے۔"</item>
         <item>"ریموٹ کا ایک بٹن"</item>
         <item>"ترتیبات › ڈیوائس کی ترتیبات › ریموٹ کے بٹن: ایک بٹن اذان کو ایک دن کے لیے بند اور دوبارہ آن کرتا ہے۔"</item>
         <item>"اذان ظاہر ہوتے وقت"</item>

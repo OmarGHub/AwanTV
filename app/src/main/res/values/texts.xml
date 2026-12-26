@@ -847,9 +847,9 @@
         <item>"Each prayer's adhan"</item>
         <item>"OK on a prayer in Today &amp; Qibla opens the same choices for it alone."</item>
         <item>"A silent adhan shows"</item>
-        <item>"A struck bell on the next prayer, a line in the screensaver, and the reminder says so."</item>
+        <item>"A crossed-out bell on the next prayer, a line in the screensaver, and the reminder says so."</item>
         <item>"A remote button"</item>
-        <item>"Settings › Device settings › Remote buttons: one can turn the adhan off for a day and back on."</item>
+        <item>"Settings › Device settings › Remote buttons: a button can turn the adhan off for a day and back on."</item>
         <item>"As the adhan appears"</item>
         <item>"OK and Back wait 2.5 seconds, so a stray press does not close it. The TV stays on as the screensaver ends for it."</item>
     </string-array>

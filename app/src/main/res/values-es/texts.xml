@@ -847,11 +847,11 @@
         <item>"El adhan de cada oración"</item>
         <item>"OK sobre una oración en Hoy y qibla abre las mismas opciones solo para ella."</item>
         <item>"Un adhan silenciado se ve"</item>
-        <item>"Una campana tachada en la próxima oración, una línea en el salvapantallas, y el recordatorio lo dice."</item>
+        <item>"Una campana tachada en la próxima oración, una línea en el salvapantallas, y el aviso lo indica."</item>
         <item>"Un botón del mando"</item>
         <item>"Ajustes › Ajustes del dispositivo › Botones del mando: silencia el adhan un día y lo activa de nuevo."</item>
         <item>"Cuando aparece el adhan"</item>
-        <item>"OK y Atrás esperan 2,5 segundos, así una pulsación accidental no lo cierra. El televisor sigue encendido cuando el salvapantallas termina para el adhan."</item>
+        <item>"OK y Atrás esperan 2,5 segundos, así una pulsación accidental no lo cierra. El televisor sigue encendido cuando el salvapantallas se cierra por el adhan."</item>
     </string-array>
     <string-array name="news_1_28_1">
         <item>"Hoy y qibla en Android 8"</item>
