@@ -116,7 +116,8 @@ final class PrayerWatch {
 
     void openCall(int prayer, Date time) {
         hideBanner();
-        wakeScreen();
+        PowerManager pm = service.getSystemService(PowerManager.class);
+        if (pm != null && !pm.isInteractive()) wakeScreen(service);
         Intent i = new Intent(service, NowActivity.class)
             .putExtra("prayer", prayer)
             .putExtra("time", time.getTime())
@@ -128,14 +129,17 @@ final class PrayerWatch {
         }
     }
 
-    /** Turns the screen back on (from TCL Audio Only or sleep) so the call can be seen; a no-op when it is on. */
-    private void wakeScreen() {
-        PowerManager pm = service.getSystemService(PowerManager.class);
-        if (pm == null || pm.isInteractive()) return;
+    /**
+     * Turns the screen on (from TCL Audio Only) or keeps it on (as the screensaver ends) so the call can be seen. Never
+     * for a TV asleep: check() stops there first.
+     */
+    static void wakeScreen(android.content.Context c) {
+        PowerManager pm = c.getSystemService(PowerManager.class);
+        if (pm == null) return;
         try {
             @SuppressWarnings("deprecation")
             PowerManager.WakeLock wl = pm.newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK
-                | PowerManager.ACQUIRE_CAUSES_WAKEUP | PowerManager.ON_AFTER_RELEASE, "afnon:call");
+                | PowerManager.ACQUIRE_CAUSES_WAKEUP | PowerManager.ON_AFTER_RELEASE, "awantv:call");
             wl.acquire(5000);
         } catch (RuntimeException ignored) {
             // No wake lock; the call opens when the screen next comes on.

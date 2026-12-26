@@ -33,12 +33,22 @@ public class AwanDream extends DreamService {
             Date now = new Date();
             if (Reminders.dueCall(AwanDream.this, new PrayerDay(AwanDream.this, now), now) >= 0) {
                 running = false;
-                wakeUp();
+                wakeForCall();
                 return;
             }
             handler.postDelayed(this, 5000);
         }
     };
+
+    /**
+     * Out of the screensaver for the call. One that ends by itself doesn't count as use: past the TV's idle time Android
+     * went to sleep as it closed (and turned the TV off over HDMI-CEC) instead of back to what was on, and the call came
+     * only if someone woke the TV within two minutes (1.29.0; Afnon 0.12).
+     */
+    private void wakeForCall() {
+        PrayerWatch.wakeScreen(this);
+        wakeUp();
+    }
 
     @Override
     public void onAttachedToWindow() {
@@ -60,7 +70,7 @@ public class AwanDream extends DreamService {
         screen = new SaverScreen(this, new SaverScreen.Host() {
             @Override
             public void wake() {
-                wakeUp();
+                wakeForCall();
             }
 
             @Override
