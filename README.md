@@ -369,6 +369,7 @@ Waktu salat, azan, dan screensaver untuk Android TV dan Google TV, dalam bahasa 
    ويتناوب معها كل دقيقة جزء اليوم ودعاء الإفطار ودعاء العشر الأواخر وتذكير زكاة الفطر.
    **وعدّاد الإقامة فوق التطبيقات** (يعمل افتراضيًا، ويُطفأ من الإعدادات ← الإقامة): بطاقة صغيرة في زاوية الشاشة من بعد الأذان حتى الإقامة.
    **ومستوى أذان الفجر** (التنبيهات والأذان ← أذان الفجر): كامل أو 75% أو 50% أو 25% من صوت التلفاز، والبقية كاملة.
+   **وإيقاف الأذان** (من 1.29.0): جرس أعلى الرئيسية للصلوات كلها، و«مواقيت اليوم والقبلة» لصلاة واحدة: «إيقاف ليوم» (خمسة أذانات ثم يعود وحده) أو «إيقاف تام».
    **وحالة التطبيق** (حول التطبيق): هل الخدمة وشاشة الاستراحة تعمل، وآخر أذان شُغّل ومتى، والصلاحية والطقس والنسخة، وآخر توقف للتطبيق.
    **وشاشة أمان** (من 1.13.0): إن توقف التطبيق على غير المتوقع تظهر شاشة تعيد تشغيله أو تفتح شاشة التلفاز الأصلية، مع تفاصيل
    للإبلاغ. وإن تكرر التوقف خلال دقيقتين يترك التلفاز يعمل بشاشته نصف ساعة، فلا يتعطل.
@@ -376,7 +377,7 @@ Waktu salat, azan, dan screensaver untuk Android TV dan Google TV, dalam bahasa 
 9. **أي موقع في العالم**: في أول تشغيل يقترح التطبيق موقع الشاشة من خدمة الموقع فيها، أو ابحث بالعربية أو الإنجليزية في 34 ألف مدينة (من GeoNames)، فتُضبط طريقة الحساب حسب دولتها، أو أدخل الإحداثيات لمكان أصغر. ويُعدَّل كل وقت حتى 30 دقيقة قبله أو بعده ليطابق مسجدك (مواقيت الصلاة ← تعديل المواقيت والتاريخ). وفي المغرب تُحسب المواقيت بطريقة وزارة الأوقاف والشؤون الإسلامية، بجدول مدينتك من مدنها الـ 191 (مواقيت الصلاة ← جدول الوزارة): تطابق ما تنشره الوزارة بالدقيقة في 99% من الأوقات، والباقي بفرق دقيقة. وفي إيران بطريقتها الرسمية، معهد الجيوفيزياء في جامعة طهران (المغرب حين تنزل الشمس 4.5° تحت الأفق). ولمسجد لا تطابق جداوله أي طريقة في القائمة: «حساب مخصّص» في آخر قائمة طرق الحساب، بزاويتي الفجر والعشاء أو العشاء بعد المغرب بدقائق، وقاعدة ما فوق 48°، ومنها مؤتمر إسطنبول 2021 (ديانت والمجلس الأوروبي للإفتاء) وأوقات مكة كما في شمال النرويج.
 10. **التلاوات المحفوظة**: حمّل سور قارئك أو المصحف كاملًا من mp3quran.net لتُسمع من الإذاعة دون إنترنت، مع ترك 2 جيجابايت فارغة للتلفاز دائمًا. تُحفظ في مجلد `Music/Awan TV` على التلفاز، فتبقى إن أزلت التطبيق إلا إذا اخترت حذفها، وتعود بأسمائها بعد إعادة التثبيت ولو دون إنترنت.
 11. **التحكم في التشغيل** (الإعدادات ← تشغيل Awan TV): الكل، أو الرئيسية فقط، أو شاشة الاستراحة فقط، أو إيقاف. الأذكار تتبع شاشة الاستراحة، والأذان والتذكير لهما إعداداتهما.
-12. **أزرار الريموت** (الإعدادات ← إعدادات الجهاز ← أزرار الريموت): اجعل زرًا في أي ريموت، الأصلي أو ريموت بلوتوث، يفتح تطبيقًا أو شاشة الاستراحة أو مواقيت اليوم والقبلة أو الإذاعة، أو عطّله. على شاشات TCL تُخصَّص بنظام TCL نفسه دون أي أثر جانبي؛ وعلى غيرها، ما دام زر مخصصًا، يتحرك الصوت درجة مع كل ضغطة لا بالضغط المطوّل.
+12. **أزرار الريموت** (الإعدادات ← إعدادات الجهاز ← أزرار الريموت): اجعل زرًا في أي ريموت، الأصلي أو ريموت بلوتوث، يفتح تطبيقًا أو شاشة الاستراحة أو مواقيت اليوم والقبلة أو الإذاعة، أو يوقف الأذان ليوم ويعيده، أو عطّله. على شاشات TCL تُخصَّص بنظام TCL نفسه دون أي أثر جانبي؛ وعلى غيرها، ما دام زر مخصصًا، يتحرك الصوت درجة مع كل ضغطة لا بالضغط المطوّل.
 13. **ألوان الواجهة**: لازوردي أو زمردي أو عنّابي أو فحمي أو رقّ فاتح، أو تلقائي (لازوردي نهارًا وفحمي بعد المغرب)، وهو الافتراضي من 1.14.1. وشاشة الاستراحة بالصور افتراضيًا، وسوداء إن أُطفئت صورها (العرض واللغة).
 14. **حماية الشاشة من الاحتراق**: الواجهة وشاشة الاستراحة تنزاحان بضع نقاط كل 3 دقائق.
 15. من أفنون: حساب المواقيت دون إنترنت لـ 136 مدينة، والأذان فوق أي تطبيق، والتذكير قبل الصلاة (ومنطوقًا)، والقبلة، والجمعة ورمضان، وإذاعة القرآن الكريم.
@@ -904,7 +905,9 @@ the TV's own settings, the TV goes back to its default screensaver by itself.
    Maghrib and "Suhoor ends in" at night, taking turns a minute each with the day's juz, the iftar dua, the dua of the
    last ten nights and Zakat al-Fitr. **The iqamah countdown over apps** (on by default; off in Settings › Iqamah): a small card in a
    corner from the adhan until the iqamah. **Fajr's adhan level** (Reminders > Fajr adhan): full, 75%, 50% or 25% of
-   the TV's sound, the others full. **App status** (About): whether the service and the screensaver work, the last
+   the TV's sound, the others full. **The adhan off** (from 1.29.0): a bell at the top of Home for all prayers, or a
+   prayer's row in Today & Qibla for it alone: off for a day (five adhans, then it comes back by itself) or off
+   completely. **App status** (About): whether the service and the screensaver work, the last
    adhan played and when, the permission, the weather, the version and the last time the app stopped. **A safety
    screen** (from 1.13.0): if the app stops unexpectedly, a screen restarts it or opens the TV's own home, with details
    to report; if it stops again within two minutes, the TV runs on its own home for half an hour, so it stays usable.
@@ -928,7 +931,8 @@ the TV's own settings, the TV goes back to its default screensaver by itself.
 10. **What runs** (Settings > Awan TV): all, Home only, the screensaver only, or off. The adhkar follow the
    screensaver; the adhan and reminders keep their own settings.
 11. **Remote buttons** (Settings > Device settings > Remote buttons): make a button on any remote, the TV's own or a
-   Bluetooth one, open an app, the screensaver, Today & Qibla or the radio, or turn it off. On TCL TVs they go to
+   Bluetooth one, open an app, the screensaver, Today & Qibla or the radio, turn the adhan off for a day, or do nothing.
+   On TCL TVs they go to
    TCL's own button remapping, with no side effect; elsewhere, while one is set, Volume moves one step per press
    instead of running on when held.
 12. **Colour themes**: Lapis, Emerald, Burgundy, Charcoal or a light Parchment, or Automatic (Lapis by day,

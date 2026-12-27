@@ -6,6 +6,8 @@ history is in its repository.
 
 ## [Unreleased]
 
+## [1.29.0]
+
 ### The app
 - What's new for 1.29.0 in the nine languages.
 - The adhan off for a day or for good (`Mute`), for all prayers from a bell at the top of Home, or for one prayer from
@@ -13,9 +15,10 @@ history is in its repository.
   prayer: its next adhan only); nothing has to be turned on again. All prayers' choice is over each prayer's own and
   leaves it as it was. An adhan off for a day is not announced in words either; off for good keeps the announcement
   chosen in Settings, as before.
-- Where it shows: Home's bell and the next prayer's cell, the prayer's row, the screensaver's line (in turn with the
-  season's, a minute each: the duas stay) and the struck bell beside the prayer's name, the reminder, Settings › Adhan (the same three choices, a switch until now) and App
-  status, with the weekday and time the adhan is heard again.
+- Where it shows: Home's bell and the next prayer's cell; the prayer's row; the screensaver, a struck bell beside the
+  prayer's name and a line in turn with the season's, a minute each (the duas stay), naming the prayer when it is that
+  one alone; the reminder; Settings › Adhan (the same three choices, a switch until now) and App status, with the
+  weekday and time the adhan is heard again.
 - Remote buttons: "Adhan off for a day (and back on)", with a card for six seconds over whatever is open.
 - OK on a prayer in Today & Qibla turned its adhan off at once, so a double press on Home's button, which opens that
   screen on the next prayer, silenced it unseen; it opens the choices now. Sunrise shows no bell. This and the four
@@ -26,9 +29,10 @@ history is in its repository.
 - Settings' adhan voices open in silence; the voice in use played as the list opened.
 - The Home button closes what is open over Home and Settings, nothing saved; so do ten minutes without a key.
 - Arabic, Urdu and Persian letters cut at a line's edges: the hamza in the lists' titles, the ى and the dots under
-  "Qibla on your right", ق and ج in Home's prayer names, the month calendar, and in Settings' help lines the dots of a
-  last ي, without which a word reads as another; the harakat over a hadith's first line in the screensaver. A line without the font's padding now has
-  room above and below that takes no place (`Screen.lineHeight`, `Screen.tight`), so nothing moves.
+  "Qibla on your right", ق and ج in Home's prayer names, the month calendar, the harakat over a hadith's first line in
+  the screensaver, and in Settings' help lines the dots of a last ي, without which a word reads as another. A line
+  without the font's padding now has room above and below that takes no place (`Screen.lineHeight`, `Screen.tight`), so
+  nothing moves; Settings' help sits 5 px lower, clear of the label's low letters.
 - What's new: a list longer than its card fades out at its edge, and Home's hints say it scrolls.
 
 ## [1.28.1]
