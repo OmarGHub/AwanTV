@@ -50,9 +50,9 @@ final class PrayerWatch {
 
     PrayerWatch(AccessibilityService service) {
         this.service = service;
-        reminded = Prefs.of(service).getString("reminded", "");
-        called = Prefs.of(service).getString("called", "");
-        announced = Prefs.of(service).getString("announced", "");
+        reminded = loaded("reminded");
+        called = loaded("called");
+        announced = loaded("announced");
     }
 
     void start() {
@@ -117,6 +117,12 @@ final class PrayerWatch {
         }
     }
 
+    /** As saved; one from before 1.29.0 has no time and counts from now, so an update during an adhan does not repeat it. */
+    private String loaded(String pref) {
+        String s = Prefs.of(service).getString(pref, "");
+        return s.isEmpty() || s.indexOf('@') >= 0 ? s : stamped(s);
+    }
+
     private static String stamped(String key) {
         return key + "@" + android.os.SystemClock.elapsedRealtime();
     }
@@ -128,7 +134,7 @@ final class PrayerWatch {
      */
     private static boolean done(String saved, String key, long once) {
         int at = saved.lastIndexOf('@');
-        if (at < 0) return false;   // none yet, or saved before 1.29.0: an update takes longer than a call is due
+        if (at < 0) return false;   // none yet
         if (!saved.substring(0, at).equals(key)) return false;
         try {
             long since = android.os.SystemClock.elapsedRealtime() - Long.parseLong(saved.substring(at + 1));

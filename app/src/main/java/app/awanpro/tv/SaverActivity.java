@@ -81,7 +81,8 @@ public class SaverActivity extends Activity {
             long after = sleepAfter();
             if (after > 0) {
                 long now = android.os.SystemClock.uptimeMillis();
-                handler.postDelayed(letGo, Math.max(idleSince + after, now + LEAST_MS) - now);
+                // Never from later than now: a time kept from before the TV restarted would hold the screen on for days.
+                handler.postDelayed(letGo, Math.max(Math.min(idleSince, now) + after, now + LEAST_MS) - now);
             }
         }
     }
