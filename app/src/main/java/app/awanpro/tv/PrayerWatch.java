@@ -26,13 +26,16 @@ import java.util.Date;
  */
 final class PrayerWatch {
     private static final long CHECK_MS = 15_000;
+    /** How long a call and a reminder count as made: a little over the time each is due (2 and 30 minutes). */
+    private static final long CALL_ONCE_MS = 4 * 60_000L, REMIND_ONCE_MS = 32 * 60_000L;
     private static final int BANNER_SECONDS = 12, MUTE_SECONDS = 6;
 
     private final AccessibilityService service;
     private final Handler handler = new Handler(Looper.getMainLooper());
     /**
-     * "prayer index:time" of the last reminder, call and spoken announcement, so each happens once. Saved, because
-     * the system restarts this service (low memory, TCL's background manager) and a fresh one would repeat them.
+     * "prayer index:time@when" of the last reminder, call and spoken announcement, so each happens once ({@link #done}).
+     * Saved, because the system restarts this service (low memory, TCL's background manager) and a fresh one would
+     * repeat them.
      */
     private String reminded, called, announced;
     private View banner;
@@ -85,9 +88,9 @@ final class PrayerWatch {
         if (call >= 0) {
             String key = call + ":" + day.times[call].getTime();
             // While Afnon's screensaver runs it wakes itself for the call; open the screen once it has gone.
-            if (!key.equals(called) && !AwanDream.running) {
-                called = key;
-                Prefs.of(service).edit().putString("called", key).apply();
+            if (!done(called, key, CALL_ONCE_MS) && !AwanDream.running) {
+                called = stamped(key);
+                Prefs.of(service).edit().putString("called", called).apply();
                 openCall(call, day.times[call]);
             }
             return;
@@ -96,21 +99,42 @@ final class PrayerWatch {
         int quiet = Reminders.dueAnnounce(service, day, now);
         if (quiet >= 0) {
             String key = quiet + ":" + day.times[quiet].getTime();
-            if (!key.equals(announced)) {
-                announced = key;
-                Prefs.of(service).edit().putString("announced", key).apply();
+            if (!done(announced, key, CALL_ONCE_MS)) {
+                announced = stamped(key);
+                Prefs.of(service).edit().putString("announced", announced).apply();
                 Announce.now(service, quiet, day.friday);
             }
         }
         if (asleep) return;
         if (Reminders.dueReminder(service, day, now)) {
             String key = day.nextIndex + ":" + day.nextTime.getTime();
-            if (key.equals(reminded) || AwanDream.running) return;
-            reminded = key;
-            Prefs.of(service).edit().putString("reminded", key).apply();
+            if (done(reminded, key, REMIND_ONCE_MS) || AwanDream.running) return;
+            reminded = stamped(key);
+            Prefs.of(service).edit().putString("reminded", reminded).apply();
             if (Reminders.home != null) Reminders.home.showReminder();
             else showBanner(day, now);
             if (Prefs.remindVoice(service)) Announce.before(service, day.nextIndex, day.friday);
+        }
+    }
+
+    private static String stamped(String key) {
+        return key + "@" + android.os.SystemClock.elapsedRealtime();
+    }
+
+    /**
+     * Whether saved is this very call or reminder, made just now. Only for as long as its time could still be due: the
+     * same adhan due again later means the clock was turned back (set by hand, or wrong until the network corrected it),
+     * and it is called again (1.29.0h). A smaller time since the start than the saved one: the TV has restarted since.
+     */
+    private static boolean done(String saved, String key, long once) {
+        int at = saved.lastIndexOf('@');
+        if (at < 0) return false;   // none yet, or saved before 1.29.0: an update takes longer than a call is due
+        if (!saved.substring(0, at).equals(key)) return false;
+        try {
+            long since = android.os.SystemClock.elapsedRealtime() - Long.parseLong(saved.substring(at + 1));
+            return since < once;
+        } catch (NumberFormatException e) {
+            return true;
         }
     }
 
