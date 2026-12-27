@@ -22,7 +22,7 @@ import android.view.WindowManager;
  */
 public class SaverActivity extends Activity {
 
-    /** When the last key was pressed (uptimeMillis), for the screensaver Home opened after idle minutes. */
+    /** When the last key was pressed, for the screensaver Home opened after idle minutes. */
     static final String IDLE_SINCE = "idle_since";
     /** Where the TV's "turn off after" cannot be read: let go after this long without a key. */
     private static final long FALLBACK_SLEEP_MS = 4 * 3600_000L;
@@ -35,7 +35,7 @@ public class SaverActivity extends Activity {
      */
     static Intent now(Context c) {
         Intent i = new Intent(c, SaverActivity.class);
-        if (!Saver.isOurs(c)) i.putExtra(IDLE_SINCE, android.os.SystemClock.uptimeMillis());
+        if (!Saver.isOurs(c)) i.putExtra(IDLE_SINCE, System.currentTimeMillis());
         return i;
     }
 
@@ -80,9 +80,8 @@ public class SaverActivity extends Activity {
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             long after = sleepAfter();
             if (after > 0) {
-                long now = android.os.SystemClock.uptimeMillis();
-                // Never from later than now: a time kept from before the TV restarted would hold the screen on for days.
-                handler.postDelayed(letGo, Math.max(Math.min(idleSince, now) + after, now + LEAST_MS) - now);
+                long now = System.currentTimeMillis();
+                handler.postDelayed(letGo, Math.max(idleSince + after, now + LEAST_MS) - now);
             }
         }
     }

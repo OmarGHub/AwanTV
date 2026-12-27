@@ -29,9 +29,6 @@ history is in its repository.
   "Qibla on your right", ق and ج in Home's prayer names, the month calendar, and in Settings' help lines the dots of a
   last ي, without which a word reads as another; the harakat over a hadith's first line in the screensaver. A line without the font's padding now has
   room above and below that takes no place (`Screen.lineHeight`, `Screen.tight`), so nothing moves.
-- A clock turned back (set by hand, or wrong until the network corrects it): the last adhan called and the last reminder
-  come again when their time does, where they were taken as already made; and Home's own screensaver no longer waits for
-  the clock to catch up.
 - What's new: a list longer than its card fades out at its edge, and Home's hints say it scrolls.
 
 ## [1.28.1]

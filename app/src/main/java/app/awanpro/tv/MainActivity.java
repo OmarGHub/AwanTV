@@ -86,7 +86,7 @@ public class MainActivity extends Screen {
      * The last key on Home, and whether Awan TV opens its own screensaver after idle minutes here (its
      * screensaver is on, and the TV's own is not Awan TV's); looked up each minute.
      */
-    private long lastKey = android.os.SystemClock.uptimeMillis();
+    private long lastKey = System.currentTimeMillis();
     private boolean ownSaver;
     private long ownSaverAt = -1;
     private LinearLayout hints;
@@ -255,7 +255,7 @@ public class MainActivity extends Screen {
         } catch (RuntimeException ignored) {
             // Already registered, or not allowed: the button is still set on each return to Home.
         }
-        lastKey = android.os.SystemClock.uptimeMillis();
+        lastKey = System.currentTimeMillis();
         ownSaverAt = -1;
         SelfUpdate.listen(this::selfUpdateChanged);
         updateLeft = false;
@@ -471,12 +471,12 @@ public class MainActivity extends Screen {
             render(false);
         }
         shift();
-        if (android.os.SystemClock.uptimeMillis() - lastKey >= LIST_IDLE_MS) closeLists(true);
+        if (System.currentTimeMillis() - lastKey >= LIST_IDLE_MS) closeLists(true);
         idle();
         Updates.refresh(this);
         refreshMark();
         // The daily answer may come while Home is open: told when someone is at the remote (a key this minute).
-        if (shown && android.os.SystemClock.uptimeMillis() - lastKey < 60_000) {
+        if (shown && System.currentTimeMillis() - lastKey < 60_000) {
             showUpdate();
             showClock();
         }
@@ -488,8 +488,7 @@ public class MainActivity extends Screen {
      * (Settings > Awan TV > Screensaver after). The screensaver then lets the TV sleep as it is set to.
      */
     private void idle() {
-        // Time since the start, not the clock's: a clock set back held the screensaver off until it caught up (1.29.0h).
-        long now = android.os.SystemClock.uptimeMillis();
+        long now = System.currentTimeMillis();
         if (ownSaverAt < 0 || now - ownSaverAt >= 60_000) {
             ownSaverAt = now;
             boolean want = Prefs.saver(this) && !Saver.isOurs(this);
@@ -1131,7 +1130,7 @@ public class MainActivity extends Screen {
      */
     private void showHomePhoto(Date now) {
         if (homePhoto == null || day == null) return;
-        if (android.os.SystemClock.uptimeMillis() - lastKey < 60_000) return;
+        if (System.currentTimeMillis() - lastKey < 60_000) return;
         Photos.Photo p = Photos.forHome(this, Photos.turn(this, true, day, now));
         if (p != null && p != homePhoto) root.post(this::build);
     }
@@ -1800,7 +1799,7 @@ public class MainActivity extends Screen {
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
-        lastKey = android.os.SystemClock.uptimeMillis();
+        lastKey = System.currentTimeMillis();
         if (keepKey(e)) return true;
         if (news != null && NewsActivity.key(news, e, this::closeNews)) return true;
         if (update != null && UpdateNotice.key(update, e, () -> closeUpdate(false), t.rtl())) return true;
